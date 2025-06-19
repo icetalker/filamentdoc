@@ -187,7 +187,7 @@ Field::make('invitation')->exists(table: Invitation::class)
 Field::make('invitation')->exists(column: 'id')
 ```
 
-你可以传入[闭包](advanced#闭包自定义)到 `callback` 参数中，自定义规则：
+你可以传入[闭包](advanced#闭包自定义)到 `modifyRuleUsing` 参数中，进一步自定义规则：
 
 ```php
 use Illuminate\Validation\Rules\Exists;

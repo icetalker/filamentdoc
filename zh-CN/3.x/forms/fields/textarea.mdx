@@ -57,6 +57,17 @@ Textarea::make('description')
 - 当使用 `readOnly()` 时，它的样式没有任何改变。
 - 当使用 `readOnly()` 时，该字段仍然是可聚焦的。
 
+## 禁用语法检测
+
+如果用户安装了 Grammarly，你可以使用 `disableGrammarly()` 方法来防止它对文本区的内容进行语法检查。
+
+```php
+use Filament\Forms\Components\Textarea;
+
+Textarea::make('description')
+    ->disableGrammarly()
+```
+
 ## 文本区验证
 
 除了[验证](../validation)页面上的所有规则，文本区也有一些专门的验证规则。

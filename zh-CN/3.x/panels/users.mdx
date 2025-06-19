@@ -347,4 +347,4 @@ public function panel(Panel $panel): Panel
 
 ### 在策略中授权访客
 
-如果存在，Filament 依赖于 [Laravel 模型策略](https://laravel.com/docs/authorization#generating-policies)用于访问控制。为[模型策略中的访客用户]授予读取权限(https://laravel.com/docs/authorization#guest-users)，创建策略并更新 `viewAny()` 和 `view()` 方法，将 `User $user`参数更改为 `?User $user`，以使其可选，并 `return true;'。或者，可以从策略中完全删除这些方法。
+如果存在，Filament 依赖于 [Laravel 模型策略](https://laravel.com/docs/authorization#generating-policies)用于访问控制。为[模型策略中的访客用户](https://laravel.com/docs/authorization#guest-users)授予读取权限，创建策略并更新 `viewAny()` 和 `view()` 方法，将 `User $user`参数更改为 `?User $user`，以使其可选，并 `return true;`。或者，可以从策略中完全删除这些方法。

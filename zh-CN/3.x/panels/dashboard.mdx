@@ -217,6 +217,39 @@ class Dashboard extends BaseDashboard
 
 处理来自过滤器 Action 的数据根处理来自过滤器头部表单那的数据一样，只是数据在传递到 widget 之前要经过验证。`InteractsWithPageFilters` trait 仍然适用。
 
+### 在用户 Session 中持久化 Widget 过滤器
+
+默认情况下，仪表盘过滤器应用将会在不同页面加载时在用户 Session 中持久化。要禁用此功能，请在仪表盘页面类中重写 `$persistsFiltersInSession` 属性：
+
+```php
+use Filament\Pages\Dashboard as BaseDashboard;
+use Filament\Pages\Dashboard\Concerns\HasFiltersForm;
+
+class Dashboard extends BaseDashboard
+{
+    use HasFiltersForm;
+
+    protected bool $persistsFiltersInSession = false;
+}
+```
+
+此外，也可以在仪表盘页面类中重写 `persistsFiltersInSession()` 方法：
+
+```php
+use Filament\Pages\Dashboard as BaseDashboard;
+use Filament\Pages\Dashboard\Concerns\HasFiltersForm;
+
+class Dashboard extends BaseDashboard
+{
+    use HasFiltersForm;
+
+    public function persistsFiltersInSession(): bool
+    {
+        return false;
+    }
+}
+```
+
 ## 禁用默认 Widget
 
 默认情况下，仪表盘上展示了两个 Widget。这些插件可以通过更新[配置](configuration)的 `widgets()` 数组禁用:

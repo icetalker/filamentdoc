@@ -54,7 +54,9 @@ FilamentView::registerRenderHook(
 - `PanelsRenderHook::AUTH_REGISTER_FORM_BEFORE` - 注册表单之前
 - `PanelsRenderHook::BODY_END` - `<body>` 之后
 - `PanelsRenderHook::BODY_START` - `</body>` 之前
-- `PanelsRenderHook::CONTENT_END` -页面内容之后，在 `<main>` 里面
+- `PanelsRenderHook::CONTENT_AFTER` - 页面内容之前
+- `PanelsRenderHook::CONTENT_BEFORE` - 页面内容之后
+- `PanelsRenderHook::CONTENT_END` - 页面内容之后，在 `<main>` 里面
 - `PanelsRenderHook::CONTENT_START` - 页面内容之前，在 `<main>` 里
 - `PanelsRenderHook::FOOTER` - 页面 footer
 - `PanelsRenderHook::GLOBAL_SEARCH_AFTER` - [全局搜索](../panels/resources/global-search)容器之后，在顶部栏内

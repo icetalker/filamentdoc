@@ -300,6 +300,8 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class OrderProduct extends Pivot
 {
+    public $incrementing = true;
+
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
@@ -312,7 +314,7 @@ class OrderProduct extends Pivot
 }
 ```
 
-> 请确保中间模型有一个主键，比如 `id`，以允许 Filament 跟踪哪个 Repeater 项创建、更新及删除。
+> 请确保中间模型有一个主键，比如 `id`，以允许 Filament 跟踪哪个 Repeater 项创建、更新及删除。以确保 Filament 可以跟踪主键，该中间模型需要将 `$incrementing` 属性设置为 `true`。
 
 现在，你可以在 Repeater 上使用 `orderProducts` 关联，并将数据保存到 `order_product` 中间表中：
 
@@ -541,7 +543,7 @@ Repeater::make('answers')
 
 #### 自动修复非 distinct 状态
 
-如果你像修复非 distinct 状态，可以使用 `fixIndistinctState()` 方法：
+如果你想修复非 distinct 状态，可以使用 `fixIndistinctState()` 方法：
 
 ```php
 use Filament\Forms\Components\Checkbox;

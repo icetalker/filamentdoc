@@ -164,6 +164,44 @@ public function infolist(Infolist $infolist): Infolist
 }
 ```
 
+## 为指定查看页自定义关联管理器
+
+通过定义 `getAllRelationManagers()` 方法，你可以指定哪个关联管理器应该显示在查看页中：
+
+```php
+protected function getAllRelationManagers(): array
+{
+    return [
+        CustomerAddressesRelationManager::class,
+        CustomerContactsRelationManager::class,
+    ];
+}
+```
+
+当你有[多个查看页](#创建另一个查看页)，并且每个页面需要不同的关联管理器时，尤其有用：
+
+```php
+// ViewCustomer.php
+protected function getAllRelationManagers(): array
+{
+    return [
+        RelationManagers\OrdersRelationManager::class,
+        RelationManagers\SubscriptionsRelationManager::class,
+    ];
+}
+
+// ViewCustomerContact.php 
+protected function getAllRelationManagers(): array
+{
+    return [
+        RelationManagers\ContactsRelationManager::class,
+        RelationManagers\AddressesRelationManager::class,
+    ];
+}
+```
+
+如果 `getAllRelationManagers()` 没有被定义，任何在资源中定义的关联管理都会被使用。
+
 ## 将查看页添加到资源子导航
 
 如果你使用[资源子导航](getting-started#资源子导航)，你可以在该资源的 `getRecordSubNavigation()` 中注册该页面： 

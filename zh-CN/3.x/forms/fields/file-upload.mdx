@@ -406,6 +406,17 @@ FileUpload::make('attachment')
     ->deletable(false)
 ```
 
+## 防止文件粘贴
+
+使用 `pasteable(false)` 方法，你可以禁用通过剪贴板粘贴文件的能力。
+
+```php
+use Filament\Forms\Components\FileUpload;
+
+FileUpload::make('attachment')
+    ->pasteable(false)
+```
+
 ## 阻止文件信息获取
 
 表单加载后，会自动检测文件是否存在、文件大小和文件类型。这些都在后台实现。当使用具有许多文件的远程存储时，这一操作可能会消耗许多时间，你可以使用 `fetchFileInformation(false)` 方法禁用该特性：
