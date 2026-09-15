@@ -1,0 +1,150 @@
+---
+sidebar_position: 14
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/forms/docs/14-tags-input.md"
+title: Tags input
+---
+import Aside from "@components/Aside.astro"
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+标签输入(TagsInput)组件允许你与标签列表进行交互。
+
+默认情况下，标签以 JSON 格式保存：
+
+```php
+use Filament\Forms\Components\TagsInput;
+
+TagsInput::make('tags')
+```
+
+<AutoScreenshot name="forms/fields/tags-input/simple" alt="Tags input" version="4.x" />
+
+如果你使用 Eloquent 保存 JSON 标签，你应该将 `array` [casts](https://laravel.com/docs/eloquent-mutators#array-and-json-casting) 添加到相应的模型属性中：
+
+```php
+use Illuminate\Database\Eloquent\Model;
+
+class Post extends Model
+{
+    protected $casts = [
+        'tags' => 'array',
+    ];
+
+    // ...
+}
+```
+
+<Aside variant="tip">
+    Filament 也支持 [`spatie/laravel-tags`](https://github.com/spatie/laravel-tags)。可查阅[插件文档](/plugins/filament-spatie-tags)获取更多信息。
+</Aside>
+
+## 逗号分隔标签
+
+你可以允许标签以分隔字符串而非 JSON 格式保存。要进行设置，请将分隔字符传入到 `separator()` 方法中：
+
+```php
+use Filament\Forms\Components\TagsInput;
+
+TagsInput::make('tags')
+    ->separator(',')
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`separator()` 方法也接受函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 自动标签补全建议
+
+标签输入可以有自动补全建议。要启用该功能，请将建议数组传入到 `suggestions()` 方法中：
+
+```php
+use Filament\Forms\Components\TagsInput;
+
+TagsInput::make('tags')
+    ->suggestions([
+        'tailwindcss',
+        'alpinejs',
+        'laravel',
+        'livewire',
+    ])
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`suggestions()` 方法也接受函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 定义拆分键
+
+拆分键(Split Key)允许你映射用户键盘上指定的按键映射到以创建新标签。默认情况下，当用户按下 "Enter" 键时，输入框中会创建新标签。你也可以定义其他键，比如 "Tab" 键、空格键，来创建新标签。要实现该功能，请传入键数组到 `splitKeys()` 方法：
+
+```php
+use Filament\Forms\Components\TagsInput;
+
+TagsInput::make('tags')
+    ->splitKeys(['Tab', ' '])
+```
+
+[更多可能的按键选项请查阅此处](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key)。
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`splitKeys()` 方法也接受函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 添加前缀和后缀到单独的标签
+
+在不修改字段的真实状态的情况下，你可以在标签上添加前缀和后缀。如果你需要在不保存的情况下，向用户显示直观的格式，这很有用。该功能可以使用 `tagPrefix()` 或 `tagSuffix()` 方法实现：
+
+```php
+use Filament\Forms\Components\TagsInput;
+
+TagsInput::make('percentages')
+    ->tagSuffix('%')
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`tagPrefix()` 和 `tagSuffix()` 方法也接受函数来动态计算它们的值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 标签重新排序
+
+使用 `reorderable()` 方法，可以允许用户在字段中对标签重新排序：
+
+```php
+use Filament\Forms\Components\TagsInput;
+
+TagsInput::make('tags')
+    ->reorderable()
+```
+
+或者，你也可以传入一个布尔值控制标签是否可以重新排序：
+
+```php
+use Filament\Forms\Components\TagsInput;
+
+TagsInput::make('tags')
+    ->reorderable(FeatureFlag::active())
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`reorderable()` 方法也接受函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 修改标签颜色
+
+将标签的颜色传递给 `color()` 方法，你可以修改标签颜色：
+
+```php
+use Filament\Forms\Components\TagsInput;
+
+TagsInput::make('tags')
+    ->color('danger')
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`color()` 方法也接受函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 标签验证
+
+你可以将规则数组传入到 `nestedRecursiveRules()` 方法中，为每个标签添加验证规则：
+
+```php
+use Filament\Forms\Components\TagsInput;
+
+TagsInput::make('tags')
+    ->nestedRecursiveRules([
+        'min:3',
+        'max:255',
+    ])
+```

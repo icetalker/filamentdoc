@@ -11,7 +11,7 @@ Action 可能会在运行前要求额外确认或者用户输入。你可以在 
 
 ## 确认模态框
 
-使用  `requiresConfirmation()` 方法，你可以在 Action 运行之前请求确认。这对于破坏性操作，比如删除记录，特别有用。
+使用 `requiresConfirmation()` 方法，你可以在 Action 运行之前请求确认。这对于破坏性操作，比如删除记录，特别有用。
 
 ```php
 use App\Models\Post;
@@ -220,7 +220,7 @@ Action::make('advance')
 
 ### 传递数据到自定义模态框内容
 
-你可以通过返回函数，将数据传递到视图中。比如，如果设置了 Action  的 `$record`，你可以将其传入到视图中：
+你可以通过返回函数，将数据传递到视图中。比如，如果设置了 Action 的 `$record`，你可以将其传入到视图中：
 
 ```php
 use Illuminate\Contracts\View\View;
@@ -233,9 +233,9 @@ Action::make('advance')
     ))
 ```
 
-### 在表单下添加自定义模态框内容
+### 在表单下方添加自定义模态框内容
 
-默认情况下，如果有自定义内容的话，它们会展示在模态框表单之上，不过你可以使用 `modalContentFooter()` 将内容添加到表单下面：
+默认情况下，如果有自定义内容的话，它们会展示在模态框表单之上，不过你可以使用 `modalContentFooter()` 将内容添加到表单下方：
 
 ```php
 use App\Models\Post;
@@ -485,9 +485,9 @@ Action::make('first')
 
 本例中，如果第四个(`fourth`) Action 运行了，第二个(`second`) Action 则会取消，不过，第三个(`third`) Action 也会取消因为它是 `second` 的下级。第一个(`first`) Action 没有取消，不过，它是第二个(`second`) Action 的父级。第一个 (`first`) Action 的模态框会保持打开状态， 
 
-## 点击离开关闭模态框
+## 点击模态框外部关闭模态框
 
-默认情况下，从模态框中点击离开(Click Away)，它会自己关闭。如果你想为某个模态框禁用该行为，请使用 `closeModalByClickingAway(false)` 方法：
+默认情况下，当你点击模态框外部时，它会自动关闭。如果你想针对特定操作禁用此行为，可以使用 `closeModalByClickingAway(false)` 方法：
 
 ```php
 Action::make('updateAuthor')
@@ -523,7 +523,7 @@ Action::make('updateAuthor')
     ->closeModalByEscaping(false)
 ```
 
-如果你想修改应用中的所有模态框的此个行为，你可以在服务提供者或中间件中调用 `Modal::closedByEscaping()`：
+如果你想修改应用中的所有模态框的这一行为，你可以在服务提供者或中间件中调用 `Modal::closedByEscaping()`：
 
 ```php
 use Filament\Support\View\Components\Modal;
@@ -533,7 +533,7 @@ Modal::closedByEscaping(false);
 
 ## 隐藏模态框关闭按钮
 
-默认情况下，模态框在右上脚有一个关闭按钮。如果你想隐藏该关闭按钮，你可以使用 `modalCloseButton(fasle)` 方法：
+默认情况下，模态框在右上角有一个关闭按钮。如果你想隐藏该关闭按钮，你可以使用 `modalCloseButton(fasle)` 方法：
 
 ```php
 Action::make('updateAuthor')

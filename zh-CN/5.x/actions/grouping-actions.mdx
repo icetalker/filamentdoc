@@ -1,0 +1,182 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/actions/docs/03-grouping-actions.md"
+title: Grouping actions
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+你可以使用 `ActionGroup` 对象将 Action 分组到一个下拉菜单中。分组可能包含多个 Action 或者其他分组：
+
+```php
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
+
+ActionGroup::make([
+    Action::make('view'),
+    Action::make('edit'),
+    Action::make('delete'),
+])
+```
+
+<AutoScreenshot name="actions/group/simple" alt="Action group" version="5.x" />
+
+此页是关于自定义分组触发按钮及下拉菜单外观。
+
+## 自定义分组触发按钮样式
+
+打开下拉菜单的按钮能够通过和普通操作相同的方式自定义。[触发按钮的所有可用方法](overview)可用于自定义分组触发按钮：
+
+```php
+use Filament\Actions\ActionGroup;
+use Filament\Support\Enums\Size;
+
+ActionGroup::make([
+    // Array of actions
+])
+    ->label('More actions')
+    ->icon('heroicon-m-ellipsis-vertical')
+    ->size(Size::Small)
+    ->color('primary')
+    ->button()
+```
+
+<AutoScreenshot name="actions/group/customized" alt="Action group with custom trigger style" version="5.x" />
+
+<AutoScreenshot name="tables/actions/group-button" alt="Table with button action group" version="5.x" />
+
+### Adding a tooltip to the group trigger button
+
+You may add a tooltip to the group trigger button using the `tooltip()` method:
+
+```php
+use Filament\Actions\ActionGroup;
+
+ActionGroup::make([
+    // Array of actions
+])
+    ->tooltip('Actions')
+```
+
+<AutoScreenshot name="tables/actions/group-tooltip" alt="Table with action group tooltip" version="5.x" />
+
+### 使用分组按钮设计
+
+除了下拉列表，操作分组也可以渲染成分组按钮。该设计可以有按钮标签也可以没有。要使用此功能，请使用 `buttonGroup()` 方法：
+
+```php
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
+use Filament\Support\Icons\Heroicon;
+
+ActionGroup::make([
+    Action::make('edit')
+        ->color('gray')
+        ->icon(Heroicon::PencilSquare)
+        ->hiddenLabel(),
+    Action::make('delete')
+        ->color('gray')
+        ->icon(Heroicon::Trash)
+        ->hiddenLabel(),
+])
+    ->buttonGroup()
+```
+
+<AutoScreenshot name="actions/group/button-group" alt="Action group using the button group design" version="5.x" />
+
+## 设置下拉菜单的位置
+
+使用 `dropdownPlacement()` 方法，可以设置下拉菜单相对于触发按钮的位置：
+
+```php
+use Filament\Actions\ActionGroup;
+
+ActionGroup::make([
+    // Array of actions
+])
+    ->dropdownPlacement('top-start')
+```
+
+<UtilityInjection set="actionGroups" version="5.x">`dropdownPlacement()` 方法也可以接受函数动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="actions/group/placement" alt="Action group with top placement style" version="5.x" />
+
+Alternatively, you may let the dropdown position be automatically determined based on the available space using the `dropdownAutoPlacement()` method:
+
+```php
+use Filament\Actions\ActionGroup;
+
+ActionGroup::make([
+    // Array of actions
+])
+    ->dropdownAutoPlacement()
+```
+
+## 添加操作之间的分隔符
+
+通过使用嵌套 `ActionGroup` 对象，你可以在不同 Action 分组之间添加分隔线：
+
+```php
+use Filament\Actions\ActionGroup;
+
+ActionGroup::make([
+    ActionGroup::make([
+        // Array of actions
+    ])->dropdown(false),
+    // Array of actions
+])
+```
+
+`dropdown(false)` 方法将 Action 放在父级下拉菜单中，而不是新的嵌套下拉中。
+
+<UtilityInjection set="actionGroups" version="5.x">`dropdown()` 方法也可以接受函数动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="actions/group/nested" alt="Action groups nested with dividers" version="5.x" />
+
+## 设置下拉菜单的宽度
+
+使用 `dropdownWidth()` 方法，可以为下拉菜单设置宽度。选项对应于 [Tailwind 的 max-width 大小](https://tailwindcss.com/docs/max-width)。选项包括 `ExtraSmall`、`Small`、`Medium`、`Large`、`ExtraLarge`、`TwoExtraLarge`、`ThreeExtraLarge`、`FourExtraLarge`、`FiveExtraLarge`、`SixExtraLarge` 和 `SevenExtraLarge`
+
+```php
+use Filament\Actions\ActionGroup;
+use Filament\Support\Enums\Width;
+
+ActionGroup::make([
+    // Array of actions
+])
+    ->dropdownWidth(Width::ExtraSmall)
+```
+
+<UtilityInjection set="actionGroups" version="5.x">`dropdownWidth()` 方法也可以接受函数动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+## 控制下拉菜单的偏移量
+
+使用 `dropdownOffset()` 方法，你可以控制下拉菜单的 offset，默认为 `8`。
+
+```php
+use Filament\Actions\ActionGroup;
+
+ActionGroup::make([
+    // Array of actions
+])
+    ->dropdownOffset(16)
+```
+
+<UtilityInjection set="actionGroups" version="5.x">`dropdownOffset()` 方法也可以接受函数动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+## 控制下拉菜单最大高度
+
+使用 `maxHeight()` 方法，可以设置下拉菜单最大高度，其内容超过此高度则使用滚动条。你可以传入 [CSS 长度](https://developer.mozilla.org/en-US/docs/Web/CSS/length)：
+
+```php
+use Filament\Actions\ActionGroup;
+
+ActionGroup::make([
+    // Array of actions
+])
+    ->maxHeight('400px')
+```
+
+<UtilityInjection set="actionGroups" version="5.x">`maxHeight()` 方法也可以接受函数动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>

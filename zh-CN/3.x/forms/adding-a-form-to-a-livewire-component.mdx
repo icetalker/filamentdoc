@@ -86,7 +86,7 @@ class CreatePost extends Component implements HasForms
 }
 ```
 
-最后，在 Livewire 组件视图中，渲染视图：
+最后，在 Livewire 组件视图中，渲染表单：
 
 ```blade
 <div>
@@ -221,7 +221,7 @@ public function form(Form $form): Form
 
 ## 使用多个表单
 
-默认情况下，`InteractsWithForms` trait 每个 Livewire 组件只能处理一个表单 —— 即 `form()`。要添加多个表单到 Livewire 组件，你可以在 `getForms()` 方法中定义，并返回包含每个表单名的数组:
+默认情况下，`InteractsWithForms` trait 每个 Livewire 组件只能处理一个表单 —— 即 `form()`。要添加多个表单到 Livewire 组件，你可以在 `getForms()` 方法中定义，并返回包含每个表单名的数组：
 
 ```php
 protected function getForms(): array
@@ -308,7 +308,7 @@ php artisan make:livewire-form RegistrationForm
 
 ### 为 Eloquent 模型生成表单
 
-Filament 也可以为指定的 Eloquent 模型生成表单。这更为强大，因为它能自动为你保存表单数据，并[确保表对单字段进行合理配置](#设置表单模型)来访问该模型。
+Filament 也可以为指定的 Eloquent 模型生成表单。这更为强大，因为它能自动为你保存表单数据，并[确保表单字段进行合理配置](#设置表单模型)来访问该模型。
 
 当使用 `make:livewire-form` 命令生成表单时，它会询问模型名称：
 

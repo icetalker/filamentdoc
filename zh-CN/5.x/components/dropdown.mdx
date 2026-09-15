@@ -1,0 +1,192 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/12-components/03-dropdown.md"
+title: Dropdown Blade component
+---
+
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+
+## 简介
+
+下拉组件允许你渲染一个带有触发按钮的下拉菜单：
+
+```blade
+<x-filament::dropdown>
+    <x-slot name="trigger">
+        <x-filament::button>
+            More actions
+        </x-filament::button>
+    </x-slot>
+
+    <x-filament::dropdown.list>
+        <x-filament::dropdown.list.item wire:click="openViewModal">
+            View
+        </x-filament::dropdown.list.item>
+
+        <x-filament::dropdown.list.item wire:click="openEditModal">
+            Edit
+        </x-filament::dropdown.list.item>
+
+        <x-filament::dropdown.list.item wire:click="openDeleteModal">
+            Delete
+        </x-filament::dropdown.list.item>
+    </x-filament::dropdown.list>
+</x-filament::dropdown>
+```
+
+<AutoScreenshot name="components/dropdown/simple" alt="A dropdown menu with action items" version="5.x" />
+
+## 使用下拉项作为锚链接
+
+默认情况下，下拉项的底层 HTML 标签是 `<button>`。你以使用 `tag` 属性将其更改为 `<a>` 标签：
+
+```blade
+<x-filament::dropdown.list.item
+    href="https://filamentphp.com"
+    tag="a"
+>
+    Filament
+</x-filament::dropdown.list.item>
+```
+
+## 更改下拉项的颜色
+
+默认情况下，下拉项的颜色为 “gray”。你可以使用 `color` 属性将其更改为 `danger`、`info`、`primary`、`success` 或 `warning`：
+
+```blade
+<x-filament::dropdown.list.item color="danger">
+    Edit
+</x-filament::dropdown.list.item>
+
+<x-filament::dropdown.list.item color="info">
+    Edit
+</x-filament::dropdown.list.item>
+
+<x-filament::dropdown.list.item color="primary">
+    Edit
+</x-filament::dropdown.list.item>
+
+<x-filament::dropdown.list.item color="success">
+    Edit
+</x-filament::dropdown.list.item>
+
+<x-filament::dropdown.list.item color="warning">
+    Edit
+</x-filament::dropdown.list.item>
+```
+
+<AutoScreenshot name="components/dropdown/colors" alt="Dropdown items in different colors" version="5.x" />
+
+## 为下拉项添加图标
+
+你可以使用 `icon` 属性为下拉项添加[图标](../styling/icons)：
+
+```blade
+<x-filament::dropdown.list.item icon="heroicon-m-pencil">
+    Edit
+</x-filament::dropdown.list.item>
+```
+
+<AutoScreenshot name="components/dropdown/icons" alt="Dropdown items with icons" version="5.x" />
+
+### 更改下拉项的图标颜色
+
+默认情况下，图标颜色与下拉项本身颜色相同。你可以使用 `icon-color` 属性将其替换为 `danger`、`info`、`primary`、`success` 或 `warning`：
+
+```blade
+<x-filament::dropdown.list.item icon="heroicon-m-pencil" icon-color="danger">
+    Edit
+</x-filament::dropdown.list.item>
+
+<x-filament::dropdown.list.item icon="heroicon-m-pencil" icon-color="info">
+    Edit
+</x-filament::dropdown.list.item>
+
+<x-filament::dropdown.list.item icon="heroicon-m-pencil" icon-color="primary">
+    Edit
+</x-filament::dropdown.list.item>
+
+<x-filament::dropdown.list.item icon="heroicon-m-pencil" icon-color="success">
+    Edit
+</x-filament::dropdown.list.item>
+
+<x-filament::dropdown.list.item icon="heroicon-m-pencil" icon-color="warning">
+    Edit
+</x-filament::dropdown.list.item>
+```
+
+<AutoScreenshot name="components/dropdown/icon-colors" alt="Dropdown items with different icon colors" version="5.x" />
+
+## 为下拉项添加图片
+
+你可以使用 `image` 属性为下拉项添加圆形图片：
+
+```blade
+<x-filament::dropdown.list.item image="https://filamentphp.com/dan.jpg">
+    Dan Harrin
+</x-filament::dropdown.list.item>
+```
+
+<AutoScreenshot name="components/dropdown/image" alt="Dropdown items with images" version="5.x" />
+
+## 为下拉项添加徽章
+
+你可以使用 `badge` 插槽在下拉项顶部渲染一个[徽章](badge)：
+
+```blade
+<x-filament::dropdown.list.item>
+    Mark notifications as read
+    
+    <x-slot name="badge">
+        3
+    </x-slot>
+</x-filament::dropdown.list.item>
+```
+
+你可以使用 `badge-color` 属性[更改徽章的颜色](badge#修改徽章颜色)：
+
+```blade
+<x-filament::dropdown.list.item badge-color="danger">
+    Mark notifications as read
+
+    <x-slot name="badge">
+        3
+    </x-slot>
+</x-filament::dropdown.list.item>
+```
+
+<AutoScreenshot name="components/dropdown/badge" alt="Dropdown items with badges" version="5.x" />
+
+## 设置下拉菜单的位置
+
+使用 `placement` 属性可以设置下拉菜单相对于触发按钮的相对位置：
+
+```blade
+<x-filament::dropdown placement="top-start">
+    {{-- Dropdown items --}}
+</x-filament::dropdown>
+```
+
+## 设置下拉菜单的宽度
+
+可以使用 `width` 属性设置下拉菜单的宽度。选项与 [Tailwind 的最大宽度比例](https://tailwindcss.com/docs/max-width)相对应。选项包括 `xs`、`sm`、`md`、`lg`、`xl`、`2xl`、`3xl`、`4xl`、`5xl`、`6xl` 和 `7xl`：
+
+```blade
+<x-filament::dropdown width="xs">
+    {{-- Dropdown items --}}
+</x-filament::dropdown>
+```
+
+<AutoScreenshot name="components/dropdown/width" alt="A dropdown with a custom width" version="5.x" />
+
+## 控制下拉菜单的最大高度
+
+可以使用 `max-height` 属性设置下拉菜单内容的最大高度，以便滚动。你可以传递一个 [CSS 长度](https://developer.mozilla.org/en-US/docs/Web/CSS/length)：
+
+```blade
+<x-filament::dropdown max-height="400px">
+    {{-- Dropdown items --}}
+</x-filament::dropdown>
+```
+
+<AutoScreenshot name="components/dropdown/max-height" alt="A dropdown with a maximum height" version="5.x" />

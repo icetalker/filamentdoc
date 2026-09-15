@@ -1,0 +1,318 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/infolists/docs/04-image-entry.md"
+title: Image entry
+---
+import Aside from "@components/Aside.astro"
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+信息列表可以基于 Entry 状态中的路径渲染图片： 
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('header_image')
+```
+
+本例中，`header_image` 状态值为 `posts/header-images/4281246003439.jpg`，这是相对于存储磁盘根目录的路径。存储磁盘在[配置文件](../introduction/installation#发布配置)中定义，默认为 `local`。你可以设置 `FILESYSTEM_DISK` 环境变量修改它。
+
+此外，该状态值也可以是图片的绝对 URL 路径，如 `https://example.com/images/header.jpg`。
+
+<AutoScreenshot name="infolists/entries/image/simple" alt="Image entry" version="5.x" />
+
+## Setting the alt text
+
+You should set descriptive alt text on your images so that screen reader users understand what each image shows. Use the `alt()` method:
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('header_image')
+    ->alt('Article header image')
+```
+
+<UtilityInjection set="infolistEntries" version="5.x">As well as allowing a static value, the `alt()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters, including the `$state` of the current image, which is useful when the entry renders multiple images.</UtilityInjection>
+
+If you do not set any alt text, the image is rendered with an empty `alt` attribute, which marks it as decorative for assistive technology.
+
+<Aside variant="warning">
+    When an image [links to a URL](overview#opening-a-url-when-an-entry-is-clicked), its alt text becomes the accessible name of the link. Always set meaningful `alt()` text on linked images, otherwise screen reader users will encounter a link with no name.
+</Aside>
+
+## 管理图片磁盘
+
+默认的存储磁盘在[配置文件](../introduction/installation#发布配置)中定义，默认情况下使用 `local`。你也可以设置 `FILESYSTEM_DISK` 环境变量修改它。如果你想修改所用磁盘，可以传递自定义磁盘名到 `disk()` 方法：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('header_image')
+    ->disk('s3')
+```
+
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`disk()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 公共图片
+
+默认情况下，Filament 将为文件系统中图像生成临时 URL，除非[磁盘](#管理图片磁盘)设置为 `public`。如果你的图像存储在公共磁盘中，你可以将 `visibility()` 设置为 `public`：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('header_image')
+    ->visibility('public')
+```
+
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`visibility()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 自定义大小
+
+你可以将图片宽高传入 `imageWidth()` 和 `imageHeight()` 中，或者将二者同时传入给 `imageSize()`，来自定义图片大小：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('header_image')
+    ->imageWidth(200)
+
+ImageEntry::make('header_image')
+    ->imageHeight(50)
+
+ImageEntry::make('author.avatar')
+    ->imageSize(40)
+```
+
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`imageWidth()`、`imageHeight()` 和 `imageSize()` 方法也接受函数来动态计算它们的值。你可以将各种 Utility 作为参数注入到这些函数中。</UtilityInjection>
+
+<AutoScreenshot name="infolists/entries/image/size" alt="Image entry with custom size" version="5.x" />
+
+## 方形图片
+
+你可以使用 1:1 比例尺展示图片：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('author.avatar')
+    ->imageHeight(40)
+    ->square()
+```
+
+<AutoScreenshot name="infolists/entries/image/square" alt="Square image entry" version="5.x" />
+
+此外，你也可以传入一个布尔值，控制图片是否为方形：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('author.avatar')
+    ->imageHeight(40)
+    ->square(FeatureFlag::active())
+```
+
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`square()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 圆形图片
+
+你可以将图片设为圆形，这对渲染头像相当有用：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('author.avatar')
+    ->imageHeight(40)
+    ->circular()
+```
+
+<AutoScreenshot name="infolists/entries/image/circular" alt="Circular image entry" version="5.x" />
+
+此外，你也可以传入一个布尔值，控制图片是否为圆形：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('author.avatar')
+    ->imageHeight(40)
+    ->circular(FeatureFlag::active())
+```
+
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`circular()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 添加默认图片 URL
+
+将一个 URL 传入到 `defaultImageUrl()` 方法中，你可以在图片还不存在时，展示占位符图片：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('header_image')
+    ->defaultImageUrl(url('storage/posts/header-images/default.jpg'))
+```
+
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`defaultImageUrl()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 堆叠图片
+
+使用 `stacked()` 你可以将多个图像显示为重叠图像的堆栈：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('colleagues.avatar')
+    ->imageHeight(40)
+    ->circular()
+    ->stacked()
+```
+
+<AutoScreenshot name="infolists/entries/image/stacked" alt="Stacked image entry" version="5.x" />
+
+此外，你也可以传入一个布尔值，控制图片是否堆叠：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('colleagues.avatar')
+    ->imageHeight(40)
+    ->circular()
+    ->stacked(FeatureFlag::active())
+```
+
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`stacked()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+### 自定义堆叠环宽度
+
+默认环宽为 `3`，不过你可以自定义将其设为 `0` 到 `8`：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('colleagues.avatar')
+    ->imageHeight(40)
+    ->circular()
+    ->stacked()
+    ->ring(5)
+```
+
+<AutoScreenshot name="infolists/entries/image/stacked-ring" alt="Image entry with stacked ring width" version="5.x" />
+
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`ring()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+### 自定义堆叠数
+
+默认的堆叠数为 `4`，不过你可以使用 `0` 到 `8` 之间的数对其进行自定义：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('colleagues.avatar')
+    ->imageHeight(40)
+    ->circular()
+    ->stacked()
+    ->overlap(2)
+```
+
+<AutoScreenshot name="infolists/entries/image/stacked-overlap" alt="Image entry with stacked overlap" version="5.x" />
+
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`overlap()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 设置限制
+
+使用 `limit()`，你可以限制你要显示的图片数量最大值：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('colleagues.avatar')
+    ->imageHeight(40)
+    ->circular()
+    ->stacked()
+    ->limit(3)
+```
+
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`limit()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="infolists/entries/image/limited" alt="Limited image entry" version="5.x" />
+
+### 显示剩余图片数
+
+当设置限制时，你也可以传递 `limitedRemainingText()` 显示剩余的图片数量：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('colleagues.avatar')
+    ->imageHeight(40)
+    ->circular()
+    ->stacked()
+    ->limit(3)
+    ->limitedRemainingText()
+```
+
+<AutoScreenshot name="infolists/entries/image/limited-remaining-text" alt="Limited image entry with remaining text" version="5.x" />
+
+此外，你也可以传入一个布尔值，控制是否显示剩余数：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('colleagues.avatar')
+    ->imageHeight(40)
+    ->circular()
+    ->stacked()
+    ->limit(3)
+    ->limitedRemainingText(FeatureFlag::active())
+```
+
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`limitedRemainingText()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+#### 自定义剩余数文本大小
+
+默认情况下，剩余文本的大小是 `TextSize::Small`。你可以使用 `size` 参数将其自定义为 `TextSize::ExtraSmall`、`TextSize::Medium` 或 `TextSize::Large`： 
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+use Filament\Support\Enums\TextSize;
+
+ImageEntry::make('colleagues.avatar')
+    ->imageHeight(40)
+    ->circular()
+    ->stacked()
+    ->limit(3)
+    ->limitedRemainingText(size: TextSize::Large)
+```
+
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`limitedRemainingText()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 阻止检测文件存在与否
+
+当加载完 Schma 后，它将自动检测图片是否存在，以防止文件缺失错误。这全部在后台完成。当远程存储许多图片时，这可能会非常耗时。可以使用 `checkFileExistence(false)` 方法禁用此功能：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('attachment')
+    ->checkFileExistence(false)
+```
+
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`checkFileExistence()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 添加额外的 HTML 属性到图片中
+
+通过 `extraImgAttributes()` 方法，你可以传递额外的 HTML 属性给 `<img>` 元素。这些属性以数组的形式表示，数组的键为属性名，数组值是属性值：
+
+```php
+use Filament\Infolists\Components\ImageEntry;
+
+ImageEntry::make('logo')
+    ->extraImgAttributes([
+        'alt' => 'Logo',
+        'loading' => 'lazy',
+    ])
+```
+
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`extraImgAttributes()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+默认情况下，多次调用 `extraImgAttributes()` 将会覆盖之前的属性设置。如果你想要合并属性，可以传入 `merge:true` 给该方法。

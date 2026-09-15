@@ -1,0 +1,19 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/docs/12-components/03-fieldset.md"
+title: Fieldset Blade 组件
+---
+
+## 组件
+
+你可以使用 Fieldset 将多个表单字段分组到一起，标签可选：
+
+```blade
+<x-filament::fieldset>
+    <x-slot name="label">
+        Address
+    </x-slot>
+    
+    {{-- Form fields --}}
+</x-filament::fieldset>
+```

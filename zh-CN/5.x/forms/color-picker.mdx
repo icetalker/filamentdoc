@@ -1,0 +1,66 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/forms/docs/17-color-picker.md"
+title: Color picker
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+
+## 简介
+
+拾色器(ColorPicker)组件允许你以一系列格式选择颜色。
+
+默认情况下，组件使用的是十六进制格式：
+
+```php
+use Filament\Forms\Components\ColorPicker;
+
+ColorPicker::make('color')
+```
+
+<AutoScreenshot name="forms/fields/color-picker/simple" alt="Color picker" version="5.x" />
+
+Clicking the color swatch opens a color picker panel where users can visually select a color:
+
+<AutoScreenshot name="forms/fields/color-picker/panel" alt="Color picker with panel open" version="5.x" />
+
+## 设置颜色格式
+
+虽然默认使用十六进制格式，你也可以选择你想使用的颜色格式：
+
+```php
+use Filament\Forms\Components\ColorPicker;
+
+ColorPicker::make('hsl_color')
+    ->hsl()
+
+ColorPicker::make('rgb_color')
+    ->rgb()
+
+ColorPicker::make('rgba_color')
+    ->rgba()
+```
+
+<AutoScreenshot name="forms/fields/color-picker/formats" alt="Color pickers with different format options" version="5.x" />
+
+## 拾色器验证
+
+你可以使用 Laravel 的验证规则来验证拾色器的值：
+
+```php
+use Filament\Forms\Components\ColorPicker;
+
+ColorPicker::make('hex_color')
+    ->regex('/^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})\b$/')
+
+ColorPicker::make('hsl_color')
+    ->hsl()
+    ->regex('/^hsl\(\s*(\d+)\s*,\s*(\d*(?:\.\d+)?%)\s*,\s*(\d*(?:\.\d+)?%)\)$/')
+
+ColorPicker::make('rgb_color')
+    ->rgb()
+    ->regex('/^rgb\((\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})\)$/')
+
+ColorPicker::make('rgba_color')
+    ->rgba()
+    ->regex('/^rgba\((\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3}),\s*(\d*(?:\.\d+)?)\)$/')
+```

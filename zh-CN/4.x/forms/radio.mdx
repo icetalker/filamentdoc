@@ -1,0 +1,154 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/forms/docs/07-radio.md"
+title: Radio
+---
+import Aside from "@components/Aside.astro"
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+单选框(Radio)提供了一组单选按钮，用以从一组预定义选项中选择单个值：
+
+```php
+use Filament\Forms\Components\Radio;
+
+Radio::make('status')
+    ->options([
+        'draft' => 'Draft',
+        'scheduled' => 'Scheduled',
+        'published' => 'Published'
+    ])
+```
+
+<UtilityInjection set="formFields" version="4.x">除了静态值，`options()` 方法也接受函数静态计算。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/radio/simple" alt="Radio" version="4.x" />
+
+## 设置选项描述
+
+使用 `descriptions()` 方法，你可以为每个选项提供描述说明：
+
+```php
+use Filament\Forms\Components\Radio;
+
+Radio::make('status')
+    ->options([
+        'draft' => 'Draft',
+        'scheduled' => 'Scheduled',
+        'published' => 'Published'
+    ])
+    ->descriptions([
+        'draft' => 'Is not visible.',
+        'scheduled' => 'Will be visible.',
+        'published' => 'Is visible.'
+    ])
+```
+
+<UtilityInjection set="formFields" version="4.x">除了静态值，`descriptions()` 方法也接受函数静态计算。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/radio/option-descriptions" alt="Radio with option descriptions" version="4.x" />
+
+<Aside variant="info">
+    请确保在描述数组中与选项数组中使用的 `key` 是相同的，这样描述与选项才能匹配正确。 
+</Aside>
+
+## 将选项放置在同一行
+
+你可能希望让所有选项显示在同一行，请使用 `inline()` 方法：
+
+```php
+use Filament\Forms\Components\Radio;
+
+Radio::make('feedback')
+    ->label('Like this post?')
+    ->boolean()
+    ->inline()
+```
+
+<AutoScreenshot name="forms/fields/radio/inline" alt="Inline toggle buttons" version="4.x" />
+
+或者，你也可以传入一个布尔值，以控制选项是否放置在同一行中：
+
+```php
+use Filament\Forms\Components\Radio;
+
+Radio::make('feedback')
+    ->label('Like this post?')
+    ->boolean()
+    ->inline(FeatureFlag::active())
+```
+
+<UtilityInjection set="formFields" version="4.x">除了静态值，`inline()` 方法也接受函数静态计算。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 禁用指定选项
+
+你可以使用 `disableOptionWhen()` 方法禁用指定选项。它接受一个闭包，在该闭包中确定指定值 `$value` 的选项是否禁用：
+
+```php
+use Filament\Forms\Components\Radio;
+
+Radio::make('status')
+    ->options([
+        'draft' => 'Draft',
+        'scheduled' => 'Scheduled',
+        'published' => 'Published',
+    ])
+    ->disableOptionWhen(fn (string $value): bool => $value === 'published')
+```
+
+<UtilityInjection set="formFields" version="4.x" extras="Option value;;mixed;;$value;;The value of the option to disable.||Option label;;string | Illuminate\Contracts\Support\Htmlable;;$label;;The label of the option to disable.">你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/radio/disabled-option" alt="Radio with disabled option" version="4.x" />
+
+如果你想检索未被禁用的选项，比如，用于验证数据，你可以使用 `getEnabledOptions()`：
+
+```php
+use Filament\Forms\Components\Radio;
+
+Radio::make('status')
+    ->options([
+        'draft' => 'Draft',
+        'scheduled' => 'Scheduled',
+        'published' => 'Published',
+    ])
+    ->disableOptionWhen(fn (string $value): bool => $value === 'published')
+    ->in(fn (Radio $component): array => array_keys($component->getEnabledOptions()))
+```
+
+关于 `in()` 函数的更多信息，请查阅[验证文档](validation#in)。
+
+## 布尔值选项
+
+你可以使用 `boolean()` 方法，来表示简单的布尔值，如"是"和"否"选项：
+
+```php
+use Filament\Forms\Components\Radio;
+
+Radio::make('feedback')
+    ->label('Like this post?')
+    ->boolean()
+```
+
+<AutoScreenshot name="forms/fields/radio/boolean" alt="Boolean radio" version="4.x" />
+
+要自定义“是”标签，你可以在 `boolean()` 方法中使用 `trueLabel` 参数：
+
+```php
+use Filament\Forms\Components\Radio;
+
+Radio::make('feedback')
+    ->label('Like this post?')
+    ->boolean(trueLabel: 'Absolutely!')
+```
+
+要自定义“否”标签，你可以在 `boolean()` 方法中使用 `falseLabel` 参数：
+
+```php
+use Filament\Forms\Components\Radio;
+
+Radio::make('feedback')
+    ->label('Like this post?')
+    ->boolean(falseLabel: 'Not at all!')
+```

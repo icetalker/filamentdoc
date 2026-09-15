@@ -62,7 +62,7 @@ protected function getStats(): array
 }
 ```
 
-`descriptionIcon()` 方法也接收第二个参数，以在图标放到描述之前而非之后：
+`descriptionIcon()` 方法也接收第二个参数，以将图标放到描述之前而非之后：
 
 ```php
 use Filament\Support\Enums\IconPosition;
@@ -170,7 +170,7 @@ protected static bool $isLazy = false;
 
 ## 添加标题和描述
 
-你页可以通过重写 `$heading` 和 `$description` 属性在 Widget 上方添加标题和描述文本：
+你也可以通过重写 `$heading` 和 `$description` 属性在 Widget 上方添加标题和描述文本：
 
 ```php
 protected ?string $heading = 'Analytics';

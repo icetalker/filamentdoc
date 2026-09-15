@@ -36,7 +36,7 @@ class Post extends Model
 }
 ```
 
-要在创建时自动设置 `team_id`，你可以使用[观察者](https://laravel.com/docs/eloquent#observers)：
+要在记录创建时自动设置 `team_id`，你可以使用[观察者](https://laravel.com/docs/eloquent#observers)：
 
 ```php
 class PostObserver
@@ -54,7 +54,7 @@ class PostObserver
 
 ## 设置租户
 
-要设置租户，你需要在[配置](configuration)中指定"租户"(比如-团队 team 或组织 organization)模型:
+要设置租户，你需要在[配置](configuration)中指定"租户"(比如，团队 team 或组织 organization)模型:
 
 ```php
 use App\Models\Team;
@@ -112,7 +112,7 @@ class User extends Authenticatable implements FilamentUser, HasTenants
 
 ## 添加租户注册页面
 
-注册页面将允许用户创建新租户
+注册页面将允许用户创建新租户。
 
 登录后访问你的应用时，如果用户还没有租户，他们将被重定向到此页面。
 
@@ -238,7 +238,7 @@ $tenant = Filament::getTenant();
 
 ### 使用 Laravel Spark
 
-Filament 提供 [Laravel Spark](https://spark.laravel.com) 的账单集成。你的用户可以开始定义并管理它们的账单信息。
+Filament 提供 [Laravel Spark](https://spark.laravel.com) 的账单集成。你的用户可以开启订阅并管理它们的账单信息。
 
 要安装该集成，首先要[安装 Spark](https://spark.laravel.com/docs/2.x/installation.html) 并为你的租户模型配置它。
 
@@ -248,7 +248,7 @@ Filament 提供 [Laravel Spark](https://spark.laravel.com) 的账单集成。你
 composer require filament/spark-billing-provider
 ```
 
-在[配置](configuration)，将 Spark 设置为 `tenantBillingProvider()`：
+在[配置](configuration)，将 `tenantBillingProvider()` 设置为 Spark`：
 
 ```php
 use Filament\Billing\Providers\SparkBillingProvider;
@@ -327,7 +327,7 @@ class ExampleBillingProvider implements Provider
 
 ### 自定义账单路由 slug
 
-使用[配置](configuration)中的 `tenantBillingRouteSlug` 方法，你可以自定义用于账单路由的 URL slug：
+在[配置](configuration)中使用 `tenantBillingRouteSlug()` 方法，你可以自定义用于账单路由的 URL slug：
 
 ```php
 use Filament\Panel;

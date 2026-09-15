@@ -1,0 +1,35 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/forms/docs/20-code-editor.md"
+title: 代码编辑器
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+代码编辑器允许你在文本框中显示行号编写代码。默认情况下，代码高亮并不启用。
+
+```php
+use Filament\Forms\Components\CodeEditor;
+
+CodeEditor::make('code')
+```
+
+<AutoScreenshot name="forms/fields/code-editor/simple" alt="Code editor" version="4.x" />
+
+## 语言语法高亮
+
+使用 `language()` 方法，你可以修改代码编辑器的语言语法高亮。该编辑器支持 CSS、HTML、JavaScript、Json 和 PHP 的高亮。你可以打开 `Filament\Forms\Components\CodeEditor\Enums\Language` 枚举类查看它支持的全列表。比如，要启用 JavaScript 的语法高亮，你可以使用 `Language::JavaScript` 枚举值：
+
+```php
+use Filament\Forms\Components\CodeEditor;
+use Filament\Forms\Components\CodeEditor\Enums\Language;
+
+CodeEditor::make('code')
+    ->language(Language::JavaScript)
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值外，`language()` 方法同时也接受通过函数动态设置其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/code-editor/language" alt="Code editor with syntax highlighting" version="4.x" />

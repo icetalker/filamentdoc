@@ -1,0 +1,506 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/schemas/docs/08-primes.md"
+title: Prime components
+---
+import Aside from "@components/Aside.astro"
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+在 Filament Schema 中，Prime 组件是最基本的构建块，可用于将任意内容（例如文本和图像）插入到 Schema 中。顾名思义，Prime 组件不可分割，且无法简化。Filament 提供了一组内置的 Prime 组件：
+
+- [Text](#文本组件)
+- [Icon](#图标组件)
+- [Image](#图像组件)
+- [无序列表](#无序列表组件)
+
+你也可以[创建自己的自定义组件](custom-components)以将自己的任意内容添加到 Schema 中。
+
+<AutoScreenshot name="primes/overview/example" alt="An example of using prime components to set up two-factor authentication." version="5.x" />
+
+本例中，Prime 组件用于向用户显示说明、用户可以扫描的二维码以及用户可以保存的恢复码列表：
+
+```php
+use Filament\Actions\Action;
+use Filament\Schemas\Components\Image;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Text;
+use Filament\Schemas\Components\UnorderedList;
+use Filament\Support\Enums\FontWeight;
+use Filament\Support\Enums\TextSize;
+
+$schema
+    ->components([
+        Text::make('Scan this QR code with your authenticator app:')
+            ->color('neutral'),
+        Image::make(
+            url: asset('images/qr.jpg'),
+            alt: 'QR code to scan with an authenticator app',
+        )
+            ->imageHeight('12rem')
+            ->alignCenter(),
+        Section::make()
+            ->schema([
+                Text::make('Please save the following recovery codes in a safe place. They will only be shown once, but you\'ll need them if you lose access to your authenticator app:')
+                    ->weight(FontWeight::Bold)
+                    ->color('neutral'),
+                UnorderedList::make(fn (): array => array_map(
+                    fn (string $recoveryCode): Text => Text::make($recoveryCode)
+                        ->copyable()
+                        ->fontFamily(FontFamily::Mono)
+                        ->size(TextSize::ExtraSmall)
+                        ->color('neutral'),
+                    ['tYRnCqNLUx-3QOLNKyDiV', 'cKok2eImKc-oWHHH4VhNe', 'C0ZstEcSSB-nrbyk2pv8z', '49EXLRQ8MI-FpWywpSDHE', 'TXjHnvkUrr-KuiVJENPmJ', 'BB574ookll-uI20yxP6oa', 'BbgScF2egu-VOfHrMtsCl', 'cO0dJYqmee-S9ubJHpRFR'],
+                ))
+                    ->size(TextSize::ExtraSmall),
+            ])
+            ->compact()
+            ->secondary(),
+    ])
+```
+
+虽然可以使用[信息列表的文本条目](../infolists/text-entry) 在 Schema 渲染文本，但条目旨在渲染实体的标签-值详细信息（例如 Eloquent 模型），而不是渲染任意文本。Prime 组件更适合此目的。信息可以被当作更类似于 HTML 中的 [描述列表](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl)。
+
+Prime 组件类可以在 `Filament\Schemas\Components` 命名空间中找到。它们位于组件的 Schma 数组中。
+
+## 文本组件
+
+使用 `Text` 组件，可以将文本插入到 Schema。请将文本内容传入到 `make()` 方法中：
+
+```php
+use Filament\Schemas\Components\Text;
+
+Text::make('Modifying these permissions may give users access to sensitive information.')
+```
+
+<AutoScreenshot name="primes/text/simple" alt="Text" version="5.x" />
+
+要渲染原始 HTML 内容，请将 `HtmlString` 对象传递给 `make()` 方法：
+
+```php
+use Filament\Schemas\Components\Text;
+use Illuminate\Support\HtmlString;
+
+Text::make(new HtmlString('<strong>Warning:</strong> Modifying these permissions may give users access to sensitive information.'))
+```
+
+<Aside variant="danger">
+    请注意，你需要确保 HTML 渲染是安全的，否则应用可能会有 XSS 攻击漏洞。
+</Aside>
+
+<AutoScreenshot name="primes/text/html" alt="Text with HTML" version="5.x" />
+
+要渲染 Markdown，你可以使用 Laravel 的 `str()` 辅助函数将 Markdown 转换成 HTML，并将其转换成 `HtmlString` 对象：
+
+```php
+use Filament\Schemas\Components\Text;
+
+Text::make(
+    str('**Warning:** Modifying these permissions may give users access to sensitive information.')
+        ->inlineMarkdown()
+        ->toHtmlString(),
+)
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`make()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+### 自定义文本颜色
+
+你可以为文本设置[颜色](../styling/colors)：
+
+```php
+use Filament\Schemas\Components\Text;
+
+Text::make('Information')
+    ->color('info')
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`color()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="primes/text/color" alt="Text in the info color" version="5.x" />
+
+### 使用中性颜色
+
+默认情况下，文本颜色设置为 `gray`，与背景相比通常相当暗淡。你可以使用 `color('neutral')` 方法将其变得更暗：
+
+```php
+use Filament\Schemas\Components\Text;
+
+Text::make('Modifying these permissions may give users access to sensitive information.')
+
+Text::make('Modifying these permissions may give users access to sensitive information.')
+    ->color('neutral')
+```
+
+<AutoScreenshot name="primes/text/neutral" alt="Text in the neutral color" version="5.x" />
+
+### 显示为徽章
+
+默认情况下，文本非常简单，没有背景色。你可以使用 `badge()` 方法使其显示为“徽章”。一个很好的用例是状态，其中可能需要显示一个带有与状态匹配的[颜色](#自定义文本颜色)的徽章：
+
+```php
+use Filament\Schemas\Components\Text;
+
+Text::make('Warning')
+    ->color('warning')
+    ->badge()
+```
+
+<AutoScreenshot name="primes/text/badge" alt="Text as badge" version="5.x" />
+
+或者，你可以传入一个布尔值控制文本是否显示为徽章：
+
+```php
+use Filament\Schemas\Components\Text;
+
+Text::make('Warning')
+    ->color('warning')
+    ->badge(FeatureFlag::active())
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`badge()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+#### 添加图标到徽章中
+
+你也可以添加[图标](../styling/icons)到徽章中：
+
+```php
+use Filament\Schemas\Components\Text;
+use Filament\Support\Icons\Heroicon;
+
+Text::make('Warning')
+    ->color('warning')
+    ->badge()
+    ->icon(Heroicon::ExclamationTriangle)
+```
+
+<AutoScreenshot name="primes/text/badge-icon" alt="Text as badge with an icon" version="5.x" />
+
+### 自定义文本大小
+
+文本默认字体较小，但你可以将其更改为 `TextSize::ExtraSmall`、`TextSize::Medium` 或 `TextSize::Large`。
+
+例如，你可以使用 `size(TextSize::Large)` 放大文本：
+
+```php
+use Filament\Schemas\Components\Text;
+use Filament\Support\Enums\TextSize;
+
+Text::make('Modifying these permissions may give users access to sensitive information.')
+    ->size(TextSize::Large)
+```
+
+<AutoScreenshot name="primes/text/large" alt="Text entry in a large font size" version="5.x" />
+
+### 自定义字体粗细
+
+文本条目默认使用常规字体粗细，但你可以将其更改为以下任意选项：`FontWeight::Thin`、`FontWeight::ExtraLight`、`FontWeight::Light`、`FontWeight::Medium`、`FontWeight::SemiBold`、`FontWeight::Bold`、`FontWeight::ExtraBold` 或 `FontWeight::Black`。
+
+例如，你可以使用 `weight(FontWeight::Bold)` 将字体设置为粗体：
+
+```php
+use Filament\Schemas\Components\Text;
+use Filament\Support\Enums\FontWeight;
+
+Text::make('Modifying these permissions may give users access to sensitive information.')
+    ->weight(FontWeight::Bold)
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`weight()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="primes/text/bold" alt="Text entry in a bold font" version="5.x" />
+
+### 自定义字体系列
+
+你可以将文本字体系列更改为以下任意选项：`FontFamily::Sans`、`FontFamily::Serif` 或 `FontFamily::Mono`。
+
+例如，你可以使用 `fontFamily(FontFamily::Mono)` 将字体设置为等宽字体：
+
+```php
+use Filament\Support\Enums\FontFamily;
+use Filament\Schemas\Components\Text;
+
+Text::make('28o.-AK%D~xh*.:[4"3)zPiC')
+    ->fontFamily(FontFamily::Mono)
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`fontFamily()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="primes/text/mono" alt="Text entry in a monospaced font" version="5.x" />
+
+### 添加 Tooltip 到文本组件
+
+你可以使用 `tooltip()` 方法向文本组件添加工具提示：
+
+```php
+use Filament\Schemas\Components\Text;
+
+Text::make('28o.-AK%D~xh*.:[4"3)zPiC')
+    ->tooltip('Your secret recovery code')
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`tooltip()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="primes/text/tooltip" alt="Text with a tooltip" version="5.x" />
+
+### 使用 JavaScript 确定文本内容
+
+你可以使用 JavaScript 确定文本内容。如果你想根据[表单字段](../forms/overview)的状态显示不同的消息，而无需向服务器发出重新渲染 Schema 的请求，这将非常有用。为此，你可以使用 `js()` 方法：
+
+```php
+use Filament\Schemas\Components\Text;
+
+Text::make(<<<'JS'
+    $get('name') ? `Hello, ${$get('name')}` : 'Please enter your name.'
+    JS)
+    ->js()
+```
+
+[`$state`](../forms/overview#注入字段的当前状态) 和 [`$get()`](../forms/overview#注入另一个字段的状态) utility 可以在 JavaScript 上下文中使用，因此你可以使用它们来获取 Schema 中字段的状态。
+
+## 图标组件
+
+使用 `Icon` 组件，你可以将图标插入到 Schema 中。请将[图标](../styling/icons) 传入到 `make()` 方法中：
+
+```php
+use Filament\Schemas\Components\Icon;
+use Filament\Support\Icons\Heroicon;
+
+Icon::make(Heroicon::Star)
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`make()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="primes/icon/simple" alt="Icon" version="5.x" />
+
+### 自定义图标颜色
+
+你可以为图标设置[颜色](../styling/colors)：
+
+```php
+use Filament\Schemas\Components\Icon;
+use Filament\Support\Icons\Heroicon;
+
+Icon::make(Heroicon::ExclamationCircle)
+    ->color('danger')
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`color()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="primes/icon/color" alt="Icon in the danger color" version="5.x" />
+
+### Customizing the icon size
+
+The default icon size is `IconSize::Medium`, but you may customize the size to be either `IconSize::ExtraSmall`, `IconSize::Small`, `IconSize::Large`, `IconSize::ExtraLarge` or `IconSize::TwoExtraLarge`:
+
+```php
+use Filament\Schemas\Components\Icon;
+use Filament\Support\Enums\IconSize;
+use Filament\Support\Icons\Heroicon;
+
+Icon::make(Heroicon::Star)
+    ->size(IconSize::Large)
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `size()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+
+<AutoScreenshot name="primes/icon/sizes" alt="Icons rendered at every available size for comparison" version="5.x" />
+
+### 添加 Tooltip 到图标组件中
+
+你可以使用 `tooltip()` 方法将 Tooltip 添加到图标组件中：
+
+```php
+use Filament\Schemas\Components\Icon;
+use Filament\Support\Icons\Heroicon;
+
+Icon::make(Heroicon::ExclamationTriangle)
+    ->tooltip('Warning')
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`tooltip()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="primes/icon/tooltip" alt="Icon with a tooltip" version="5.x" />
+
+## 图像组件
+
+使用 `Image` 组件可以将图像插入到 Schema 中。请将图片 URL 及 alt 文本传入到 `make()` 方法中：
+
+```php
+use Filament\Schemas\Components\Image;
+
+Image::make(
+    url: asset('images/qr.jpg'),
+    alt: 'QR code to scan with an authenticator app',
+)
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`make()` 方法的参数也接受函数动态计算它们的值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="primes/image/simple" alt="Image" version="5.x" />
+
+### 自定义图像大小
+
+你可以将图像的尺寸传入到 `imageWidth()` 和 `imageHeight()` 或者 `imageSize()` 中自定义图像大小：
+
+```php
+use Filament\Schemas\Components\Image;
+
+Image::make(
+    url: asset('images/qr.jpg'),
+    alt: 'QR code to scan with an authenticator app',
+)
+    ->imageWidth('12rem')
+
+Image::make(
+    url: asset('images/qr.jpg'),
+    alt: 'QR code to scan with an authenticator app',
+)
+    ->imageHeight('12rem')
+
+Image::make(
+    url: asset('images/qr.jpg'),
+    alt: 'QR code to scan with an authenticator app',
+)
+    ->imageSize('12rem')
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`imageWidth()`、`imageHeight()` 和 `imageSize()` 方法也可以接受函数来动态计算它们的值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="primes/image/size" alt="Image with a custom size" version="5.x" />
+
+### 对齐图像
+
+你可以使用 `alignStart()`、`alignCenter()` 或 `alignEnd()` 方法将图像对齐到开始位置（在从左到右的界面中为左侧，在从右到左的界面中为右侧）、中心或结束位置（在从左到右的界面中为右侧，在从右到左的界面中为左侧）：
+
+```php
+use Filament\Schemas\Components\Image;
+
+Image::make(
+    url: asset('images/qr.jpg'),
+    alt: 'QR code to scan with an authenticator app',
+)
+    ->alignStart() // This is the default alignment.
+
+Image::make(
+    url: asset('images/qr.jpg'),
+    alt: 'QR code to scan with an authenticator app',
+)
+    ->alignCenter()
+
+Image::make(
+    url: asset('images/qr.jpg'),
+    alt: 'QR code to scan with an authenticator app',
+)
+    ->alignEnd()
+```
+
+或者，你可以将 `Alignment` 枚举传递给 `alignment()` 方法：
+
+```php
+use Filament\Schemas\Components\Image;
+use Filament\Support\Enums\Alignment;
+
+Image::make(
+    url: asset('images/qr.jpg'),
+    alt: 'QR code to scan with an authenticator app',
+)
+    ->alignment(Alignment::Center)
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`alignment()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="primes/image/alignment" alt="Image with a custom alignment" version="5.x" />
+
+### 添加 Tooltip 到图像组件中
+
+你可以使用 `tooltip()` 方法将 Tooltip 添加到图像组件中：
+
+```php
+use Filament\Schemas\Components\Image;
+
+Image::make(
+    url: asset('images/qr.jpg'),
+    alt: 'QR code to scan with an authenticator app',
+)
+    ->tooltip('Scan this QR code with your authenticator app')
+    ->alignCenter()
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`tooltip()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="primes/image/tooltip" alt="Image with a tooltip" version="5.x" />
+
+## 无序列表组件
+
+使用 `UnorderedList` 组件可以将无序列表插入到 Schema 中。列表项（包括纯文本或 [文本组件](#文本组件)）将传递给 `make()` 方法：
+
+```php
+use Filament\Schemas\Components\UnorderedList;
+
+UnorderedList::make([
+    'Tables',
+    'Schemas',
+    'Actions',
+    'Notifications',
+])
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`make()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="primes/unordered-list/simple" alt="Unordered list" version="5.x" />
+
+文本组件可以用作列表项，这样你就可以自定义每个项的格式：
+
+```php
+use Filament\Schemas\Components\Text;
+use Filament\Schemas\Components\UnorderedList;
+use Filament\Support\Enums\FontFamily;
+
+UnorderedList::make([
+    Text::make('Tables')->fontFamily(FontFamily::Mono),
+    Text::make('Schemas')->fontFamily(FontFamily::Mono),
+    Text::make('Actions')->fontFamily(FontFamily::Mono),
+    Text::make('Notifications')->fontFamily(FontFamily::Mono),
+])
+```
+
+### 自定义列表项大小
+
+如果要修改列表内容的文本大小，你可能需要调整项目的大小以匹配。为此，你可以使用 `size()` 方法。列表项默认字体较小，但你可以将其更改为 `TextSize::ExtraSmall`、`TextSize::Medium` 或 `TextSize::Large`。
+
+例如，你可以使用 `size(TextSize::Large)` 放大列表项：
+
+```php
+use Filament\Schemas\Components\Text;
+use Filament\Schemas\Components\UnorderedList;
+
+UnorderedList::make([
+    Text::make('Tables')->size(TextSize::Large),
+    Text::make('Schemas')->size(TextSize::Large),
+    Text::make('Actions')->size(TextSize::Large),
+    Text::make('Notifications')->size(TextSize::Large),
+])
+    ->size(TextSize::Large)
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`size()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="primes/unordered-list/large" alt="Unordered list with large bullets" version="5.x" />
+
+## 添加其他 HTML 属性到 prime 组件
+
+你可以通过 `extraAttributes()` 方法向组件传递额外的 HTML 属性，这些属性将被合并到其外部 HTML 元素上。这些属性应该用一个数组表示，其中键是属性名称，值是属性值：
+
+```php
+use Filament\Schemas\Components\Text;
+
+Text::make('Modifying these permissions may give users access to sensitive information.')
+    ->extraAttributes(['class' => 'custom-text-style'])
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`extraAttributes()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+默认情况下，多次调用 `extraAttributes()` 将覆盖之前的属性。如果你希望合并属性，可以向该方法传递 `merge: true`。

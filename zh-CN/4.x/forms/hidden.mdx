@@ -1,0 +1,17 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/forms/docs/21-hidden.md"
+title: Hidden
+---
+
+## 简介
+
+Hidden 组件允许你在表单中创建一个持有值的隐藏字段。
+
+```php
+use Filament\Forms\Components\Hidden;
+
+Hidden::make('token')
+```
+
+请注意，对于了解如何使用浏览器的开发者工具的用户而言，该值仍然是可编辑的。不要使用该字段去存储敏感信息或者只读信息。

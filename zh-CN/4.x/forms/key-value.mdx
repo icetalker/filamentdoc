@@ -1,0 +1,201 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/forms/docs/16-key-value.md"
+title: Key-value
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+键值字段(KeyValue)允许你与一维 JSON 对象进行交互：
+
+```php
+use Filament\Forms\Components\KeyValue;
+
+KeyValue::make('meta')
+```
+
+<AutoScreenshot name="forms/fields/key-value/simple" alt="Key-value" version="4.x" />
+
+如果你在 Eloquent 中保存数据，请确保在模型属性上添加 `array` [强制转换(casts)](https://laravel.com/docs/eloquent-mutators#array-and-json-casting)：
+
+```php
+use Illuminate\Database\Eloquent\Model;
+
+class Post extends Model
+{
+    protected $casts = [
+        'meta' => 'array',
+    ];
+
+    // ...
+}
+```
+
+## 添加行
+
+该字段下面有一个 Action 按钮，允许用户添加新行。
+
+## 设置添加按钮标签
+
+使用 `addActionLabel()` 方法，你可以设置添加按钮上显示的标签文本：
+
+```php
+use Filament\Forms\Components\KeyValue;
+
+KeyValue::make('meta')
+    ->addActionLabel('Add property')
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`addActionLabel()` 方法也接受一个函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+### 阻止用户添加行
+
+使用 `addable(false)` 方法，你可以阻止用户添加行：
+
+```php
+use Filament\Forms\Components\KeyValue;
+
+KeyValue::make('meta')
+    ->addable(false)
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`addable()` 方法也接受一个函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 删除行
+
+每个项目上都有一个 Action 按钮，用以删除行。
+
+### 防止用户删除行
+
+使用 `deletable(false)` 方法，你可以阻止用户删除行：
+
+```php
+use Filament\Forms\Components\KeyValue;
+
+KeyValue::make('meta')
+    ->deletable(false)
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`deletable()` 方法也接受一个函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 编辑键
+
+### 自定义键字段标签
+
+使用 `keyLabel()` 方法，你可以自定义键字段的标签：
+
+```php
+use Filament\Forms\Components\KeyValue;
+
+KeyValue::make('meta')
+    ->keyLabel('Property name')
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`keyLabel()` 方法也接受一个函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+### 添加 Key 字段占位符
+
+使用 `keyPlaceholder()` 方法，你也可以为键字段添加占位符：
+
+```php
+use Filament\Forms\Components\KeyValue;
+
+KeyValue::make('meta')
+    ->keyPlaceholder('Property name')
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`keyPlaceholder()` 方法也接受一个函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+### 阻止用户编辑键
+
+使用 `editableKeys(false)` 方法，你可以阻止用户编辑键：
+
+```php
+use Filament\Forms\Components\KeyValue;
+
+KeyValue::make('meta')
+    ->editableKeys(false)
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`editableKeys()` 方法也接受一个函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 编辑值
+
+### 自定义值字段标签
+
+使用 `valueLabel()` 方法，你可以自定义值字段的标签：
+
+```php
+use Filament\Forms\Components\KeyValue;
+
+KeyValue::make('meta')
+    ->valueLabel('Property value')
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`valueLabel()` 方法也接受一个函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+### 添加值字段占位符
+
+使用 `valuePlaceholder()` 方法，你也可以为值字段添加占位符：
+
+```php
+use Filament\Forms\Components\KeyValue;
+
+KeyValue::make('meta')
+    ->valuePlaceholder('Property value')
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`valuePlaceholder()` 方法也接受一个函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+### 阻止用户编辑值
+
+使用 `editableValues(false)` 方法，你可以阻止用户编辑值：
+
+```php
+use Filament\Forms\Components\KeyValue;
+
+KeyValue::make('meta')
+    ->editableValues(false)
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`editableValues()` 方法也接受一个函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 行重新排序
+
+使用 `reorderable()` 方法，你可以允许用户在表格内对行进行重新排序：
+
+```php
+use Filament\Forms\Components\KeyValue;
+
+KeyValue::make('meta')
+    ->reorderable()
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`reorderable()` 方法也接受一个函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/key-value/reorderable" alt="Key-value with reorderable rows" version="4.x" />
+
+## 自定义键值字段 Action 对象
+
+该字段使用 Action 对象来轻松定义其中的按钮。你可以传入一个函数到 Action 注册方法中自定义这些按钮。这个函数可以访问 `$action` 对象，用以[自定义](../actions/overview)。以下方法可用于自定义 Action：
+
+- `addAction()`
+- `deleteAction()`
+- `reorderAction()`
+
+下面是如何自定义 Action 的一个示例：
+
+```php
+use Filament\Actions\Action;
+use Filament\Forms\Components\KeyValue;
+use Filament\Support\Icons\Heroicon;
+
+KeyValue::make('meta')
+    ->deleteAction(
+        fn (Action $action) => $action->icon(Heroicon::XMark),
+    )
+```
+
+<UtilityInjection set="formFields" version="4.x" extras="Action;;Filament\Actions\Action;;$action;;The action object to customize.">该 Action 注册方法可以注入各种 utility 作为参数。</UtilityInjection>

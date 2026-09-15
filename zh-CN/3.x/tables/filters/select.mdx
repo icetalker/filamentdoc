@@ -8,7 +8,7 @@ import LaracastsBanner from "@components/LaracastsBanner.astro"
 
 ## 概述
 
-通常，你可能希望使用[下拉选择(Selcet)字段](../../forms/fields/select)而非复选框。你希望用户可以根据一组预定义选项过滤列字段时，尤其如此。为此，你可以使用 `SelectFilter`` 类创建一个过滤器：
+通常，你可能希望使用[下拉选择(Selcet)字段](../../forms/fields/select)而非复选框。你希望用户可以根据一组预定义选项过滤列字段时，尤其如此。为此，你可以使用 `SelectFilter` 类创建一个过滤器：
 
 ```php
 use Filament\Tables\Filters\SelectFilter;
@@ -122,7 +122,7 @@ SelectFilter::make('status')
 
 ## 默认应用 Select 过滤器
 
-使用 `default()` 方法，你可以设置默认启用 Select 过滤器。l如果使用单选 Select 过滤器，`default()` 方法接受一个单一选项值。如果使用 `multiple()` 多选 Select 过滤器，`default()` 方法接受一个选项值数组：
+使用 `default()` 方法，你可以设置默认启用 Select 过滤器。如果使用单选 Select 过滤器，`default()` 方法接受一个单一选项值。如果使用 `multiple()` 多选 Select 过滤器，`default()` 方法接受一个选项值数组：
 
 ```php
 use Filament\Tables\Filters\SelectFilter;

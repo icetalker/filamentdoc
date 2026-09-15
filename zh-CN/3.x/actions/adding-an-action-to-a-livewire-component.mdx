@@ -198,9 +198,9 @@ public function deleteAction(): Action
 </div>
 ```
 
-## 修改 Action
+## 链式调用 Action
 
-通过调用 `replaceMountedAction()` 方法，你可以在当前 Action 执行完毕后，将其替换成其他 Action。这样，你就可以链式调用多个 Action：
+通过调用 `replaceMountedAction()` 方法，你可以链式调用多个 Action，这样你就可以可以在当前 Action 执行完毕后，将其替换成其他 Action：
 
 ```php
 use App\Models\Post;
@@ -235,7 +235,7 @@ public function publishAction(): Action
 }
 ```
 
-现在，当第一个 Action 提交后，第二个 Action 会在第一个的地方打开。原本传递到第一个 Action 的[参数](#传递-action-参数)将会传递到第二个 Action，这样你就可以使用它们在请求间持久化数据。
+现在，当第一个 Action 提交后，第二个 Action 会在原先第一个 Action 的位置打开。原本传递到第一个 Action 的[参数](#传递-action-参数)将会传递到第二个 Action，这样你就可以使用它们在请求间持久化数据。
 
 如果第一个 Action 取消了，第二个就不会打开。如果第二个取消，第一个已经运行过，就不能再取消。
 

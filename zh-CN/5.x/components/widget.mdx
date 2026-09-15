@@ -1,0 +1,35 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/12-components/02-widget.md"
+title: Rendering a widget in a Blade view
+---
+import Aside from "@components/Aside.astro"
+
+<Aside variant="warning">
+    继续之前，请确保项目中已经安装了 `filament/widgets`。你可以运行如下命令检查是否已安装： 
+
+    ```bash
+    composer show filament/widgets
+    ```
+
+    如果还未安装，请转到[安装指南](../introduction/installation#安装单个组件)，并根据指示配置**单个组件**。
+</Aside>
+
+## 创建 Widget
+
+使用 `make:filament-widget` 命令可以生成新的 Widget。关于自定义和使用详情，请查阅 [Widget 文档](../widgets).
+
+## 添加 Widget
+
+Widget 是 Livewire 组件，因此你可以使用 `@livewire` 指令轻松地在任何 Blade 视图中渲染 Widget：
+
+```blade
+<div>
+    @livewire(\App\Livewire\Dashboard\PostsChart::class)
+</div>
+```
+
+<Aside variant="info">
+    如果你正在使用[表格 widget](../widgets/overview#表格-widget)，请确保安装 `filament/tables`。  
+    请查阅[安装指南](../introduction/installation#安装单个组件)并根据相关步骤配置**单个组件**。
+</Aside>

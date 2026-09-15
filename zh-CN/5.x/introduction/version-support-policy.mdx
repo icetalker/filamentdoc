@@ -1,0 +1,35 @@
+---
+sidebar_position: 4
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/01-introduction/06-version-support-policy.md"
+title: 版本支持政策
+contents: false
+---
+
+## 介绍
+
+| 版本    | 新特性                    | 漏洞修复                         | 安全修复                      |
+|---------|----------------------------|------------------------------------|-------------------------------------|
+| 1.x     | ❌ ended Jan 1 2022         | ❌ ended Jan 1 2025                 | ❌ ended Jul 1 2025                  |
+| 2.x     | ❌ ended Jul 1 2023         | ❌ ended Jan 1 2025                 | ❌ ended Jan 1 2026                  |
+| 3.x     | ❌ ended Aug 1 2024         | ✅ until Aug 1 2026                 | ✅ until Jan 1 2028                  |
+| 4.x     | ✅                          | ✅ until Jan 15 2027                | ✅ until Jan 15 2028                 |
+| 5.x     | ✅ until 6.x stable release | ✅ ~1 year after 6.x stable release | ✅ ~2 years after 6.x stable release |
+
+## 新特性
+
+只有最新的主版本接受新特性 PR，除了特殊情况。一旦发布新版本，Filament 团队将不再接受针对旧版本新特性的提交。任何打开的拉取请求(PR)将会被转到最新的主版本或者关闭，这取决于它与新的目标分支是否有冲突。 
+
+## Bug 修复
+
+主版本发布后，Filament 团队将继续合并针对旧版本 bug 修复的 PR 持续一年，一年后，针对旧版本 PR 将不再接受。
+
+Filament 团队将按时间顺序对支持的斑斑进行漏洞报告处理，即便某些漏洞可能会被优先处理。漏洞修复通常只针对最新的主要版本。但是，贡献者可以通过提交拉取请求(PR)来将修复移植到其他支持的旧版本中。
+
+## 安全修复
+
+Filament 团队当前计划为主要版本提供安全修复至少两年的支持。
+
+如果你发现了 Filament 的安全漏洞，请[通过 GitHub 提交](https://github.com/filamentphp/filament/security/advisories)。所有安全漏洞都将被快速处理。
+
+请注意，Filament 版本可能接收安全修复，但其底层依赖项(PHP、Laravel 和 Livewire)可能不再受支持。因此，使用更早版本的 Filament 的应用可能仍然被这些依赖项的安全问题所攻击。

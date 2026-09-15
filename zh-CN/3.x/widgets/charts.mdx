@@ -308,7 +308,7 @@ export default defineConfig({
 
 ### 步骤 4: 在 Filament 中注册该 JavaScript 文件
 
-Filament 需要知道在渲染图表 Widget 时是否引入此 JavaScript 文件。你可以在类似 `AppServiceProvider` 的服务提供者的 `boot()` 方法中执行此操作：
+Filament 需要知道在渲染图表 Widget 时导入此 JavaScript 文件。你可以在类似 `AppServiceProvider` 的服务提供者的 `boot()` 方法中执行此操作：
 
 ```php
 use Filament\Support\Assets\Js;

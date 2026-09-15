@@ -1,0 +1,193 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/12-components/03-link.md"
+title: Link Blade component
+---
+
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+
+## 简介
+
+链接组件用于渲染一个可以执行 Action 的可点击链接：
+
+```blade
+<x-filament::link :href="route('users.create')">
+    New user
+</x-filament::link>
+```
+
+<AutoScreenshot name="components/link/simple" alt="A simple link" version="5.x" />
+
+## 将链接用作按钮
+
+默认情况下，链接底层的 HTML 标签是 `<a>`。你可以使用 `tag` 属性，将其改成 `<button>` 标签：
+
+```blade
+<x-filament::link
+    wire:click="openNewUserModal"
+    tag="button"
+>
+    New user
+</x-filament::link>
+```
+
+## 设置链接大小
+
+默认情况下，链接的大小为 "medium"。使用 `size` 属性，你可以将其改为 "extra small"、"small"、"large" 或者 "extra large"：
+
+```blade
+<x-filament::link size="sm">
+    New user
+</x-filament::link>
+
+<x-filament::link size="lg">
+    New user
+</x-filament::link>
+
+<x-filament::link size="xl">
+    New user
+</x-filament::link>
+
+<x-filament::link size="2xl">
+    New user
+</x-filament::link>
+```
+
+<AutoScreenshot name="components/link/sizes" alt="Links in different sizes" version="5.x" />
+
+## 设置链接的字体粗细
+
+默认情况下，链接的粗细为 `semibold`。使用 `weight` 属性，你可以将其设置为 `thin`、`extralight`、`light`、`normal`、`medium`、`bold`、`extrabold` 或 `black`：
+
+```blade
+<x-filament::link weight="thin">
+    New user
+</x-filament::link>
+
+<x-filament::link weight="extralight">
+    New user
+</x-filament::link>
+
+<x-filament::link weight="light">
+    New user
+</x-filament::link>
+
+<x-filament::link weight="normal">
+    New user
+</x-filament::link>
+
+<x-filament::link weight="medium">
+    New user
+</x-filament::link>
+
+<x-filament::link weight="semibold">
+    New user
+</x-filament::link>
+   
+<x-filament::link weight="bold">
+    New user
+</x-filament::link>
+
+<x-filament::link weight="black">
+    New user
+</x-filament::link> 
+```
+
+此外，你可以传入自定义的 CSS 类，以定义字体粗细：
+
+```blade
+<x-filament::link weight="md:font-[650]">
+    New user
+</x-filament::link>
+```
+
+<AutoScreenshot name="components/link/weights" alt="Links in different font weights" version="5.x" />
+
+## 修改链接的颜色
+
+默认情况下，链接的颜色是 "primary"。你可以使用 `color` 属性，将其改成 `danger`、`info`、`primary`、`success` 或 `warning`。
+
+```blade
+<x-filament::link color="danger">
+    New user
+</x-filament::link>
+
+<x-filament::link color="gray">
+    New user
+</x-filament::link>
+
+<x-filament::link color="info">
+    New user
+</x-filament::link>
+
+<x-filament::link color="success">
+    New user
+</x-filament::link>
+
+<x-filament::link color="warning">
+    New user
+</x-filament::link>
+```
+
+<AutoScreenshot name="components/link/colors" alt="Links in different colors" version="5.x" />
+
+## 为链接添加图标
+
+使用 `icon` 属性，你可以为链接添加[图标](../styling/icons)：
+
+```blade
+<x-filament::link icon="heroicon-m-sparkles">
+    New user
+</x-filament::link>
+```
+
+使用 `icon-position` 属性，你也可以将图标的位置由前面改为后面：
+
+```blade
+<x-filament::link
+    icon="heroicon-m-sparkles"
+    icon-position="after"
+>
+    New user
+</x-filament::link>
+```
+
+<AutoScreenshot name="components/link/icon" alt="Links with icons" version="5.x" />
+
+## 为链接添加 tooltip
+
+使用 `tooltip` 属性，你可以为链接添加 tooltip：
+
+```blade
+<x-filament::link tooltip="Register a user">
+    New user
+</x-filament::link>
+```
+
+## 为链接添加徽章
+
+使用 `badge` 插槽，你可以在链接的顶部渲染[徽章](badge)：
+
+```blade
+<x-filament::link>
+    Mark notifications as read
+
+    <x-slot name="badge">
+        3
+    </x-slot>
+</x-filament::link>
+```
+
+使用 `badge-color` 属性，你可以[修改徽章的颜色](badge#修改徽章颜色)：
+
+```blade
+<x-filament::link badge-color="danger">
+    Mark notifications as read
+
+    <x-slot name="badge">
+        3
+    </x-slot>
+</x-filament::link>
+```
+
+<AutoScreenshot name="components/link/badge" alt="Links with badges" version="5.x" />

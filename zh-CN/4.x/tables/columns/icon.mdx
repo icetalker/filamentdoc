@@ -1,0 +1,150 @@
+---
+sidebar_position: 3
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/tables/docs/02-columns/03-icon.md"
+title: Icon column
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+import Aside from "@components/Aside.astro"
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+图标列字段用来渲染字段状态的[图标](../../styling/icons)：
+
+```php
+use Filament\Tables\Columns\IconColumn;
+use Filament\Support\Icons\Heroicon;
+
+IconColumn::make('status')
+    ->icon(fn (string $state): string => match ($state) {
+        'draft' => Heroicon::OutlinedPencil,
+        'reviewing' => Heroicon::OutlinedClock,
+        'published' => Heroicon::OutlinedCheckCircle,
+    })
+```
+
+<UtilityInjection set="tableColumns" version="4.x">`icon()` 方法可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="tables/columns/icon/simple" alt="Icon column" version="4.x" />
+
+## 自定义颜色
+
+使用 `color()` 方法，你可以修改图标的[颜色](../../styling/colors)：
+
+```php
+use Filament\Tables\Columns\IconColumn;
+
+IconColumn::make('status')
+    ->color('success')
+```
+
+通过传入函数到 `color()` 中，你可以基于字段的状态自定义颜色：
+
+```php
+use Filament\Tables\Columns\IconColumn;
+
+IconColumn::make('status')
+    ->color(fn (string $state): string => match ($state) {
+        'draft' => 'info',
+        'reviewing' => 'warning',
+        'published' => 'success',
+        default => 'gray',
+    })
+```
+
+<UtilityInjection set="tableColumns" version="4.x">`color()` 方法可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="tables/columns/icon/color" alt="Icon column with color" version="4.x" />
+
+## 自定义大小
+
+图标默认大小是 `IconSize::Large`，不过你可以将其自定义为 `IconSize::ExtraSmall`、`IconSize::Small`、`IconSize::Medium` 、`IconSize::ExtraLarge` 或 `IconSize::TwoExtraLarge`：
+
+```php
+use Filament\Tables\Columns\IconColumn;
+use Filament\Support\Enums\IconSize;
+
+IconColumn::make('status')
+    ->size(IconSize::Medium)
+```
+
+<UtilityInjection set="tableColumns" version="4.x">除了允许静态值之外，`size()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="tables/columns/icon/medium" alt="Medium-sized icon column" version="4.x" />
+
+## 处理布尔值
+
+使用 `boolean()` 方法，图标列可以基于数据库字段内容显示勾或叉：
+
+```php
+use Filament\Tables\Columns\IconColumn;
+
+IconColumn::make('is_featured')
+    ->boolean()
+```
+
+> 如果模型类的字段已经强制转换为 `bool` 或 `boolean`，Filament 可以检测到，你无需手动调用 `boolean()`。
+
+<AutoScreenshot name="tables/columns/icon/boolean" alt="Icon column to display a boolean" version="4.x" />
+
+此外，你也可以传入一个布尔值，控制图标是否为布尔值：
+
+```php
+use Filament\Tables\Columns\IconColumn;
+
+IconColumn::make('is_featured')
+    ->boolean(FeatureFlag::active())
+```
+
+<UtilityInjection set="tableColumns" version="4.x">除了允许静态值之外，`boolean()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到函数中。</UtilityInjection>
+
+### 自定义布尔值图标
+
+你可以自定义代表每个状态的[图标](../../styling/icons)：
+
+```php
+use Filament\Tables\Columns\IconColumn;
+use Filament\Support\Icons\Heroicon;
+
+IconColumn::make('is_featured')
+    ->boolean()
+    ->trueIcon(Heroicon::OutlinedCheckBadge)
+    ->falseIcon(Heroicon::OutlinedXMark)
+```
+
+<UtilityInjection set="tableColumns" version="4.x">除了允许静态值之外，`trueIcon()` 和 `falseIcon()` 方法也可以接受函数来动态计算它们的值。你可以将多个 utility 作为参数注入到这些函数中。</UtilityInjection>
+
+<AutoScreenshot name="tables/columns/icon/boolean-icon" alt="Icon column to display a boolean with custom icons" version="4.x" />
+
+### 自定义布尔值颜色
+
+你可以自定义代表每个状态的图标[颜色](../../styling/colors)：
+
+```php
+use Filament\Tables\Columns\IconColumn;
+
+IconColumn::make('is_featured')
+    ->boolean()
+    ->trueColor('info')
+    ->falseColor('warning')
+```
+
+<UtilityInjection set="tableColumns" version="4.x">除了允许静态值之外，`trueColor()` 和 `falseColor()` 方法也可以接受函数来动态计算它们的值。你可以将多个 utility 作为参数注入到这些函数中。</UtilityInjection>
+
+<AutoScreenshot name="tables/columns/icon/boolean-color" alt="Icon column to display a boolean with custom colors" version="4.x" />
+
+## 多个图标换行
+
+当显示多个图标时，如果这些图标在同一行中放不下，使用 `wrap()` 可以设置换行：
+
+```php
+use Filament\Tables\Columns\IconColumn;
+
+IconColumn::make('icon')
+    ->wrap()
+```
+
+<Aside variant="tip">
+    换行的宽度(width)受列标签影响，因此你需要使用简短的标签或者隐藏标签使得换行更紧凑。
+</Aside>

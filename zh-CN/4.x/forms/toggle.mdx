@@ -1,0 +1,145 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/forms/docs/05-toggle.md"
+title: Toggle
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+Toggle 组件(切换按钮)类似于 [checkbox](checkbox)，允许你与布尔值交互。8
+
+```php
+use Filament\Forms\Components\Toggle;
+
+Toggle::make('is_admin')
+```
+
+<AutoScreenshot name="forms/fields/toggle/simple" alt="Toggle" version="4.x" />
+
+如果你使用 Eloquent 保存布尔值，你应该确保将 `boolean` [强制转换(cast)](https://laravel.com/docs/eloquent-mutators#attribute-casting)添加到模型属性中：
+
+```php
+use Illuminate\Database\Eloquent\Model;
+
+class User extends Model
+{
+    protected $casts = [
+        'is_admin' => 'boolean',
+    ];
+
+    // ...
+}
+```
+
+## 添加图标到切换按钮
+
+Toggle 也可以使用[图标](../styling/icons)来表示按钮的“打开(On)”和“关闭(Off)”状态。要添加图标到“打开”状态，请使用 `onIcon()` 方法。要添加图标到“关闭”状态，请使用 `offIcon()` 方法。
+
+```php
+use Filament\Forms\Components\Toggle;
+use Filament\Support\Icons\Heroicon;
+
+Toggle::make('is_admin')
+    ->onIcon(Heroicon::Bolt)
+    ->offIcon(Heroicon::User)
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`onIcon()` 和 `offIcon()` 方法也接受函数来动态计算他们的值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/toggle/icons" alt="Toggle icons" version="4.x" />
+
+## 自定义切换按钮颜色
+
+你也可以自定义[颜色](../styling/colors)来表示切换按钮的“打开(On)”和“关闭(Off)”状态。要添加颜色到“打开”状态，请使用 `onColor()` 方法。要添加颜色到“关闭态，请使用 `offColor()` 方法。
+
+```php
+use Filament\Forms\Components\Toggle;
+
+Toggle::make('is_admin')
+    ->onColor('success')
+    ->offColor('danger')
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`onColor()` 和 `offColor()` 方法也接受函数来动态计算他们的值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/toggle/off-color" alt="Toggle off color" version="4.x" />
+
+<AutoScreenshot name="forms/fields/toggle/on-color" alt="Toggle on color" version="4.x" />
+
+## 将标签放置在上方
+
+Toggle 字段有两个布局模式，内联(inline)和堆叠(stack)。默认为内联。
+
+内联模式下，其标签在与其相邻：
+
+```php
+use Filament\Forms\Components\Toggle;
+
+Toggle::make('is_admin')
+    ->inline()
+```
+
+<AutoScreenshot name="forms/fields/toggle/inline" alt="Toggle with its label inline" version="4.x" />
+
+当布局模式为堆叠时，其标签在按钮上方。
+
+```php
+use Filament\Forms\Components\Toggle;
+
+Toggle::make('is_admin')
+    ->inline(false)
+```
+
+<UtilityInjection set="formFields" version="4.x">除了接收静态值外，该 `inline()` 方法也接受一个函数进行动态计算。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/toggle/not-inline" alt="Toggle with its label above" version="4.x" />
+
+## Toggle 验证
+
+除了[验证](validation)页面中列出的所有规则之外，还有其他一些规则专用于 Toggle。
+
+### Accepted 验证
+
+使用 `accepted()` 方法，你可以确保 Toggle 是处于“打开(on)”状态：
+
+```php
+use Filament\Forms\Components\Toggle;
+
+Toggle::make('terms_of_service')
+    ->accepted()
+```
+
+同时，你也可以传入一个布尔值，以控制该验证规则是否该适用：
+
+```php
+use Filament\Forms\Components\Toggle;
+
+Toggle::make('terms_of_service')
+    ->accepted(FeatureFlag::active())
+```
+
+<UtilityInjection set="formFields" version="4.x">除了接收静态值外，该 `accepted()` 方法也接受一个函数进行动态计算。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+
+### Declined 验证
+
+使用 `declined()` 方法，你可以确保 Toggle 是处于“关闭(off)”状态：
+
+```php
+use Filament\Forms\Components\Toggle;
+
+Toggle::make('is_under_18')
+    ->declined()
+```
+
+同时，你也可以传入一个布尔值，以控制该验证规则是否该适用：
+
+```php
+use Filament\Forms\Components\Toggle;
+
+Toggle::make('is_under_18')
+    ->declined(FeatureFlag::active())
+```
+
+<UtilityInjection set="formFields" version="4.x">除了接收静态值外，该 `declined()` 方法也接受一个函数进行动态计算。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>

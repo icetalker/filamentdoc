@@ -1,0 +1,33 @@
+---
+sidebar_position: 9
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/tables/docs/02-columns/09-checkbox.md"
+title: Checkbox column
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+
+## 简介
+
+复选框列字段(CheckboxColumn)允许你在表格中渲染复选框，可用于在不打开新页面或模态框的情况下更新数据库记录：
+
+```php
+use Filament\Tables\Columns\CheckboxColumn;
+
+CheckboxColumn::make('is_admin')
+```
+
+<AutoScreenshot name="tables/columns/checkbox/simple" alt="Checkbox column" version="4.x" />
+
+## 生命周期钩子
+
+钩子可用于在 Checkbox 生命周期的各个节点中执行代码：
+
+```php
+CheckboxColumn::make()
+    ->beforeStateUpdated(function ($record, $state) {
+        // 状态保存到数据库之前运行
+    })
+    ->afterStateUpdated(function ($record, $state) {
+        // 状态保存到数据库之后运行
+    })
+```

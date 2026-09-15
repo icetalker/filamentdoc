@@ -1,0 +1,110 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/forms/docs/04-checkbox.md"
+title: Checkbox
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+Checkbox 组件，类似于 [Toggle](toggle)，允许你和布尔值互动。
+
+```php
+use Filament\Forms\Components\Checkbox;
+
+Checkbox::make('is_admin')
+```
+
+<AutoScreenshot name="forms/fields/checkbox/simple" alt="Checkbox" version="4.x" />
+
+如果你使用 Eloquent 保存该布尔值，请确保该模型属性中添加了 `boolean` [强制转换(casts)](https://laravel.com/docs/eloquent-mutators#attribute-casting)：
+
+```php
+use Illuminate\Database\Eloquent\Model;
+
+class User extends Model
+{
+    protected $casts = [
+        'is_admin' => 'boolean',
+    ];
+
+    // ...
+}
+```
+
+## 标签置于其上
+
+Checkbox 字段有两个布局模式，行内或者堆叠。默认情况下，使用的是行内模式。
+
+使用行内模式时，标签与之相邻：
+
+```php
+use Filament\Forms\Components\Checkbox;
+
+Checkbox::make('is_admin')
+    ->inline()
+```
+
+<AutoScreenshot name="forms/fields/checkbox/inline" alt="Checkbox with its label inline" version="4.x" />
+
+使用堆叠模式时，标签在其上方：
+
+```php
+use Filament\Forms\Components\Checkbox;
+
+Checkbox::make('is_admin')
+    ->inline(false)
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`inline()` 方法也可以接受函数来动态计算它的值。你可以将各种 utility 作为参数注入该函数中。</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/checkbox/not-inline" alt="Checkbox with its label above" version="4.x" />
+
+## Checkbox 验证
+
+除了[验证](validation)页面中列出的规则之外，还有一些特别针对 Checkbox 字段的其他规则。
+
+### Accepted 验证
+
+使用 `accepted()` 方法，你可以确保 Checkbox 被勾选：
+
+```php
+use Filament\Forms\Components\Checkbox;
+
+Checkbox::make('terms_of_service')
+    ->accepted()
+```
+
+此外，你也可以传入一个布尔值，用以控制是否应用该验证规则：
+
+```php
+use Filament\Forms\Components\Checkbox;
+
+Checkbox::make('terms_of_service')
+    ->accepted(FeatureFlag::active())
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`accepted()` 方法也接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+### Declined 验证
+
+使用 `declined()` 方法，你可以确保 Checkbox 没被勾选：
+
+```php
+use Filament\Forms\Components\Checkbox;
+
+Checkbox::make('is_under_18')
+    ->declined()
+```
+
+此外，你也可以传入一个布尔值，用以控制是否应用该验证规则：
+
+```php
+use Filament\Forms\Components\Checkbox;
+
+Checkbox::make('is_under_18')
+    ->declined(FeatureFlag::active())
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值之外，`declined()` 方法也接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>

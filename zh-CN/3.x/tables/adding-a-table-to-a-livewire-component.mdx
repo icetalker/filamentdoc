@@ -32,7 +32,7 @@ Route::get('products', ListProducts::class);
 添加表格到 Livewire 组件类需要完成 3 个任务：
 
 1) 实现 `HasTable` 和 `HasForms` 接口，并且使用 `InteractsWithTable` 和 `InteractsWithForms` trait。
-2) 添加用于配置表格的 `table()` 方法，。[添加表格列字段、过滤器和 Action](getting-started#列字段)。
+2) 添加用于配置表格的 `table()` 方法。[添加表格列字段、过滤器和 Action](getting-started#列字段)。
 3) 确保在表格中配置了用于获取行数据的基础查询。比如，如果要从 `Product` 模型中罗列产品，你可能需要返回 `Product::query()`。
 
 ```php

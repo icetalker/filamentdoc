@@ -1,0 +1,161 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/12-components/03-button.md"
+title: Button Blade component
+---
+
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+
+## 简介
+
+按钮组件用于渲染可以执行 Action 的可点击按钮：
+
+```blade
+<x-filament::button wire:click="openNewUserModal">
+    New user
+</x-filament::button>
+```
+
+<AutoScreenshot name="components/button/simple" alt="A simple button" version="5.x" />
+
+## 将按钮用作锚链接
+
+默认情况下，按钮所依赖的 HTML 标签是 `<button>`。你可以使用 `tag` 属性将其修改为 `<a>` 标签：
+
+```blade
+<x-filament::button
+    href="https://filamentphp.com"
+    tag="a"
+>
+    Filament
+</x-filament::button>
+```
+
+## 设置按钮大小
+
+默认情况下， 按钮大小是 "medium"。使用 `size` 属性，你可以将其改为 "extra small"、"small"、"large" 或者 "extra large"：
+
+```blade
+<x-filament::button size="xs">
+    New user
+</x-filament::button>
+
+<x-filament::button size="sm">
+    New user
+</x-filament::button>
+
+<x-filament::button size="lg">
+    New user
+</x-filament::button>
+
+<x-filament::button size="xl">
+    New user
+</x-filament::button>
+```
+
+<AutoScreenshot name="components/button/sizes" alt="Buttons in different sizes" version="5.x" />
+
+## 修改按钮颜色
+
+默认情况下，按钮颜色是 "primary"。你可以使用 `color` 属性将其修改为 `danger`、`gray`、`info`、`success` 或 `warning`：
+
+```blade
+<x-filament::button color="danger">
+    New user
+</x-filament::button>
+
+<x-filament::button color="gray">
+    New user
+</x-filament::button>
+
+<x-filament::button color="info">
+    New user
+</x-filament::button>
+
+<x-filament::button color="success">
+    New user
+</x-filament::button>
+
+<x-filament::button color="warning">
+    New user
+</x-filament::button>
+```
+
+<AutoScreenshot name="components/button/colors" alt="Buttons in different colors" version="5.x" />
+
+## 按钮中添加图标
+
+你可以使用 `icon` 属性将[图标](../styling/icons)添加到按钮中：
+
+```blade
+<x-filament::button icon="heroicon-m-sparkles">
+    New user
+</x-filament::button>
+```
+
+你也可以修改使用 `icon-position` 属性修改图标位置，将其放到文本后面，而非前面。
+
+```blade
+<x-filament::button
+    icon="heroicon-m-sparkles"
+    icon-position="after"
+>
+    New user
+</x-filament::button>
+```
+
+<AutoScreenshot name="components/button/icon" alt="Buttons with icons" version="5.x" />
+
+## 按钮轮廓
+
+你可以使用 `outlined` 属性使按钮应用 "outlined" 轮廓设计：
+
+```blade
+<x-filament::button outlined>
+    New user
+</x-filament::button>
+```
+
+<AutoScreenshot name="components/button/outlined" alt="Outlined buttons" version="5.x" />
+
+你可以将 `outlined` 属性与任何[颜色](#修改按钮颜色)联合使用：
+
+<AutoScreenshot name="components/button/outlined-colors" alt="Outlined buttons in different colors" version="5.x" />
+
+## 按钮中添加 tooltip 
+
+你可以使用 `tooltip` 属性，在按钮中添加 tooltip：
+
+```blade
+<x-filament::button tooltip="Register a user">
+    New user
+</x-filament::button>
+```
+
+## 按钮中添加徽章
+
+使用 `badge` 插槽，你可以在按钮顶部添加[徽章](badge)：
+
+```blade
+<x-filament::button>
+    Mark notifications as read
+    
+    <x-slot name="badge">
+        3
+    </x-slot>
+</x-filament::button>
+```
+
+你可以使用 `badge-color` 属性[修改徽章颜色](badge#修改徽章颜色)：
+
+```blade
+<x-filament::button badge-color="danger">
+    Mark notifications as read
+
+    <x-slot name="badge">
+        3
+    </x-slot>
+</x-filament::button>
+```
+
+<AutoScreenshot name="components/button/badge" alt="Buttons with badges" version="5.x" />

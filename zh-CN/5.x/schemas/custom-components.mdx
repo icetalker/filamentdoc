@@ -1,0 +1,515 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/schemas/docs/09-custom-components.md"
+title: 自定义组件
+---
+import Aside from "@components/Aside.astro"
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 将 Blade 视图插入到 Schema
+
+你可以使用视图组件，将 Blade 视图插入到 Schema 中：
+
+```php
+use Filament\Schemas\Components\View;
+
+View::make('filament.schemas.components.chart')
+```
+
+此处假定你有一个 `resources/views/filament/schemas/components/chart.blade.php` 文件。
+
+You may pass data to this view through the `viewData()` method:
+
+```php
+use Filament\Schemas\Components\View;
+
+View::make('filament.schemas.components.chart')
+    ->viewData(['data' => $data])
+```
+
+### 渲染组件子 Schema
+
+你可以传递 Schema 子组件到该组件的 `schema()` 方法中：
+
+```php
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\View;
+
+View::make('filament.schemas.components.chart')
+    ->schema([
+        TextInput::make('subtotal'),
+        TextInput::make('total'),
+    ])
+```
+
+在 Blade 视图中，你可以使用 `$getChildSchema()` 函数渲染该组件的 `schema()`：
+
+```blade
+<div>
+    {{ $getChildSchema() }}
+</div>
+```
+
+### 在 Blade 视图中访问另一个组件的状态
+
+在 Blade 视图中，你可以使用 `$get()` 函数访问 Schema 中另一个组件的状态：
+
+```blade
+<div>
+    {{ $get('email') }}
+</div>
+```
+
+<Aside variant="tip">
+    除非表单字段是[响应式的](../forms/overview#响应式基础)，否则当字段值发生变化时，Blade 视图不会刷新，只有在下一次用户交互（即向服务器发出请求）时才会刷新。如果需要对字段值的变化做出响应，则应该使用 `live()`。
+</Aside>
+
+### 在 Blade 视图中访问 Eloquent 记录
+
+在 Blade 视图中，你可以使用 `$record` 变量访问当前 Eloquent 记录：
+
+```blade
+<div>
+    {{ $record->name }}
+</div>
+```
+
+### 在 Blade 视图中访问当前操作
+
+在 Blade 视图中，你可以使用 `$operation` 变量访问当前操作，这些操作通常为 `create`、`edit` 或者 `view`：
+
+```blade
+<p>
+    @if ($operation === 'create')
+        This is a new post.
+    @else
+        This is an existing post.
+    @endif
+</p>
+```
+
+### 在 Blade 视图中访问当前 Livewire 组件实例
+
+在 Blade 视图中，你可以使用 `$this` 访问当前 Livewire 组件：
+
+```blade
+@php
+    use Filament\Resources\Users\RelationManagers\PostsRelationManager;
+@endphp
+
+<p>
+    @if ($this instanceof PostsRelationManager)
+        You are editing posts the of a user.
+    @endif
+</p>
+```
+
+### 在 Blade 视图中访问当前组件实例
+
+在 Blade 视图中，你可以使用 `$schemaComponent` 访问当前组件实例。你可以在该对象上调用公共方法访问其他以变量形式无法获取到的信息：
+
+```blade
+<p>
+    @if ($schemaComponent->getState())
+        This is a new post.
+    @endif
+</p>
+```
+
+## 插入 Livewire 组件到 Schema 中
+
+你可以直接将 Livewire 组件插入到 Schema 中：
+
+```php
+use App\Livewire\Chart;
+use Filament\Schemas\Components\Livewire;
+
+Livewire::make(Chart::class)
+```
+
+<Aside variant="info">
+    将 Livewire 组件插入到 Schema 中时，有些功能会受到限制。由于嵌套的 Livewire 组件是单独渲染的，因此只能访问可序列化的数据。因此，你无法[渲染子 Schema](#渲染组件的子-schema)、[访问另一个组件的实时状态](#在-blade-视图中访问另一个组件的状态)、[访问当前的 Livewire 组件实例](#在-blade-视图中访问当前-livewire-组件) 或者 [访问当前组件实例](#在-blade-视图中访问当前组件实例)。只能访问[传递给 Livewire 组件的静态数据](#传递参数到-livewire-组件中) 和 [当前记录](#在-livewire-组件中访问当前记录)。由于这些限制，你应该渲染嵌套的 Livewire 组件而不是 [Blade 视图](#将-blade-视图插入到-schema) 的情况很少见。
+</Aside>
+
+如果你要渲染多个相同的 Livewire 组件，请确保向每个组件传递唯一的 `key()`：
+
+```php
+use App\Livewire\Chart;
+use Filament\Schemas\Components\Livewire;
+
+Livewire::make(Chart::class)
+    ->key('chart-first')
+
+Livewire::make(Chart::class)
+    ->key('chart-second')
+
+Livewire::make(Chart::class)
+    ->key('chart-third')
+```
+
+### 传递参数到 Livewire 组件中
+
+你可以传递参数数组到 Livewire 组件中：
+
+```php
+use App\Livewire\Chart;
+use Filament\Schemas\Components\Livewire;
+
+Livewire::make(Chart::class, ['bar' => 'baz'])
+```
+
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值职位，`make()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+现在，这些参数将传给 Livewire 组件的 `mount()` 方法：
+
+```php
+class Chart extends Component
+{
+    public function mount(string $bar): void
+    {       
+        // ...
+    }
+}
+```
+
+此外，它们将作为 Livewire 组件上的公共属性提供：
+
+```php
+class Chart extends Component
+{
+    public string $bar;
+}
+```
+
+#### 在 Livewire 组件中访问当前记录
+
+你可以使用 `mount()` 方法中的 `$record` 参数或 `$record` 属性访问 Livewire 组件中的当前记录：
+
+```php
+use Illuminate\Database\Eloquent\Model;
+
+class Chart extends Component
+{
+    public function mount(?Model $record = null): void
+    {       
+        // ...
+    }
+    
+    // or
+    
+    public ?Model $record = null;
+}
+```
+
+请注意，当记录尚未创建时，它将为 `null`。如果你想在记录为 `null` 时隐藏 Livewire 组件，可以使用 `hidden()` 方法：
+
+```php
+use Filament\Schemas\Components\Livewire;
+use Illuminate\Database\Eloquent\Model;
+
+Livewire::make(Chart::class)
+    ->hidden(fn (?Model $record): bool => $record === null)
+```
+
+### 懒加载 Livewire 组件
+
+你可以使用 `lazy()` 方法允许组件[延迟加载](https://livewire.laravel.com/docs/lazy#rendering-placeholder-html)：
+
+```php
+use Filament\Schemas\Components\Livewire;
+use App\Livewire\Chart;
+
+Livewire::make(Chart::class)
+    ->lazy()       
+```
+
+## 自定义组件类
+
+你可以创建自己的自定义组件类和视图，它可以在整个项目中重复使用，甚至可以作为插件发布到社区。
+
+<Aside variant="tip">
+    如果你只是创建一个一次性使用的简单自定义组件，你可以使用[视图组件](#将-blade-视图组件插入到-schema)渲染任何自定义 Blade 文件。
+</Aside>
+
+要创建自定义组件类和视图，你可以使用如下命令：
+
+```bash
+php artisan make:filament-schema-component Chart
+```
+
+该命令将创建如下组件类：
+
+```php
+use Filament\Schemas\Components\Component;
+
+class Chart extends Component
+{
+    protected string $view = 'filament.schemas.components.chart';
+
+    public static function make(): static
+    {
+        return app(static::class);
+    }
+}
+```
+
+同时生成一个视图文件：`resources/views/filament/schemas/components/chart.blade.php`。
+
+你可以使用与 [将 Blade 视图插入到 Schema 中](#将-blade-视图组件插入到-schema) 相同的 utility 来 [渲染组件的子 Schema](#渲染组件的子-schema)、[访问另一个组件的实时状态](#在-blade-视图中访问另一个组件的状态)、[访问当前的 Eloquent 记录](#在-blade-视图中访问-eloquent-记录)、[访问当前的操作](#在-blade-视图中访问当前操作)、[访问当前的 Livewire 组件实例](#在-blade-视图中访问当前-livewire-组件) 以及 [访问当前的组件实例](#在-blade-视图中访问当前组件实例)。
+
+<Aside variant="info">
+    Filament Schema 组件不是 Livewire 组件。在 Schema 组件类上定义公共属性和方法将无法在 Blade 视图中访问它们。
+</Aside>
+
+### 添加配置方法到自定义组件类
+
+你可以向自定义组件类添加一个公共方法，该方法接受配置值，将其存储在 protected 属性中，然后从另一个公共方法再次返回它：
+
+```php
+use Filament\Schemas\Components\Component;
+
+class Chart extends Component
+{
+    protected string $view = 'filament.schemas.components.chart';
+    
+    protected ?string $heading = null;
+
+    public static function make(): static
+    {
+        return app(static::class);
+    }
+
+    public function heading(?string $heading): static
+    {
+        $this->heading = $heading;
+
+        return $this;
+    }
+
+    public function getHeading(): ?string
+    {
+        return $this->heading;
+    }
+}
+```
+
+现在，在自定义组件的 Blade 视图中，你可以使用 `$getHeading()` 函数访问标题:
+
+```blade
+<div>
+    {{ $getHeading() }}
+</div>
+```
+
+任何你在自定义组件类中定义的公共方法都可以在 Blade 视图中以当作变量函数以这种方式访问。
+
+要将配置中传入到自定义组件类，你可以使用公共方法：
+
+```php
+use App\Filament\Schemas\Components\Chart;
+
+Chart::make()
+    ->heading('Sales')
+```
+
+#### 允许将 utility 注入到自定义组件配置方法中
+
+[Utility 注入](overview#组件-utility-注入)是 Filament 的一个强大功能，它允许用户使用可以访问各种 utility 的函数来配置组件。你可以通过确保配置的参数类型和属性类型允许用户传递“闭包”来实现 utility 注入。在 getter 方法中，你应该将配置值传递给 `$this->evaluate()` 方法，如果用户传递了 utility，该方法会将其注入到用户的函数中；如果是静态值，则返回该值：
+
+```php
+use Closure;
+use Filament\Schemas\Components\Component;
+
+class Chart extends Component
+{
+    protected string $view = 'filament.schemas.components.chart';
+    
+    protected string | Closure | null $heading = null;
+
+    public static function make(): static
+    {
+        return app(static::class);
+    }
+
+    public function heading(string | Closure | null $heading): static
+    {
+        $this->heading = $heading;
+
+        return $this;
+    }
+
+    public function getHeading(): ?string
+    {
+        return $this->evaluate($this->heading);
+    }
+}
+```
+
+现在，你可以将静态值或函数传递给 `heading()` 方法，并[注入任何 utility](overview#组件-utility-注入)作为参数：
+
+```php
+use App\Filament\Schemas\Components\Chart;
+
+Chart::make()
+    ->heading(fn (Product $record): string => "{$record->name} Sales")
+```
+
+### 在自定义组件类的构造函数中接收配置值
+
+你可以在自定义组件的 `make()` 构造函数方法中接受一个配置值，并将其传递给相应的 setter 方法：
+
+```php
+use Closure;
+use Filament\Schemas\Components\Component;
+
+class Chart extends Component
+{
+    protected string $view = 'filament.schemas.components.chart';
+
+    protected string | Closure | null $heading = null;
+
+    public function __construct(string | Closure | null $heading = null)
+    {
+        $this->heading($heading)
+    }
+
+    public static function make(string | Closure | null $heading = null): static
+    {
+        return app(static::class, ['heading' => $heading]);
+    }
+
+    public function heading(string | Closure | null $heading): static
+    {
+        $this->heading = $heading;
+
+        return $this;
+    }
+
+    public function getHeading(): ?string
+    {
+        return $this->evaluate($this->heading);
+    }
+}
+```
+
+### Calling component methods from JavaScript
+
+Sometimes you need to call a method on the component class from JavaScript in the Blade view. For example, you might want to fetch data asynchronously or perform some server-side computation. Filament provides a way to expose methods on your component class to JavaScript using the `#[ExposedLivewireMethod]` attribute.
+
+#### Exposing a method
+
+To expose a method to JavaScript, add the `#[ExposedLivewireMethod]` attribute to a public method on your custom component class:
+
+```php
+use Filament\Schemas\Components\Component;
+use Filament\Support\Components\Attributes\ExposedLivewireMethod;
+
+class Chart extends Component
+{
+    protected string $view = 'filament.schemas.components.chart';
+
+    public static function make(): static
+    {
+        return app(static::class);
+    }
+
+    #[ExposedLivewireMethod]
+    public function getChartData(): array
+    {
+        // Fetch and process chart data...
+
+        return $chartData;
+    }
+}
+```
+
+<Aside variant="info">
+    Only methods marked with `#[ExposedLivewireMethod]` can be called from JavaScript. This is a security measure to prevent arbitrary method execution.
+</Aside>
+
+#### Calling the method from JavaScript
+
+In your Blade view, you may call the exposed method using `$wire.callSchemaComponentMethod()`. The first argument is the component's key (available via `$getKey()`), and the second argument is the method name. You may pass arguments as a third argument:
+
+```blade
+@php
+    $key = $getKey();
+@endphp
+
+<div
+    x-data="{
+        data: null,
+        async loadData() {
+            this.data = await $wire.callSchemaComponentMethod(
+                @js($key),
+                'getChartData',
+            )
+        },
+    }"
+    x-init="loadData"
+>
+    <template x-if="data">
+        {{-- Render the chart using the data --}}
+    </template>
+</div>
+```
+
+You may pass arguments to the method by providing an object as the third argument:
+
+```blade
+@php
+    $key = $getKey();
+@endphp
+
+<div
+    x-data="{
+        data: null,
+        dateRange: 'week',
+        async loadData() {
+            this.data = await $wire.callSchemaComponentMethod(
+                @js($key),
+                'getChartData',
+                { dateRange: this.dateRange },
+            )
+        },
+    }"
+    x-init="loadData"
+>
+    <select x-model="dateRange" x-on:change="loadData">
+        <option value="week">This Week</option>
+        <option value="month">This Month</option>
+        <option value="year">This Year</option>
+    </select>
+
+    <template x-if="data">
+        {{-- Render the chart using the data --}}
+    </template>
+</div>
+```
+
+#### Preventing re-renders
+
+By default, calling an exposed method will trigger a re-render of the Livewire component. If your method doesn't need to update the UI, you may add Livewire's `#[Renderless]` attribute alongside `#[ExposedLivewireMethod]` to skip the re-render:
+
+```php
+use Filament\Schemas\Components\Component;
+use Filament\Support\Components\Attributes\ExposedLivewireMethod;
+use Livewire\Attributes\Renderless;
+
+class Chart extends Component
+{
+    protected string $view = 'filament.schemas.components.chart';
+
+    public static function make(): static
+    {
+        return app(static::class);
+    }
+
+    #[ExposedLivewireMethod]
+    #[Renderless]
+    public function getChartData(): array
+    {
+        // ...
+    }
+}
+```

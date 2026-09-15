@@ -1,0 +1,97 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/tables/docs/08-empty-state.md"
+title: 空状态
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+
+## 简介
+
+表格的“空状态”指的是渲染时表格中没有数据。
+
+<AutoScreenshot name="tables/empty-state" alt="Table with empty state" version="4.x" />
+
+## 设置空状态标题
+
+要自定义空状态时的标题，请使用 `emptyStateHeading()` 方法：
+
+```php
+use Filament\Tables\Table;
+
+public function table(Table $table): Table
+{
+    return $table
+        ->emptyStateHeading('No posts yet');
+}
+```
+
+<AutoScreenshot name="tables/empty-state-heading" alt="Table with customized empty state heading" version="4.x" />
+
+## 设置空状态描述
+
+要自定义空状态时的描述，请使用 `emptyStateDescription()` 方法：
+
+```php
+use Filament\Tables\Table;
+
+public function table(Table $table): Table
+{
+    return $table
+        ->emptyStateDescription('Once you write your first post, it will appear here.');
+}
+```
+
+<AutoScreenshot name="tables/empty-state-description" alt="Table with empty state description" version="4.x" />
+
+## 设置空状态图标
+
+要自定义空状态时的[图标](../styling/icons)，请使用 `emptyStateIcon()` 方法：
+
+```php
+use Filament\Tables\Table;
+
+public function table(Table $table): Table
+{
+    return $table
+        ->emptyStateIcon('heroicon-o-bookmark');
+}
+```
+
+<AutoScreenshot name="tables/empty-state-icon" alt="Table with customized empty state icon" version="4.x" />
+
+## 添加空状态操作
+
+你可以添加 [Action](actions) 到空状态中，用以提示用户采取措施。将操作传入到 `emptyStateActions()` 方法中：
+
+```php
+use Filament\Actions\Action;
+use Filament\Tables\Table;
+
+public function table(Table $table): Table
+{
+    return $table
+        ->emptyStateActions([
+            Action::make('create')
+                ->label('Create post')
+                ->url(route('posts.create'))
+                ->icon('heroicon-m-plus')
+                ->button(),
+        ]);
+}
+```
+
+<AutoScreenshot name="tables/empty-state-actions" alt="Table with empty state actions" version="4.x" />
+
+## 使用自定义空状态视图
+
+通过将视图传入到 `emptyState()` 方法，你可以使用完全自定义空状态视图：
+
+```php
+use Filament\Tables\Table;
+
+public function table(Table $table): Table
+{
+    return $table
+        ->emptyState(view('tables.posts.empty-state'));
+}
+```

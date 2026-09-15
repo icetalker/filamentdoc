@@ -135,9 +135,9 @@ Tabs::make('Tabs')
     ])
 ```
 
-## 在选项卡中使用网格 columns
+## 在选项卡中使用网格列
 
-你可以在 Tab 中使用 `columns()` 自定义 [Grid](grid)：
+你可以使用 `columns()` 方法自定义 Tab 中的[网格](grid)：
 
 ```php
 use Filament\Forms\Components\Tabs;
@@ -180,7 +180,7 @@ Tabs::make('Tabs')
 
 ## 持久化当前 Tab
 
-默认情况下，当前 Tab 不会再浏览器的本地存储中持久化。你可以使用 `persistTab()` 方法修改该行为。你也必需为 Tab 组件传入唯一 `id()`，以在 App 中和其它组的 Tab 区分开来。该 ID 会被用坐本地存储的键，保存当前标签： 
+默认情况下，当前 Tab 不会在浏览器的本地存储中持久化。你可以使用 `persistTab()` 方法修改该行为。你也必须为 Tab 组件传入唯一 `id()`，以在 App 中和其它组的 Tab 区分开来。该 ID 会被用作本地存储的键，保存当前标签： 
 
 ```php
 use Filament\Forms\Components\Tabs;
@@ -195,7 +195,7 @@ Tabs::make('Tabs')
 
 ### 在 URL 查询字符串中将当前 Tab 持久化
 
-默认情况下，当前 Tab 不会再 URL 查询字符串中持久化，你可以使用 `persistTabInQueryString()` 方法修改此行为：
+默认情况下，当前 Tab 不会在 URL 查询字符串中持久化，你可以使用 `persistTabInQueryString()` 方法修改此行为：
 
 ```php
 use Filament\Forms\Components\Tabs;

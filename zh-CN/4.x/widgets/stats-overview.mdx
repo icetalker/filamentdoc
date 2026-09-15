@@ -1,0 +1,194 @@
+---
+sidebar_position: 2
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/widgets/docs/02-stats-overview.md"
+title: 统计概览 Widget
+---
+
+## 简介
+
+Filament 自带一个 "统计概览" Widget 模板，用来在单个 Widget 中展示许多不同状态，而无需编写自定义视图。
+
+使用以下命令创建 Widget:
+
+```bash
+php artisan make:filament-widget StatsOverview --stats-overview
+```
+
+该命令将会创建一个新的 `StatsOverview.php` 文件。打开该文件，然后在 `getStats()` 方法中返回 `Stat` 实例：
+
+```php
+<?php
+
+namespace App\Filament\Widgets;
+
+use Filament\Widgets\StatsOverviewWidget as BaseWidget;
+use Filament\Widgets\StatsOverviewWidget\Stat;
+
+class StatsOverview extends BaseWidget
+{
+    protected function getStats(): array
+    {
+        return [
+            Stat::make('Unique views', '192.1k'),
+            Stat::make('Bounce rate', '21%'),
+            Stat::make('Average time on page', '3:12'),
+        ];
+    }
+}
+```
+
+现在，你可以到仪表盘上去查看 Widget 了。
+
+## 添加描述及图标
+
+你可以使用 `description()` 方法提供额外的描述信息，同时也可以通过 `descriptionIcon()` 添加描述图标：
+
+```php
+use Filament\Widgets\StatsOverviewWidget\Stat;
+
+protected function getStats(): array
+{
+    return [
+        Stat::make('Unique views', '192.1k')
+            ->description('32k increase')
+            ->descriptionIcon('heroicon-m-arrow-trending-up'),
+        Stat::make('Bounce rate', '21%')
+            ->description('7% decrease')
+            ->descriptionIcon('heroicon-m-arrow-trending-down'),
+        Stat::make('Average time on page', '3:12')
+            ->description('3% increase')
+            ->descriptionIcon('heroicon-m-arrow-trending-up'),
+    ];
+}
+```
+
+`descriptionIcon()` 方法也接收第二个参数，以将图标放到描述之前而非之后：
+
+```php
+use Filament\Support\Enums\IconPosition;
+use Filament\Widgets\StatsOverviewWidget\Stat;
+
+Stat::make('Unique views', '192.1k')
+    ->description('32k increase')
+    ->descriptionIcon('heroicon-m-arrow-trending-up', IconPosition::Before)
+```
+
+## 修改 Stat 颜色
+
+你也可以给状态一个[颜色](../styling/colors)：
+
+```php
+use Filament\Widgets\StatsOverviewWidget\Stat;
+
+protected function getStats(): array
+{
+    return [
+        Stat::make('Unique views', '192.1k')
+            ->description('32k increase')
+            ->descriptionIcon('heroicon-m-arrow-trending-up')
+            ->color('success'),
+        Stat::make('Bounce rate', '21%')
+            ->description('7% increase')
+            ->descriptionIcon('heroicon-m-arrow-trending-down')
+            ->color('danger'),
+        Stat::make('Average time on page', '3:12')
+            ->description('3% increase')
+            ->descriptionIcon('heroicon-m-arrow-trending-up')
+            ->color('success'),
+    ];
+}
+```
+
+## 添加额外 HTML 属性到 Stat
+
+使用 `extraAttributes()` 方法，你可以将额外的 HTML 属性传入 Stat 中：
+
+```php
+use Filament\Widgets\StatsOverviewWidget\Stat;
+
+protected function getStats(): array
+{
+    return [
+        Stat::make('Processed', '192.1k')
+            ->color('success')
+            ->extraAttributes([
+                'class' => 'cursor-pointer',
+                'wire:click' => "\$dispatch('setStatusFilter', { filter: 'processed' })",
+            ]),
+        // ...
+    ];
+}
+```
+
+本例中，我们刻意转义了 `$dispatch()` 中的 `$`，因为它不是 PHP 变量，而要将其直接传入到 HTML 中。
+
+## 添加图表到 Stat
+
+你也可以添加或者链式调用 `chart()` 到每个 Stat，以提供历史数据。`chart()` 方法接收一组要绘制的点形成的数组：
+
+```php
+use Filament\Widgets\StatsOverviewWidget\Stat;
+
+protected function getStats(): array
+{
+    return [
+        Stat::make('Unique views', '192.1k')
+            ->description('32k increase')
+            ->descriptionIcon('heroicon-m-arrow-trending-up')
+            ->chart([7, 2, 10, 3, 15, 4, 17])
+            ->color('success'),
+        // ...
+    ];
+}
+```
+
+## 实时更新统计数据(轮询)
+
+默认情况下，统计概述 Widget 每 5 秒钟刷新一次数据。
+
+你可以通过重写类上的 `$pollingInterval` 属性自定义间隔时间:
+
+```php
+protected ?string $pollingInterval = '10s';
+```
+
+此外，你也可以完全禁用轮询：
+
+```php
+protected ?string $pollingInterval = null;
+```
+
+## 禁用懒加载
+
+默认情况下，Widget 使用懒加载。这意味着只有当它们在页面中可见时才会加载。
+
+要禁用该行为，你可以在 Widget 类中重写 `$isLazy` 属性：
+
+```php
+protected static bool $isLazy = false;
+```
+
+## 添加标题和描述
+
+你也可以通过重写 `$heading` 和 `$description` 属性在 Widget 上方添加标题和描述文本：
+
+```php
+protected ?string $heading = 'Analytics';
+
+protected ?string $description = 'An overview of some analytics.';
+```
+
+如果你需要动态生成标题或描述文本，你可以重写 `getHeading()` 和 `getDescription()` 方法：
+
+```php
+protected function getHeading(): ?string
+{
+    return 'Analytics';
+}
+
+protected function getDescription(): ?string
+{
+    return 'An overview of some analytics.';
+}
+```

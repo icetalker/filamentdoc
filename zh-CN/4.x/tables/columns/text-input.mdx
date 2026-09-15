@@ -1,0 +1,54 @@
+---
+sidebar_position: 8
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/tables/docs/02-columns/08-text-input.md"
+title: Text input column
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+
+## 简介
+
+文本输入列(TextInputColumn)允许你在表格中渲染文本输入框，可用于在不打开新页面或模态框的情况下更新数据库记录：
+
+```php
+use Filament\Tables\Columns\TextInputColumn;
+
+TextInputColumn::make('email')
+```
+
+<AutoScreenshot name="tables/columns/text-input/simple" alt="Text input column" version="4.x" />
+
+## 验证
+
+你可以使用数组传入任何 [Laravel 验证规则](https://laravel.com/docs/validation#available-validation-rules)，对输入进行验证：
+
+```php
+use Filament\Tables\Columns\TextInputColumn;
+
+TextInputColumn::make('name')
+    ->rules(['required', 'max:255'])
+```
+
+## 自定义 HTML Input 类型
+
+你可以使用 `type()` 方法传递自定义 [HTML Input 类型](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types)：
+
+```php
+use Filament\Tables\Columns\TextInputColumn;
+
+TextInputColumn::make('background_color')->type('color')
+```
+
+## 生命周期钩子
+
+钩子可以在输入框的生命周期的各个节点中使用以执行代码：
+
+```php
+TextInputColumn::make()
+    ->beforeStateUpdated(function ($record, $state) {
+        // Runs before the state is saved to the database.
+    })
+    ->afterStateUpdated(function ($record, $state) {
+        // Runs after the state is saved to the database.
+    })
+```

@@ -1,0 +1,72 @@
+---
+sidebar_position: 6
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/tables/docs/02-columns/06-select.md"
+title: Select column
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+
+## 简介
+
+下拉列表列(SelectColumn)允许你在表格内渲染下拉列表(Select)，可用于在不打开新页面或模态框的情况下更新数据库记录：
+
+你必须将选项传入到列中：
+
+```php
+use Filament\Tables\Columns\SelectColumn;
+
+SelectColumn::make('status')
+    ->options([
+        'draft' => 'Draft',
+        'reviewing' => 'Reviewing',
+        'published' => 'Published',
+    ])
+```
+
+<AutoScreenshot name="tables/columns/select/simple" alt="Select column" version="4.x" />
+
+## 验证
+
+以数组的方式传入任何 [Laravel 验证规则](https://laravel.com/docs/validation#available-validation-rules)，你可以对输入进行验证：
+
+```php
+use Filament\Tables\Columns\SelectColumn;
+
+SelectColumn::make('status')
+    ->options([
+        'draft' => 'Draft',
+        'reviewing' => 'Reviewing',
+        'published' => 'Published',
+    ])
+    ->rules(['required'])
+```
+
+## 禁用占位符选择
+
+使用 `selectablePlaceholder()` 方法，你可以防止占位符被选中：
+
+```php
+use Filament\Tables\Columns\SelectColumn;
+
+SelectColumn::make('status')
+    ->options([
+        'draft' => 'Draft',
+        'reviewing' => 'Reviewing',
+        'published' => 'Published',
+    ])
+    ->selectablePlaceholder(false)
+```
+
+## 生命周期钩子
+
+钩子可用于在 Select 生命周期的各个节点中执行代码：
+
+```php
+SelectColumn::make()
+    ->beforeStateUpdated(function ($record, $state) {
+        // Runs before the state is saved to the database.
+    })
+    ->afterStateUpdated(function ($record, $state) {
+        // Runs after the state is saved to the database.
+    })
+```

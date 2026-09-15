@@ -1,0 +1,303 @@
+---
+sidebar_position: 3
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/schemas/docs/03-sections.md"
+title: Sections
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+你可以将多个字段分到不同的分区(Section)中，每个分区都有一个标题及描述。为此，你可以使用 Section 组件：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Rate limiting')
+    ->description('Prevent abuse by limiting the number of requests per period')
+    ->schema([
+        // ...
+    ])
+```
+
+<UtilityInjection set="schemaComponents" version="4.x">除了允许静态值之外，`make()` 和 `description()` 方法也可以接受函数来动态计算它们的值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="schemas/layout/section/simple" alt="Section" version="4.x" />
+
+你也可以使用不带标题的 Section，它只是将组件包装在一个简单的卡片中：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make()
+    ->schema([
+        // ...
+    ])
+```
+
+<AutoScreenshot name="schemas/layout/section/without-header" alt="Section without header" version="4.x" />
+
+## 在 Section 标题中添加图标
+
+使用 `icon()` 方法，你可以在 Section 标题中添加一个[图标](../styling/icons)：
+
+```php
+use Filament\Schemas\Components\Section;
+use Filament\Support\Icons\Heroicon;
+
+Section::make('Cart')
+    ->description('The items you have selected for purchase')
+    ->icon(Heroicon::ShoppingBag)
+    ->schema([
+        // ...
+    ])
+```
+
+<UtilityInjection set="schemaComponents" version="4.x">除了允许静态值之外，`icon()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="schemas/layout/section/icons" alt="Section with icon" version="4.x" />
+
+## 将标题和描述放在一旁
+
+你可以使用 `aside()` 将标题和描述放在左侧，将卡片内的组件放在右侧：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Rate limiting')
+    ->description('Prevent abuse by limiting the number of requests per period')
+    ->aside()
+    ->schema([
+        // ...
+    ])
+```
+
+<AutoScreenshot name="schemas/layout/section/aside" alt="Section with heading and description aside" version="4.x" />
+
+此外，你也可以传入布尔值，用以控制 Section 是否应该放在一边：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Rate limiting')
+    ->description('Prevent abuse by limiting the number of requests per period')
+    ->aside(FeatureFlag::active())
+    ->schema([
+        // ...
+    ])
+```
+
+<UtilityInjection set="schemaComponents" version="4.x">除了允许静态值之外，`aside()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 折叠 Section
+
+Section 可以使用 `collapsible()` 来选择性地隐藏长内容：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Cart')
+    ->description('The items you have selected for purchase')
+    ->schema([
+        // ...
+    ])
+    ->collapsible()
+```
+
+使用 `collapsed()` 可以将 Section 设为默认折叠：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Cart')
+    ->description('The items you have selected for purchase')
+    ->schema([
+        // ...
+    ])
+    ->collapsed()
+```
+
+<AutoScreenshot name="schemas/layout/section/collapsed" alt="Collapsed section" version="4.x" />
+
+可选地，`collapsible()` 和 `collapsed()` 方法可以接受布尔值来控制该 Section 是否应可折叠和折叠：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Cart')
+    ->description('The items you have selected for purchase')
+    ->schema([
+        // ...
+    ])
+    ->collapsible(FeatureFlag::active())
+    ->collapsed(FeatureFlag::active())
+```
+
+<UtilityInjection set="schemaComponents" version="4.x">除了允许静态值之外，`collapsible()` 和 `collapsed()` 方法还接受一个函数来动态计算该值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+### 在用户 Session 中持久化折叠 Section
+
+你可以使用 `persistCollapsed()` 方法在本地存储中持久化某个 Section 是否处于折叠状态，这样当用户刷新页面时，该 Section 仍将保持折叠状态：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Cart')
+    ->description('The items you have selected for purchase')
+    ->schema([
+        // ...
+    ])
+    ->collapsible()
+    ->persistCollapsed()
+```
+
+为了持久化折叠状态，本地存储需要一个唯一的 ID 来存储其状态。此 ID 根据 Section 的标题生成。如果你的 Section 没有标题，或者有多个标题相同的 Section 但你不想将它们同时折叠，你可以手动指定该版块的 `id()` 以避免 ID 冲突：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Cart')
+    ->description('The items you have selected for purchase')
+    ->schema([
+        // ...
+    ])
+    ->collapsible()
+    ->persistCollapsed()
+    ->id('order-cart')
+```
+
+此外，`persistCollapsed()` 也接受一个布尔值来控制该 Section 是否持久化折叠状态：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Cart')
+    ->description('The items you have selected for purchase')
+    ->schema([
+        // ...
+    ])
+    ->collapsible()
+    ->persistCollapsed(FeatureFlag::active())
+```
+
+<UtilityInjection set="schemaComponents" version="4.x">除了允许静态值之外，`persistCollapsed()` 和 `id()` 方法也可以接受函数来动态计算它们的值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 紧凑 Section 样式
+
+嵌套 Section 时，你可以使用更紧凑的样式：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Rate limiting')
+    ->description('Prevent abuse by limiting the number of requests per period')
+    ->schema([
+        // ...
+    ])
+    ->compact()
+```
+
+<AutoScreenshot name="schemas/layout/section/compact" alt="Compact section" version="4.x" />
+
+此外，`compact()` 也接受一个布尔值来控制该 Section 是否紧凑：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Rate limiting')
+    ->description('Prevent abuse by limiting the number of requests per period')
+    ->schema([
+        // ...
+    ])
+    ->compact(FeatureFlag::active())
+```
+
+<UtilityInjection set="schemaComponents" version="4.x">除了允许静态值之外，`compact()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+## 辅助 Section 样式
+
+默认情况下，分区（Section）有一个对比鲜明的背景色，使其在灰色背景下脱颖而出。辅助样式会让 Section 的背景对比度少一些，因此通常会略暗一些。当 Section 背后的背景色与默认 Section 背景色相同时（例如，当一个 Section 嵌套在另一个 Section 中时），这种样式会更合适。可以使用 `secondary()` 方法创建辅助 Section：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Notes')
+    ->schema([
+        // ...
+    ])
+    ->secondary()
+    ->compact()
+```
+
+<AutoScreenshot name="schemas/layout/section/secondary" alt="Secondary section" version="4.x" />
+
+此外，`secondary()` 也接受一个布尔值来控制该 Section 是否为辅助分区：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Notes')
+    ->schema([
+        // ...
+    ])
+    ->secondary(FeatureFlag::active())
+```
+
+## 在 Section 标题中插入操作和其他组件
+
+你可以通过将组件数组传递给 `afterHeader()` 方法，将 [Action](../actions) 和任何其他 Schema 组件（通常是 [prime 组件](primes)）插入 Section 标题中：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Rate limiting')
+    ->description('Prevent abuse by limiting the number of requests per period')
+    ->afterHeader([
+        Action::make('test'),
+    ])
+    ->schema([
+        // ...
+    ])
+```
+
+<UtilityInjection set="schemaComponents" version="4.x">除了允许静态值之外，`afterHeader()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="schemas/layout/section/header/actions" alt="Section with actions in the header" version="4.x" />
+
+## 在 Section 的 footer 中插入操作和其他组件
+
+你可以将 [Action](../actions) 和任何其他 Schema 组件（通常是 [prime components](primes)）插入到 Section 的 footer 中，只需将组件数组传递给 `footer()` 方法即可：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Rate limiting')
+    ->description('Prevent abuse by limiting the number of requests per period')
+    ->schema([
+        // ...
+    ])
+    ->footer([
+        Action::make('test'),
+    ])
+```
+
+<UtilityInjection set="schemaComponents" version="4.x">除了允许静态值之外，`footer()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+<AutoScreenshot name="schemas/layout/section/footer/actions" alt="Section with actions in the footer" version="4.x" />
+
+## 在 Section 中使用网格列
+
+你可以使用 `columns()` 方法在 Section 中轻松创建[网格](layouts#网格系统)：
+
+```php
+use Filament\Schemas\Components\Section;
+
+Section::make('Heading')
+    ->schema([
+        // ...
+    ])
+    ->columns(2)
+```
+
+<UtilityInjection set="schemaComponents" version="4.x">除了允许静态值之外，`columns()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>

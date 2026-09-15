@@ -34,7 +34,7 @@ class User extends Authenticatable implements FilamentUser
 
 `canAccessPanel()` 方法返回 `true` 还是 `false`，取决于用户是否被授权允许访问该面板 `$panel`。本例中会检查用户的邮箱后缀是否为 `@yourdomain.com` 以及用户是否验证过该邮箱。 
 
-既然你可以访问当前 `$panel` ，你可以为不同的面板编写条件。比如，只对管理面板进行严格限权，而所有用户都可以访问其他的面板：
+既然你可以访问当前 `$panel`，你可以为不同的面板编写条件。比如，只对管理面板进行严格限权，而所有用户都可以访问其他的面板：
 
 ```php
 <?php
@@ -94,7 +94,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
 
 你可以创建一个新的头像 Provider 将 [ui-avatars.com](https://ui-avatars.com) 替换成不同的服务.
 
-本例中，我们为 [boringavatars.com](https://boringavatars.com) 创建了一个新文件 `app/Filament/AvatarProviders/BoringAvatarsProvider.php`。`get()` 方法接收一个用户模型实例并返回该用户的头像 URL:：
+本例中，我们为 [boringavatars.com](https://boringavatars.com) 创建了一个新文件 `app/Filament/AvatarProviders/BoringAvatarsProvider.php`。`get()` 方法接收一个用户模型实例并返回该用户的头像 URL：
 
 ```php
 <?php
@@ -182,7 +182,7 @@ public function panel(Panel $panel): Panel
 
 ### 自定义身份验证功能
 
-如果你项替换掉这些页面，你看可以在这些方法的中传入任何 Filament 页面。
+如果你想替换掉这些页面，你可以在这些方法的中传入任何 Filament 页面类。
 
 大部分人可以通过继承 Filament 代码库的基础页面类，重写 `form()` 这样的方法，并传入新页面类到配置中，来自定义他们的需求：
 
@@ -227,7 +227,7 @@ class EditProfile extends BaseEditProfile
 }
 ```
 
-该类继承了 Filament 代码库的基础 Profile 页面类。其他你需要继承的页面包括：
+该类继承了 Filament 代码库的基础 Profile 页面类。其他你可以扩展的页面类包括：
 
 - `Filament\Pages\Auth\Login`
 - `Filament\Pages\Auth\Register`
@@ -235,11 +235,11 @@ class EditProfile extends BaseEditProfile
 - `Filament\Pages\Auth\PasswordReset\RequestPasswordReset`
 - `Filament\Pages\Auth\PasswordReset\ResetPassword`
 
-上例的 `form()` 方法中，我们调用了 `getNameFormComponent` 以获取页面的默认表单组件。你可以按需求自定义这些组件。所有可控的自定义选项，请查看 Filament 代码库中的基础 `EditProfile` 页面类 —— 它包含你可以重写修改的所有方法。
+上例的 `form()` 方法中，我们调用了 `getNameFormComponent()` 以获取页面的默认表单组件。你可以按需求自定义这些组件。所有可用的自定义选项，请查看 Filament 代码库中的基础 `EditProfile` 页面类 —— 它包含你可以重写修改的所有方法。
 
-#### 自定义授权字段，而无需重新定义表单
+#### 自定义身份认证字段，而无需重新定义表单
 
-如果你想自定义授权表单中的字段，而不必定义新的 `form() 方法，你` 可以扩展自定义的字段方法并链接你的自定义：
+如果你想自定义身份认证表单中的字段，而不必定义新的 `form()` 方法，你可以扩展自定义的字段方法并链式调用你的自定义内容：
 
 ```php
 use Filament\Forms\Components\Component;
@@ -342,7 +342,7 @@ public function panel(Panel $panel): Panel
 默认情况下，Filament 只希望认证用户使用。要允许访客访问面板，你需要避免使用需要登录用户的组件(如配置文件、头像)，并删除内置的身份验证中间件：
 
 - 从面板配置文件的 `authMiddleware()` 数组中移除默认的 `Authenticate::class`。
-- 移除 `->login()` 以及面板中任何其他[身份认证特性](#authentication-features)。
+- 移除 `->login()` 以及面板中任何其他[身份认证功能](#身份认证功能)。
 - 从 `widgets()` 数组中移除默认的 `AccountWidget`，因为它会读取当前用户数据。
 
 ### 在策略中授权访客

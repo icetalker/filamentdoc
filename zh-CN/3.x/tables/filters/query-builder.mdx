@@ -74,7 +74,7 @@ Filament 随附了许多开箱即用的约束。你也可以[创建自定义约�
 
 - [文本约束](#文本约束)
 - [布尔值约束](#布尔值约束)
-- [数字约束](#数字约束)
+- [数值约束](#数值约束)
 - [日期约束](#日期约束)
 - [Select 约束](#select-约束)
 - [关联约束](#关联约束)
@@ -147,11 +147,11 @@ NumberConstraint::make('ordersItemCount')
 - Is filled - 筛选不为空的字段
 - Is blank - 筛选空值字段
 
-使用 `relationship()` 中的数值约束时，用户也可以"聚合"关联记录。也就是说，可用过滤列字段一次性对所有关联记录求总和(sum)、求平均(average)、求最小值(minimum)或最大值(maximum)。
+当数值约束中使用 `relationship()` 时，用户也可以"聚合"关联记录。也就是说，可以过滤列字段使之一次性对所有关联记录求总和(sum)、求平均(average)、求最小值(minimum)或最大值(maximum)。
 
 #### 整型约束
 
-默认情况下，数值约束允许小数值。如果你只想约束整型值，可以使用 `integer()` 方法：
+默认情况下，数值约束允许使用小数。如果你只想允许整型值，可以使用 `integer()` 方法：
 
 ```php
 use Filament\Tables\Filters\QueryBuilder\Constraints\NumberConstraint;
@@ -265,7 +265,7 @@ RelationshipConstraint::make('creator') // Filter the `creator` relationship
 
 #### 多关联
 
-默认情况下，关联约束只包含一个操作符，用于过滤单一关联，比如 `BelongsTo`。如果你使用 `HasMany` 或 `BelongsToMany` 这一的关联，你可以将约束标记为 `multiple()`：
+默认情况下，关联约束只引入适用的操作符，用于过滤单一关联，比如 `BelongsTo`。如果你使用诸如 `HasMany` 或 `BelongsToMany` 这样的关联，你可以将约束标记为 `multiple()`：
 
 ```php
 use Filament\Tables\Filters\QueryBuilder\Constraints\RelationshipConstraint;
@@ -323,7 +323,7 @@ TextConstraint::make('name')
 
 ## 关联查询范围设置
 
-在约束中使用 `relationship()` 方法时，你可以使用 modifyQueryUsing` 参数设置查询范围，以过滤关联记录：
+在约束中使用 `relationship()` 方法时，你可以使用 `modifyQueryUsing` 参数设置查询范围，以过滤关联记录：
 
 ```php
 use Filament\Tables\Filters\QueryBuilder\Constraints\TextConstraint;
@@ -394,7 +394,7 @@ TextConstraint::make('author')
 
 ## 创建自定义约束
 
-使用`Constraint::make()` 方法，自定义约束可以和其他约束内联(inline)。你也可以将[图标](#自定义约束图标)传递给 `icon()` 方法：
+使用 `Constraint::make()` 方法，自定义约束可以和其他约束内联(inline)。你也可以将[图标](#自定义约束图标)传递给 `icon()` 方法：
 
 ```php
 use Filament\Tables\Filters\QueryBuilder\Constraints\Constraint;
@@ -436,7 +436,7 @@ Constraint::make('subscribed')
 
 ### 创建自定义操作符
 
-使用 `Operator::make()` 方法，可用创建自定义操作符：
+使用 `Operator::make()` 方法，可以创建自定义操作符：
 
 ```php
 use Filament\Tables\Filters\QueryBuilder\Constraints\Operators\Operator;
@@ -452,11 +452,11 @@ Operator::make('subscribed')
 
 本例中，操作符能够基于授权用户是否订阅该记录来过滤记录。订阅在表格的 `subscriptions` 关联中重新排序。
 
-`baseQuery()` 方法用于定义过滤记录的查询。当选中"Subscribed" 选项时，`$isInverse` 参数为 `false`，而选中 `Not subscribed` 选项时，则为 `true`。该函数应用于表格的基础查询，其中可以使用 `whereHas()`。如果函数不需要应用到表格的基础查询，比如使用简单的 `where()` 或 `whereIn()`，你可以使用 `query()` 方法取代，它的好处是能够在嵌套的"OR"组中使用。
+`baseQuery()` 方法用于定义过滤记录的查询。当选中 "Subscribed" 选项时，`$isInverse` 参数为 `false`，而选中 `Not subscribed` 选项时，则为 `true`。该函数应用于表格的基础查询，其中可以使用 `whereHas()`。如果函数不需要应用到表格的基础查询，比如使用简单的 `where()` 或 `whereIn()`，你可以使用 `query()` 方法取代，它的好处是能够在嵌套的"OR"组中使用。
 
-`label()` 方法用于渲染操作者选中的选项。每个操作者注册了两个选项，一个用于操作者未反转时，一个用在反转时。
+`label()` 方法用于渲染操作符下拉菜单的选项。每个操作符注册了两个选项，一个用于操作符未反转时，一个用在反转时。
 
-当`summary()` 方法应用到查询时，它用在约束 header 中，以提供该激活约束的概览。
+当 `summary()` 方法应用到查询时，它用在约束 header 中，以提供该激活约束的概览。
 
 ## 自定义约束选择器
 
@@ -483,7 +483,7 @@ QueryBuilder::make()
 
 ### 增加约束选择器的宽度
 
-当[增加列数](#在约束选择器中修改列数)时，下拉列表的宽度应该逐步增加以处理额外的列数。如果你想要更多的控制，可以使用 `constraintPickerWidth()` 方法手动设置下拉列表的最大宽度。选项对应于 [Tailwind 的 max-width 刻度](https://tailwindcss.com/docs/max-width)。可选宽度为 'xs'、'sm'、'md'、'lg'、'xl'、'2xl'、'3xl'、`4xl`、'5xl'、6xl'、`7xl'：
+当[增加列数](#在约束选择器中修改列数)时，下拉列表的宽度应该逐步增加以处理额外的列数。如果你想要更多的控制，可以使用 `constraintPickerWidth()` 方法手动设置下拉列表的最大宽度。选项对应于 [Tailwind 的 max-width 刻度](https://tailwindcss.com/docs/max-width)。可选宽度为 `xs`、`sm`、`md`、`lg`、`xl`、`2xl`、`3xl`、`4xl`、`5xl`、`6xl`、`7xl`：
 
 ```php
 use Filament\Tables\Filters\QueryBuilder;

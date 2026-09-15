@@ -19,7 +19,7 @@ TextColumn::make('title')
 
 ## 显示为"徽章"
 
-默认情况下，文本非常简单，没有背景色。你可以使用 `badge()` 方法将其显示为"徽章"。这方面的一个很好的用例是状态，其中可能需要显示与状态相匹配的[颜色](#自定义颜色)徽章：
+默认情况下，文本非常简单，没有背景色。你可以使用 `badge()` 方法将其显示为"徽章"。这方面的一个很好的用例是状态展示，其中可能需要显示与状态相匹配的[颜色](#自定义颜色)徽章：
 
 ```php
 use Filament\Tables\Columns\TextColumn;
@@ -36,13 +36,13 @@ TextColumn::make('status')
 
 <AutoScreenshot name="tables/columns/text/badge" alt="Text column as badge" version="3.x" />
 
-你也添加其他诸如[图标](#添加图标)到徽章中。
+你也可以添加其他诸如[图标](#添加图标)到徽章中。
 
 ## 显示描述
 
-描述用于在列内容上面或下面渲染额外的文本。
+描述用于在列内容上方或下方渲染额外的文本。
 
-使用 `description()` 方法，你可以在文本列的内容下面显示描述：
+使用 `description()` 方法，你可以在文本列的内容下方显示描述：
 
 ```php
 use Filament\Tables\Columns\TextColumn;
@@ -121,7 +121,7 @@ use Illuminate\Support\Number;
 Number::useLocale('nl');
 ```
 
-## 货币格式化
+## 金额格式化
 
 `money()` 方法允许你以任何货币快速格式化金额值：
 

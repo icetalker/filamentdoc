@@ -39,7 +39,7 @@ Filter::make('is_featured')
 默认情况下，使用 `Filter::make()` 方法将会渲染一个复选框表单组件。当复选框选中时，查询(`query()`) 会被激活。
 
 - 你也可以[使用 Toggle 替换 checkbox](#使用切换按钮替代复选框)。
-- 你可以使用带有 Select 字段的[三元过滤器](ternary)替换复选框，允许用户在三种状态(通常为 "true"、"false" 及 "空值")之间选择。这对于过滤 nullable 的布尔字段非常有用。
+- 你可以使用[三元过滤器](ternary)替换带有 Select 字段的复选框，以允许用户在三种状态(通常为 "true"、"false" 及 "空值")之间选择。这对于过滤 nullable 的布尔字段非常有用。
 - [垃圾过滤器](ternary#过滤可软删除记录)是一个预制的三元过滤器，允许你过滤可软删除的记录。
 - [select 过滤器](select)，允许用户从选项列表中选择，并使用选中的值进行过滤。
 - [查询构造器(Query builder)](query-builder)允许用户使用高级用户界面联合约束条件创建复杂的过滤器。
@@ -97,7 +97,7 @@ Filter::make('is_featured')
 
 ### 自定义内置过滤器表单字段
 
-无论你使用的是 Checkbox、[Toggle](#使用-toggle-按钮而非-checkbox)还是 [Select](select)，你可以使用 `modifyFormFieldUsing()` 方法，自定义过滤器使用的内置表单字段。该方法接受一个带 `$field` 参数的函数，此参数让你可以访问表单字段，以进行自定义：
+无论你使用的是 Checkbox、[Toggle](#使用切换按钮替代复选框)还是 [Select](select)，你可以使用 `modifyFormFieldUsing()` 方法，自定义过滤器使用的内置表单字段。该方法接受一个带 `$field` 参数的函数，此参数让你可以访问表单字段，以进行自定义：
 
 ```php
 use Filament\Forms\Components\Checkbox;
@@ -141,7 +141,7 @@ public function table(Table $table): Table
 }
 ```
 
-### 自定义应用过滤器 Action
+### 自定义过滤器应用 Action
 
 当延时过滤器时，使用 `filtersApplyAction()` 方法，并传入一个返回 Action 的闭包，你可以自定义 "Apply" 按钮。[自定义 Action 触发按钮](../../actions/trigger-button)中的所有方法都可以在此使用：
 
@@ -182,7 +182,7 @@ public function table(Table $table): Table
 
 ## 修改基础查询
 
-默认情况下，对 `query()` 方法执行的 Eloquent 查询所做的修改将会应用到设置查询范围的 `where()` 子句中。这是为了保证查询不会与其他可能应用的过滤器产生冲突，特别时那些使用 `orWhere()` 的查询。
+默认情况下，对 `query()` 方法执行的 Eloquent 查询所做的修改将会应用到设置查询范围的 `where()` 子句中。这是为了保证查询不会与其他可能应用的过滤器产生冲突，特别是那些使用 `orWhere()` 的查询。
 
 不过，这样做的缺点是，不能使用 `query()` 方法以其他方式修改查询，比如移除全局查询范围设置，因为需要直接修改基础查询，而非范围查询。
 
@@ -236,11 +236,11 @@ SelectFilter::make('author')
     ->options(fn (): array => Author::query()->pluck('name', 'id')->all())
 ```
 
-仅此一点就开启了许多自定义的可能性
+仅此一点就开启了许多自定义的可能性。
 
-该包也能将许多 utilities 作为参数注入到这些函数中。所有接受函数作为参数的自定义方法都可以注入 utilities。
+该包也能将许多 utility 作为参数注入到这些函数中。所有接受函数作为参数的自定义方法都可以注入 utility。
 
-这些注入的 utilities 要求使用特定的参数名。否则，Filament 不清楚注入的是什么。
+这些注入的 utility 要求使用特定的参数名。否则，Filament 不清楚注入的是什么。
 
 ### 注入当前过滤器实例
 
@@ -278,7 +278,7 @@ function (Table $table) {
 }
 ```
 
-### 注入多个 utilities
+### 注入多个 utility
 
 这些参数使用反射动态注入，因此你可以按照任何顺序组合多个参数：
 

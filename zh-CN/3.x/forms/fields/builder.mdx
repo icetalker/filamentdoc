@@ -58,7 +58,7 @@ Builder::make('content')
 
 <AutoScreenshot name="forms/fields/builder/simple" alt="Builder" version="3.x" />
 
-我们强烈推荐你在数据库中使用 `JSON` 类型存储 Builder 数据。此外，如果使用 Eloquent，请确保该列有 `array` casts。
+我们建议你在数据库中使用 `JSON` 类型存储 Builder 数据。此外，如果使用 Eloquent，请确保该列有 `array` casts。
 
 如上例所示，块(Block)在组件的 `blocks()` 方法中定义。块是 `Builder\Block` 对象，需要传入一个唯一名称和一个组件 Schema：
 
@@ -90,7 +90,7 @@ Builder\Block::make('heading')
 
 ### 基于内容创建项目标签
 
-使用同一个 `label()` 方法， 可以为 Builder 项目添加标签。该方法接受一个闭包，闭包以 `$state` 变量接收项目数据。如果 `$state` 为空，你应该返回在块选择器中显示的快标签。否则，请返回用作项目标签的字符串：
+使用同一个 `label()` 方法， 可以为 Builder 项目添加标签。该方法接受一个闭包，闭包以 `$state` 变量接收项目数据。如果 `$state` 为空，你应该返回在块选择器中显示的块标签。否则，请返回用作项目标签的字符串：
 
 ```php
 use Filament\Forms\Components\Builder;
@@ -339,7 +339,7 @@ Builder::make()
 
 ### 增加块选择器的宽度
 
-当你[增加列数](#修改块选择器中的列数)时，下拉列表的宽度应该会递增以处理额外的列。如果你想要更多的控制，可以使用 `blockPickerWidth() `方法手动设置下拉列表的最大宽度。选项对应于 [Tailwind 的最大宽度比例](https://tailwindcss.com/docs/max-width)。选项为'xs'、'sm'、'md'、'lg'、'xl'、'2xl'、'3xl'、`4xl`、'5xl'、6xl'、`7xl'：
+当你[增加列数](#修改块选择器中的列数)时，下拉列表的宽度应该会递增以处理额外的列。如果你想要更多的控制，可以使用 `blockPickerWidth()` 方法手动设置下拉列表的最大宽度。选项对应于 [Tailwind 的最大宽度比例](https://tailwindcss.com/docs/max-width)。选项为 `xs`、`sm`、`md`、`lg`、`xl`、`2xl`、`3xl`、`4xl`、`5xl`、`6xl`、`7xl`：
 
 ```php
 use Filament\Forms\Components\Builder;
@@ -391,7 +391,7 @@ Builder::make('content')
 
 这是因为 `$get()` 和 `$set()` 默认限定在当前 Builder 项目中。这意味着你无需知道当前表单组件属于哪个 Builder 项目，就可以在 Builder 项目内与其他字段交互。
 
-这样的后果是，当无法与 Builder 之外的字段交互时，你会产生疑惑。我们可以使用 `...` 语法来解决该问题 - `$get('../../parent_field_name')`。
+这样的后果是，当无法与 Builder 之外的字段交互时，你会产生疑惑。我们可以使用 `../` 语法来解决该问题 - `$get('../../parent_field_name')`。
 
 假设表单有这样的数据结构：
 
@@ -431,7 +431,7 @@ Builder::make('content')
 - `moveUpAction()`
 - `reorderAction()`
 
-下面是一个如何自定义 action 的示例：
+下面是一个如何自定义 Action 的示例：
 
 ```php
 use Filament\Forms\Components\Actions\Action;
@@ -501,7 +501,7 @@ Builder::make('content')
     ])
 ```
 
-本例中，$arguments['item']` 提供了当前 Builder 项目的 ID。你可以在 Builder 组件中使用 `getItemState()` 方法验证该 Builder 项目中的数据。该方法返回该项目已验证的数据。如果数据无效，它会取消该操作并在表单中显示该项目的错误消息。
+本例中，`$arguments['item']` 提供了当前 Builder 项目的 ID。你可以在 Builder 组件中使用 `getItemState()` 方法验证该 Builder 项目中的数据。该方法返回该项目已验证的数据。如果数据无效，它会取消该操作并在表单中显示该项目的错误消息。
 
 如果你想获取当前项目的原始数据，而不对其进行验证，你可以使用 `$component->getRawItemState($arguments['item'])`。
 

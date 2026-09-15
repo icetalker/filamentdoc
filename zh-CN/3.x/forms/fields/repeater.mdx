@@ -83,7 +83,7 @@ Repeater::make('members')
 
 ### 对齐添加 Action 按钮
 
-默认情况下，添加 Action 剧中对齐。你可以使用 `addActionAlignment()` 方法，传递一个 `Alignment` 选项如 `Alignment::Start` 或 `Alignment::End`，对其进行调整：
+默认情况下，添加按钮居中对齐。你可以使用 `addActionAlignment()` 方法，传递一个 `Alignment` 选项(如 `Alignment::Start` 或 `Alignment::End`)，调整对其方式：
 
 ```php
 use Filament\Forms\Components\Repeater;
@@ -224,7 +224,7 @@ Repeater::make('qualifications')
 
 > 如果你在 Livewire 组件内创建表单，请确保设置好[表单模型](../adding-a-form-to-a-livewire-component#设置表单模型)。否则，Filament 不知道应该使用哪个模型去检索关联。
 
-你可以使用 `Repeater` 上的 `relationship()` 方法去配置 `HasMany` 关联。Filament 将从关联中加载项目数据，并在表单提交后将其保存回关联。如果没有将自定义关联名传入到 `relationship()`，Filament 将回使用字段名作为关联名：
+你可以使用 `Repeater` 上的 `relationship()` 方法去配置 `HasMany` 关联。Filament 将从关联中加载项目数据，并在表单提交后将其保存回关联。如果没有将自定义关联名传入到 `relationship()`，Filament 将会使用字段名作为关联名：
 
 ```php
 use Filament\Forms\Components\Repeater;
@@ -439,7 +439,7 @@ Repeater::make('members')
 
 ## 单个字段的简单 Repeater
 
-你可以使用 `simple()` 方法，使用单个字段来创建 Repeater，最小化设计
+你可以使用 `simple()` 方法，使用单个字段来创建 Repeater，最小化设计：
 
 ```php
 use Filament\Forms\Components\Repeater;
@@ -468,7 +468,7 @@ Repeater::make('invitations')
 
 ## 使用 `$get()` 访问父级字段值
 
-所有表单组件都可以[使用 `$get()` 和 `$set()`](../advanced) 去访问另一个字段的值。不过，当在 Repeater 的 Schema 中使用时，你可能回遇到非预期的行为。
+所有表单组件都可以[使用 `$get()` 和 `$set()`](../advanced) 去访问另一个字段的值。不过，当在 Repeater 的 Schema 中使用时，你可能会遇到非预期的行为。
 
 这是因为 `$get()` 和 `$set()` 默认作用于当前的 Repeater 项目。这意味着，你可以在该 Repeater 内和其他字段交互，而不必知晓当前表单组件属于哪个 Repeater 项目。
 
@@ -494,7 +494,7 @@ Repeater::make('invitations')
 
 你可以使用 `../` 回到该数据结构的上一级，因此 `$get('../client_id')` 相当于 `$get('repeater.client_id')`，`$get('../../client_id')` 相当于 `$get('client_id')`。
 
-The special case of `$get()` with no arguments, or `$get('')` or `$get('./')`, will always return the full data array for the current repeater item.
+有一个特例是, 没有参数的 `$get()`，或者 `$get('')` 或 `$get('./')`，总是返回当前 Repeater 项目的全数据数组。
 
 ## Repeater 验证
 
@@ -517,9 +517,9 @@ Repeater::make('members')
 
 ### 不同状态验证
 
-在许多情况下，你需要确保不同的 Repeater 项目之间有有种唯一性。通用的一些示例为：
+在许多情况下，你需要确保不同的 Repeater 项目之间有某种唯一性。通用的一些示例为：
 
-- 确保在 Repeater 项目之间一次只能有一个[复选框](checkbox)或者[切换按钮](toggle)处于激活状态
+- 确保在 Repeater 项目之间一次只能有一个[复选框](checkbox)或者[切换按钮](toggle)处于激活状态。
 - 确保[下拉列表](select)、[单选框](radio)或者[复选框列表](checkbox-list)这些字段中的某个选项一次只能在 Repeater 中被选中一次。
 
 使用 `distinct()` 方法，可以验证一个字段的状态在 Repeater 内所有的子项中是否是唯一的：

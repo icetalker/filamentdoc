@@ -1,0 +1,133 @@
+---
+sidebar_position: 15
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/forms/docs/15-textarea.md"
+title: Textarea
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+文本框允许你使用多行字符串：
+
+```php
+use Filament\Forms\Components\Textarea;
+
+Textarea::make('description')
+```
+
+<AutoScreenshot name="forms/fields/textarea/simple" alt="Textarea" version="4.x" />
+
+## 调整文本框大小
+
+通过定义 `rows()` 和 `cols()` 方法你可用修改文本框的大小：
+
+```php
+use Filament\Forms\Components\Textarea;
+
+Textarea::make('description')
+    ->rows(10)
+    ->cols(20)
+```
+
+<UtilityInjection set="formFields" version="4.x">除了静态值，`rows()` 和 `cols()` 方法同时也接受通过函数动态设置其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+### 自动调整文本框大小
+
+你可以通过设置 `autosize()` 方法来允许文本框自动调整大小以适应其内容：
+
+```php
+use Filament\Forms\Components\Textarea;
+
+Textarea::make('description')
+    ->autosize()
+```
+
+可选地，你可以传递一个布尔值来控制文本框是否应自动调整大小：
+
+```php
+use Filament\Forms\Components\Textarea;
+
+Textarea::make('description')
+    ->autosize(FeatureFlag::active())
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值外，`autosize()` 方法还接受一个函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+
+## 将字段设为只读
+
+使用 `readOnly()` 方法你可以将字段设为“只读”。需要注意的是，只读不同于[禁用字段](overview#禁用字段)。
+
+```php
+use Filament\Forms\Components\Textarea;
+
+Textarea::make('description')
+    ->readOnly()
+```
+
+相较于 [`disabled()`](overview#禁用字段)，它有一些差异：
+
+- 使用 `readOnly()` 时，该字段仍会在提交表单时发送到服务器。你可以通过浏览器控制台或者 JavaScript 修改其值。不过，你可以通过使用 [`dehydrated(false)`](overview#防止表单字段脱水) 来阻止修改。
+- 使用 `readOnly()` 时，不会产生样式变化，比如减少透明度。
+- 当使用 `readOnly()` 时，字段仍然是可聚焦的。
+
+此外，你可以传递布尔值控制该字段是否设为只读：
+
+```php
+use Filament\Forms\Components\Textarea;
+
+Textarea::make('description')
+    ->readOnly(FeatureFlag::active())
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值外，`readOnly()` 方法还接受一个函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+
+## 禁用 Grammarly 检查
+
+如果用户安装了 Grammarly 并且你想要阻止它分析文本框中的内容，你可以使用 `disableGrammarly()` 方法：
+
+```php
+use Filament\Forms\Components\Textarea;
+
+Textarea::make('description')
+    ->disableGrammarly()
+```
+
+此外，你可以传递布尔值控制该字段是否禁用 Grammarly 语法检测：
+
+```php
+use Filament\Forms\Components\Textarea;
+
+Textarea::make('description')
+    ->disableGrammarly(FeatureFlag::active())
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值外，`disableGrammarly()` 方法还接受一个函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+
+## 文本框验证
+
+除了[验证](validation)页面中列出的那些规则之外，还有一些特定于文本框的其他规则。
+
+### 长度验证
+
+通过设置 `minLength()` 和 `maxLength()` 方法，你可以限制文本框的长度。这两个方法同时添加了前端验证和后端验证：
+
+```php
+use Filament\Forms\Components\Textarea;
+
+Textarea::make('description')
+    ->minLength(2)
+    ->maxLength(1024)
+```
+
+你也可以通过设置 `length()` 来指定文本框的准确长度。该方法同样也添加了前端和后端验证：
+
+```php
+use Filament\Forms\Components\Textarea;
+
+Textarea::make('question')
+    ->length(100)
+```
+
+<UtilityInjection set="formFields" version="4.x">除了允许静态值外，`minLength()`、`maxLength()` 和 `length()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>

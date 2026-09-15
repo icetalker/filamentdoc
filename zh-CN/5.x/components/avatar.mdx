@@ -1,0 +1,57 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/12-components/03-avatar.md"
+title: Avatar Blade component
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+
+## 简介
+
+头像组件用于渲染圆形或方形图像，通常用于表示用户或实体作为他们的“个人资料图片”：
+
+```blade
+<x-filament::avatar
+    src="https://filamentphp.com/dan.jpg"
+    alt="Dan Harrin"
+/>
+```
+
+<AutoScreenshot name="components/avatar/simple" alt="Avatars" version="5.x" />
+
+## 设置头像的圆角
+
+头像默认是圆形的，但你可以将 `circular` 属性设置为 `false`，使其变成方形：
+
+```blade
+<x-filament::avatar
+    src="https://filamentphp.com/dan.jpg"
+    alt="Dan Harrin"
+    :circular="false"
+/>
+```
+
+<AutoScreenshot name="components/avatar/square" alt="Square avatars" version="5.x" />
+
+## 设置头像尺寸
+
+默认情况下，头像尺寸为 "medium"。你可以使用 `size` 属性将尺寸设置为 `sm`、`md` 或 `lg`。
+
+```blade
+<x-filament::avatar
+    src="https://filamentphp.com/dan.jpg"
+    alt="Dan Harrin"
+    size="lg"
+/>
+```
+
+<AutoScreenshot name="components/avatar/sizes" alt="Avatars in different sizes" version="5.x" />
+
+你也可以将你自定义的尺寸类传入到 `size` 属性中：
+
+```blade
+<x-filament::avatar
+    src="https://filamentphp.com/dan.jpg"
+    alt="Dan Harrin"
+    size="w-12 h-12"
+/>
+```

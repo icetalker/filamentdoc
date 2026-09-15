@@ -1,0 +1,130 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/actions/docs/10-restore.md"
+title: 恢复操作
+---
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+Filament 包含一个可以恢复[已软删除的](https://laravel.com/docs/eloquent#soft-deleting) Eloquent 记录的 Action。点击触发按钮后，会打开一个模态框要求用户确认。你可以这样使用：
+
+```php
+use Filament\Actions\RestoreAction;
+
+RestoreAction::make()
+```
+
+或者，如果你想将其添加入表格的批量操作，以便用户可以选择恢复哪些记录，请使用 `Filament\Actions\RestoreBulkAction`：
+
+```php
+use Filament\Actions\RestoreBulkAction;
+use Filament\Tables\Table;
+
+public function table(Table $table): Table
+{
+    return $table
+        ->toolbarActions([
+            RestoreBulkAction::make(),
+        ]);
+}
+```
+
+## 恢复后重定向
+
+使用 `successRedirectUrl()` 方法，你可以自定义表单提交后的重定向设置：
+
+```php
+use Filament\Actions\RestoreAction;
+
+RestoreAction::make()
+    ->successRedirectUrl(route('posts.list'))
+```
+
+<UtilityInjection set="actions" version="4.x">除了 `$record` 之外，`successRedirectUrl()` 函数也可以将各种 utility 作为参数注入。</UtilityInjection>
+
+## 自定义恢复通知
+
+记录恢复成功后，会发送一个通知给用户，告知操作成功：
+
+要自定义通知标题，请使用 `successNotificationTitle()` 方法：
+
+```php
+use Filament\Actions\RestoreAction;
+
+RestoreAction::make()
+    ->successNotificationTitle('User restored')
+```
+
+<UtilityInjection set="actions" version="4.x">除了允许静态值之外，`successNotificationTitle()` 方法也可以接受函数动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+你也可以使用 `successNotification()` 方法，自定义整个通知：
+
+```php
+use Filament\Actions\RestoreAction;
+use Filament\Notifications\Notification;
+
+RestoreAction::make()
+    ->successNotification(
+       Notification::make()
+            ->success()
+            ->title('User restored')
+            ->body('The user has been restored successfully.'),
+    )
+```
+
+<UtilityInjection set="actions" version="4.x" extras="Notification;;Filament\Notifications\Notification;;$notification;;The default notification object, which could be a useful starting point for customization.">除了允许静态值之外，`successNotification()` 方法也可以接受函数动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
+
+要完全禁用通知，请使用 `successNotification(null)` 方法：
+
+```php
+use Filament\Actions\RestoreAction;
+
+RestoreAction::make()
+    ->successNotification(null)
+```
+
+## 生命周期钩子
+
+你可以使用 `before()` 和 `after()` 方法，在记录恢复之前及之后执行代码：
+
+```php
+use Filament\Actions\RestoreAction;
+
+RestoreAction::make()
+    ->before(function () {
+        // ...
+    })
+    ->after(function () {
+        // ...
+    })
+```
+
+<UtilityInjection set="actions" version="4.x">这些钩子函数可以注入各种 utility 作为参数。</UtilityInjection>
+
+## 改进恢复批量操作的性能
+
+默认情况下，`RestoreBulkAction` 将会将所有 Eloquent 记录加载到内存中，然后循环并逐一恢复。
+
+如果恢复的记录数量太大，你可能会希望使用 `chunkSelectedRecords()` 方法，一次或许较小的数据量。这能够减少应用的内存使用：
+
+```php
+use Filament\Actions\RestoreBulkAction;
+
+RestoreBulkAction::make()
+    ->chunkSelectedRecords(250)
+```
+
+Filament 在恢复记录前将它们加载入内存出于两个原因：
+
+- 允许在恢复之前使用模型策略对集合中的单个记录进行授权(比如，使用 `authorizeIndividualRecords('restore')` 策略)。
+- 确保在恢复记录时运行模型事件，例如模型观察者中的 `restoring` 和 `restoring` 事件。
+
+如果你不需要单独的记录策略授权和模型事件，则可以使用 `fetchSelectedRecords(false)` 方法，该方法在恢复记录之前不会将其提取到内存中，而是在一次查询中恢复它们：
+
+```php
+use Filament\Actions\RestoreBulkAction;
+
+RestoreBulkAction::make()
+    ->fetchSelectedRecords(false)
+```

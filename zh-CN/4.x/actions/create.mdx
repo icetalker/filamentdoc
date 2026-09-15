@@ -1,0 +1,294 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/packages/actions/docs/04-create.md"
+title: 创建操作
+---
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+Filament 包含一个能够创建 Eloquent 记录的操作。点击触发按钮时，会打开一个包含表单的模态框。用户填写表单，然后验证数据并将其保存到数据库中。你可以像这样使用它：
+
+```php
+use Filament\Actions\CreateAction;
+use Filament\Forms\Components\TextInput;
+
+CreateAction::make()
+    ->schema([
+        TextInput::make('title')
+            ->required()
+            ->maxLength(255),
+        // ...
+    ])
+```
+
+## 保存前自定义数据
+
+有时，你可能希望在表单数据最终保存到数据库之前对其进行修改。为此，你可以使用 `mutateFormDataUsing()` 方法，该方法可以数组形式访问 `$data`，并返回修改后的版本：
+
+```php
+use Filament\Actions\CreateAction;
+
+CreateAction::make()
+    ->mutateDataUsing(function (array $data): array {
+        $data['user_id'] = auth()->id();
+
+        return $data;
+    })
+```
+
+<UtilityInjection set="actions" version="4.x">除了 `$data` 之外，`mutateDataUsing()` 函数也可以注入各种 utility 作为参数。</UtilityInjection>
+
+## 自定义创建过程
+
+你可以使用 `using()` 方法调整记录的创建方式：
+
+```php
+use Filament\Actions\CreateAction;
+use Illuminate\Database\Eloquent\Model;
+
+CreateAction::make()
+    ->using(function (array $data, string $model): Model {
+        return $model::create($data);
+    })
+```
+
+`$model` 是模型的类名，不过如果需要你可以使用硬编码类将其替换。
+
+<UtilityInjection set="actions" version="4.x">除了 `$data` 和 `$model` 之外，`using()` 函数可以注入各种 utility 作为参数。</UtilityInjection>
+
+## 创建后重定向
+
+你可以使用 `successRedirectUrl()` 方法在表单提交时设置自定义重定向：
+
+```php
+use Filament\Actions\CreateAction;
+
+CreateAction::make()
+    ->successRedirectUrl(route('posts.list'))
+```
+
+如果你想要使用创建后的记录进行重定向，请使用 `$record` 参数：
+
+```php
+use Filament\Actions\CreateAction;
+use Illuminate\Database\Eloquent\Model;
+
+CreateAction::make()
+    ->successRedirectUrl(fn (Model $record): string => route('posts.edit', [
+        'post' => $record,
+    ]))
+```
+
+<UtilityInjection set="actions" version="4.x">除了 `$record` 之外，`successRedirectUrl()` 函数也可以将各种 utility 作为参数注入其中。</UtilityInjection>
+
+## 自定义保存通知
+
+记录创建成功后，系统会向用户发送通知，说明操作成功。
+
+要自定义通知标题，请使用 `successNotificationTitle()` 方法：
+
+```php
+use Filament\Actions\CreateAction;
+
+CreateAction::make()
+    ->successNotificationTitle('User registered')
+```
+
+<UtilityInjection set="actions" version="4.x">除了允许静态值之外，`successNotificationTitle()` 方法也可以接受函数来动态计算它的值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+使用 `successNotification()` 方法，你可以自定义整个通知：
+
+```php
+use Filament\Actions\CreateAction;
+use Filament\Notifications\Notification;
+
+CreateAction::make()
+    ->successNotification(
+       Notification::make()
+            ->success()
+            ->title('User registered')
+            ->body('The user has been created successfully.'),
+    )
+```
+
+<UtilityInjection set="actions" version="4.x" extras="Notification;;Filament\Notifications\Notification;;$notification;;The default notification object, which could be a useful starting point for customization.">除了允许静态值之外，`successNotification()` 方法也可以接受函数来动态计算它的值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+要完全禁用通知，请使用 `successNotification(null)` 方法：
+
+```php
+use Filament\Actions\CreateAction;
+
+CreateAction::make()
+    ->successNotification(null)
+```
+
+## 生命周期钩子
+
+钩子可用于在操作生命周期的各个阶段执行代码，比如在表单数据保存之前。
+
+可用的钩子有：
+
+```php
+use Filament\Actions\CreateAction;
+
+CreateAction::make()
+    ->beforeFormFilled(function () {
+        // Runs before the form fields are populated with their default values.
+    })
+    ->afterFormFilled(function () {
+        // Runs after the form fields are populated with their default values.
+    })
+    ->beforeFormValidated(function () {
+        // Runs before the form fields are validated when the form is submitted.
+    })
+    ->afterFormValidated(function () {
+        // Runs after the form fields are validated when the form is submitted.
+    })
+    ->before(function () {
+        // Runs before the form fields are saved to the database.
+    })
+    ->after(function () {
+        // Runs after the form fields are saved to the database.
+    })
+```
+
+<UtilityInjection set="actions" version="4.x">这些钩子函数可以注入各种 utility 作为参数。</UtilityInjection>
+
+## 中止创建过程
+
+你可以随时在生命周期钩子或 mutation 方法中调用 `$action->halt()`，中断整个创建过程：
+
+```php
+use App\Models\Post;
+use Filament\Actions\Action;
+use Filament\Actions\CreateAction;
+use Filament\Notifications\Notification;
+
+CreateAction::make()
+    ->before(function (CreateAction $action, Post $record) {
+        if (! $record->team->subscribed()) {
+            Notification::make()
+                ->warning()
+                ->title('You don\'t have an active subscription!')
+                ->body('Choose a plan to continue.')
+                ->persistent()
+                ->actions([
+                    Action::make('subscribe')
+                        ->button()
+                        ->url(route('subscribe'), shouldOpenInNewTab: true),
+                ])
+                ->send();
+        
+            $action->halt();
+        }
+    })
+```
+
+如果你想同时关闭 Action 模态框，你可以使用 `cancel()` 完全取消该 Action：
+
+```php
+$action->cancel();
+```
+
+## 使用向导
+
+你可以轻松地将创建过程转换为多步骤向导(Wizard)。与其使用 `schema()`，不如定义一个 `steps()` 数组并传入 `Step` 对象：
+
+```php
+use Filament\Actions\CreateAction;
+use Filament\Forms\Components\MarkdownEditor;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Wizard\Step;
+
+CreateAction::make()
+    ->steps([
+        Step::make('Name')
+            ->description('Give the category a unique name')
+            ->schema([
+                TextInput::make('name')
+                    ->required()
+                    ->live()
+                    ->afterStateUpdated(fn ($state, callable $set) => $set('slug', Str::slug($state))),
+                TextInput::make('slug')
+                    ->disabled()
+                    ->required()
+                    ->unique(Category::class, 'slug'),
+            ])
+            ->columns(2),
+        Step::make('Description')
+            ->description('Add some extra details')
+            ->schema([
+                MarkdownEditor::make('description'),
+            ]),
+        Step::make('Visibility')
+            ->description('Control who can view it')
+            ->schema([
+                Toggle::make('is_visible')
+                    ->label('Visible to customers.')
+                    ->default(true),
+            ]),
+    ])
+```
+
+现在，你创建一个新记录来查看向导的实际效果！编辑操作仍将使用资源类中定义的表单。
+
+如果你想允许自由导航，使所有步骤都可以跳过，请使用 `skippableSteps()` 方法：
+
+```php
+use Filament\Actions\CreateAction;
+
+CreateAction::make()
+    ->steps([
+        // ...
+    ])
+    ->skippableSteps()
+```
+
+## 创建另一条记录
+
+### 禁用 Create Another
+
+如果你想从模态框中移除“Create Another(创建另一条记录)”按钮，可以使用 `createAnother(false)` 方法：
+
+```php
+use Filament\Actions\CreateAction;
+
+CreateAction::make()
+    ->createAnother(false)
+```
+
+<UtilityInjection set="actions" version="4.x">除了允许静态值之外，`createAnother()` 方法也可以接受函数来动态计算它的值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+
+### 创建另一条记录时保留数据
+
+默认情况下，当用户使用 “create and create another” 功能时，所有表单数据都会被清除，以便用户可以重新开始。如果你想保留表单中的部分数据，可以使用 `preserveFormDataWhenCreatingAnother()` 方法，并传递一个包含要保留字段的数组：
+
+```php
+use Filament\Actions\CreateAction;
+
+CreateAction::make()
+    ->preserveFormDataWhenCreatingAnother(['is_admin', 'organization'])
+```
+
+或者，你可以定义一个函数，使之返回要保存的 `$data` 数组：
+
+```php
+use Filament\Actions\CreateAction;
+use Illuminate\Support\Arr;
+
+CreateAction::make()
+    ->preserveFormDataWhenCreatingAnother(fn (array $data): array => Arr::only($data, ['is_admin', 'organization']))
+```
+
+如果要保留所有数据，请返回整个 `$data` 数组：
+
+```php
+use Filament\Actions\CreateAction;
+
+CreateAction::make()
+    ->preserveFormDataWhenCreatingAnother(fn (array $data): array => $data)
+```
+
+<UtilityInjection set="actions" version="4.x">除了允许静态值之外，`preserveFormDataWhenCreatingAnother()` 方法也可以接受函数来动态计算它的值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>

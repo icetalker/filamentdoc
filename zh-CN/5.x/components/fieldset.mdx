@@ -1,0 +1,23 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/12-components/03-fieldset.md"
+title: Fieldset Blade component
+---
+
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+
+## 组件
+
+你可以使用 Fieldset 将多个表单字段归入一组，标签可选：
+
+```blade
+<x-filament::fieldset>
+    <x-slot name="label">
+        Address
+    </x-slot>
+    
+    {{-- Form fields --}}
+</x-filament::fieldset>
+```
+
+<AutoScreenshot name="components/fieldset/simple" alt="A fieldset with form fields" version="5.x" />

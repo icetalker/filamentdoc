@@ -302,7 +302,6 @@ Forms\Components\Select::make('owner_id')
 ```
 
 #### Creating new owners without leaving the page
-
 Currently, there are no owners in our database. Instead of creating a separate Filament owner resource, let's give users an easier way to add owners via a modal form (accessible as a `+` button next to the select). Use the [`createOptionForm()` method](../forms/fields/select#creating-a-new-option-in-a-modal) to embed a modal form with [`TextInput` fields](../forms/fields/text-input) for the owner's name, email address, and phone number:
 
 ```php

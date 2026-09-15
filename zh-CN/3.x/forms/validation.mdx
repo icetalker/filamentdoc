@@ -18,7 +18,7 @@ Filament 包含多个[专用验证方法](#可用规则)，不过你也可以使
 
 ### Active URL
 
-字段值必须经过PHP函数 `dns_get_record()` 验证返回有效的 A 或 AAAA 记录。(即具有 A 记录的网址)[参考 Laravel 文档](https://laravel.com/docs/validation#rule-active-url)
+字段值必须经过 PHP 函数 `dns_get_record()` 验证返回有效的 A 或 AAAA 记录。(即具有 A 记录的网址)[参考 Laravel 文档](https://laravel.com/docs/validation#rule-active-url)
 
 ```php
 Field::make('name')->activeUrl()
@@ -127,7 +127,7 @@ Field::make('password_confirmation')
 
 ### Different
 
-字段值必须与另一个字段的之不同。[参考 Laravel 文档](https://laravel.com/docs/validation#rule-different)
+字段值必须与另一个字段的值不同。[参考 Laravel 文档](https://laravel.com/docs/validation#rule-different)
 
 ```php
 Field::make('backup_email')->different('email')
@@ -266,7 +266,7 @@ Field::make('newNumber')->lt('oldNumber')
 
 ### Less than or equal to
 
-验证的字段值必须大于或等于给定字段的值。[参考 Laravel 文档](https://laravel.com/docs/validation#rule-lte)
+验证的字段值必须小于或等于给定字段的值。[参考 Laravel 文档](https://laravel.com/docs/validation#rule-lte)
 
 ```php
 Field::make('newNumber')->lte('oldNumber')
@@ -372,7 +372,7 @@ Field::make('name')->requiredIfAccepted('field')
 
 ### Required Unless
 
-字段值不能为空，_除非_其他自定字段有给定值。[参考 Laravel 文档](https://laravel.com/docs/validation#rule-required-unless)。
+字段值不能为空，_除非_其他指定字段有给定值。[参考 Laravel 文档](https://laravel.com/docs/validation#rule-required-unless)。
 
 ```php
 Field::make('name')->requiredUnless('field', 'value')
@@ -489,7 +489,7 @@ Field::make('email')
 
 ### ULID
 
-自断必须是一个有效的 [Universally Unique Lexicographically Sortable Identifier](https://github.com/ulid/spec) (ULID). [参考 Laravel 文档。](https://laravel.com/docs/validation#rule-ulid)
+自断必须是一个有效的[通用唯一词典可排序标识符(Universally Unique Lexicographically Sortable Identifier)](https://github.com/ulid/spec) (ULID). [参考 Laravel 文档。](https://laravel.com/docs/validation#rule-ulid)
 
 ```php
 Field::make('identifier')->ulid()

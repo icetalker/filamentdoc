@@ -49,7 +49,7 @@ TagsInput::make('tags')
 
 ## 自动标签补全建议
 
-标签输入可以由自动补全建议。要启用该功能，请将建议数组传入到 `suggestions()` 方法中：
+标签输入可以有自动补全建议。要启用该功能，请将建议数组传入到 `suggestions()` 方法中：
 
 ```php
 use Filament\Forms\Components\TagsInput;
@@ -65,7 +65,7 @@ TagsInput::make('tags')
 
 ## 定义拆分键
 
-拆分键(Split Key)允许你将用户键盘上指定的按键映射到创建新标签。默认情况下，当用户按下 "Enter" 键时，输入框中会创建新标签。你也可以定义其他键，比如 "Tab" 键、空格键，来创建新标签。要实现该功能，请传入键数组到 `splitKeys()` 方法：
+拆分键(Split Key)允许你映射用户键盘上指定的按键映射到以创建新标签默认情况下，当用户按下 "Enter" 键时，输入框中会创建新标签。你也可以定义其他键，比如 "Tab" 键、空格键，来创建新标签。要实现该功能，请传入键数组到 `splitKeys()` 方法：
 
 ```php
 use Filament\Forms\Components\TagsInput;
@@ -78,7 +78,7 @@ TagsInput::make('tags')
 
 ## 添加前缀和后缀到单独的标签
 
-在不修改字段的真实状态的情况下，你可用在标签上添加前缀和后缀。如果你需要在不保存的情况下，向用户显示直观的格式，这很有用。该功能可以使用 `tagPrefix()` 或 `tagSuffix()` 方法实现：
+在不修改字段的真实状态的情况下，你可以在标签上添加前缀和后缀。如果你需要在不保存的情况下，向用户显示直观的格式，这很有用。该功能可以使用 `tagPrefix()` 或 `tagSuffix()` 方法实现：
 
 ```php
 use Filament\Forms\Components\TagsInput;

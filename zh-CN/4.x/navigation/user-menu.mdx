@@ -1,0 +1,114 @@
+---
+sidebar_position: 3
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/docs/06-navigation/03-user-menu.md"
+title: 用户菜单
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+
+## 简介
+
+用户菜单位于管理界面右上角，可完全自定义。
+
+每个菜单项都由一个 [Action](../actions) 表示，并可按照相同的方式进行自定义。要注册新菜单项，你可以将这些操作传递给[配置](../panel-configuration) 的 `userMenuItems()` 方法：
+
+```php
+use App\Filament\Pages\Settings;
+use Filament\Actions\Action;
+use Filament\Panel;
+
+public function panel(Panel $panel): Panel
+{
+    return $panel
+        // ...
+        ->userMenuItems([
+            Action::make('settings')
+                ->url(fn (): string => Settings::getUrl())
+                ->icon('heroicon-o-cog-6-tooth'),
+            // ...
+        ]);
+}
+```
+
+<AutoScreenshot name="panels/navigation/user-menu" alt="User menu with custom menu item" version="3.x" />
+
+## 自定义个人资料链接
+
+要自定义用户菜单开头的用户个人资料链接，请使用 `profile` 数组键注册一个新项目，并传递一个[自定义操作](../actions)对象的函数：
+
+```php
+use Filament\Actions\Action;
+use Filament\Panel;
+
+public function panel(Panel $panel): Panel
+{
+    return $panel
+        // ...
+        ->userMenuItems([
+            'profile' => fn (Action $action) => $action->label('Edit profile'),
+            // ...
+        ]);
+}
+```
+
+有关创建个人资料页面的更多信息，请参阅[身份验证功能文档](../users#身份认证特性)。
+
+## 自定义退出链接
+
+要自定义用户菜单末尾的用户退出链接，请使用 `logout` 数组键注册一个新项目，并传递一个[自定义操作](../actions)对象的函数：
+
+```php
+use Filament\Actions\Action;
+use Filament\Panel;
+
+public function panel(Panel $panel): Panel
+{
+    return $panel
+        // ...
+        ->userMenuItems([
+            'logout' => fn (Action $action) => $action->label('Log out'),
+            // ...
+        ]);
+}
+```
+
+## 条件性地隐藏用户菜单项
+
+你也可以使用 `visible()` 或 `hidden()` 方法，传入要检查的条件，条件性地隐藏用户菜单项。传入一个函数会将条件判断推迟到菜单实际渲染时：
+
+```php
+use App\Models\Payment;
+use Filament\Actions\Action;
+
+Action::make('payments')
+    ->visible(fn (): bool => auth()->user()->can('viewAny', Payment::class))
+    // or
+    ->hidden(fn (): bool => ! auth()->user()->can('viewAny', Payment::class))
+```
+
+## 从用户菜单项发送 `POST` HTTP 请求
+
+你可以通过将 URL 传递给 `url()` 方法，以及使用 `postToUrl()`，从用户菜单项发送 `POST` HTTP 请求：
+
+```php
+use Filament\Actions\Action;
+
+Action::make('lockSession')
+    ->url(fn (): string => route('lock-session'))
+    ->postToUrl()
+```
+
+## 禁用用户菜单
+
+你也可以通过将 `false` 传递给 `userMenu()` 方法完全禁用用户菜单：
+
+```php
+use Filament\Panel;
+
+public function panel(Panel $panel): Panel
+{
+    return $panel
+        // ...
+        ->userMenu(false);
+}
+```

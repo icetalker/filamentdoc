@@ -1,0 +1,28 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/4.x/docs/12-components/02-notifications.md"
+title: 在面板之外渲染通知
+---
+import Aside from "@components/Aside.astro"
+
+<Aside variant="warning">
+    继续之前，请确保项目中已经安装了 `filament/notifications`。你可以运行如下命令检查是否已安装： 
+
+    ```bash
+    composer show filament/notifications
+    ```
+
+    如果还未安装，请转到[安装指南](../introduction/installation#安装单个组件)，并根据指示配置**单个组件**。
+</Aside>
+
+## 简介
+
+要在你的应用中渲染通知，请确保 `notifications` Livewire 组件在布局中实现了渲染：
+
+```blade
+<div>
+    @livewire('notifications')
+</div>
+```
+
+现在，当从 Livewire 请求[发送通知](../notifications)时， 它将会显示给用户。

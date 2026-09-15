@@ -1,0 +1,139 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/12-components/02-infolist.md"
+title: Rendering an infolist in a Blade view
+---
+import Aside from "@components/Aside.astro"
+
+<Aside variant="warning">
+    继续之前，请确保项目中已经安装了 `filament/infolists`。你可以运行如下命令检查是否已安装： 
+
+    ```bash
+    composer show filament/infolists
+    ```
+
+    如果还未安装，请转到[安装指南](../introduction/installation#安装单个组件)，并根据指示配置**单个组件**。
+</Aside>
+
+## 设置 Livewire 组件
+
+首先，生成一个新的 Livewire 组件：
+
+```bash
+php artisan make:livewire ViewProduct
+```
+
+然后，在页面上渲染你的 Livewire 组件：
+
+```blade
+@livewire('view-product')
+```
+
+另外，你也可以使用全页面 Livewire 组件：
+
+```php
+use App\Livewire\ViewProduct;
+use Illuminate\Support\Facades\Route;
+
+Route::get('products/{product}', ViewProduct::class);
+```
+
+你必须在你的 Livewire 组件类中使用 `InteractsWithSchemas` trait 并实现 `HasSchemas` 接口：
+
+```php
+use Filament\Schemas\Concerns\InteractsWithSchemas;
+use Filament\Schemas\Concerns\RestrictsFileUploadsToSchemaComponents;
+use Filament\Schemas\Contracts\HasSchemas;
+use Livewire\Component;
+
+class ViewProduct extends Component implements HasSchemas
+{
+    use InteractsWithSchemas;
+    use RestrictsFileUploadsToSchemaComponents;
+
+    // ...
+}
+```
+
+## 添加信息列表
+
+接下来添加一个方法到 Livewire 组件，使其接收 `$infolist` 对象，修改并返回该对象。
+
+```php
+use Filament\Schemas\Schema;
+
+public function productInfolist(Schema $schema): Schema
+{
+    return $schema
+        ->record($this->product)
+        ->components([
+            // ...
+        ]);
+}
+```
+
+最后，在 Livewire 组件视图中渲染信息列表：
+
+```blade
+{{ $this->productInfolist }}
+```
+
+<Aside variant="info">
+    `filament/infolists` 也包含以下这些包：
+
+    - `filament/actions`
+    - `filament/schemas`
+    - `filament/support`
+    
+    这些包允许你在 Livewire 组件中使用它们的组件。
+
+    比如，如果你在信息列表中使用了 [Action](../actions)，请记住实现 `HasActions` 接口并在 Livewire 组件类中使用 `InteractsWithActions` trait。
+
+    如果你在信息列表中使用其他 [Filament 组件](overview#包组件)，请确保同时安装并集成对应的包。
+</Aside>
+
+## 传递数据到信息列表中
+
+你可以通过两种方式将数据传递给信息列表：
+
+将 Eloquent 模型实例传递给信息列表的 `record()` 方法，以自动将所有模型属性和关联映射到信息列表 Schema 中的条目：
+
+```php
+use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Schema;
+
+public function productInfolist(Schema $schema): Schema
+{
+    return $schema
+        ->record($this->product)
+        ->components([
+            TextEntry::make('name'),
+            TextEntry::make('category.name'),
+            // ...
+        ]);
+}
+```
+
+或者，你也可以将数据数组传递给信息列表的 `state()` 方法，以手动将数据映射到信息列表 Schema 中的条目：
+
+```php
+use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Schema;
+
+public function productInfolist(Schema $schema): Schema
+{
+    return $schema
+        ->constantState([
+            'name' => 'MacBook Pro',
+            'category' => [
+                'name' => 'Laptops',
+            ],
+            // ...
+        ])
+        ->components([
+            TextEntry::make('name'),
+            TextEntry::make('category.name'),
+            // ...
+        ]);
+}
+```

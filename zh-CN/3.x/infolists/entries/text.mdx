@@ -36,7 +36,7 @@ TextEntry::make('status')
 
 <AutoScreenshot name="infolists/entries/text/badge" alt="Text entry as badge" version="3.x" />
 
-你也可以添加其他东西到徽章中，比如[图标](添加图标)。
+你也可以添加其他东西到徽章中，比如[图标](#添加图标)。
 
 ## 日期格式化
 
@@ -58,7 +58,7 @@ TextEntry::make('created_at')
     ->since()
 ```
 
-Additionally, you can use the `dateTooltip()`, `dateTimeTooltip()` or `timeTooltip()` method to display a formatted date in a tooltip, often to provide extra information:
+此外，你可以使用 `dateTooltip`、`dateTimeTooltip()` 或者 `timeTooltip()` 方法在 tooltip 中展示格式化日期，通常用于提供额外信息：
 
 ```php
 use Filament\Infolists\Components\TextEntry;
@@ -250,7 +250,7 @@ TextEntry::make('authors.name')
 
 ### 使用列表分隔符
 
-如果你想将模型中的文本字符串打散(explode)成多个列表项，你可以使用 `separator()` 方法。这对于显示以逗号分隔的标签(#显示成徽章)很有用。比如：
+如果你想将模型中的文本字符串打散(explode)成多个列表项，你可以使用 `separator()` 方法。这对于将以逗号分隔的标签以[徽章](#显示成徽章)的方式显示很有用。比如：
 
 ```php
 use Filament\Infolists\Components\TextEntry;
@@ -281,7 +281,7 @@ TextEntry::make('description')
     ->formatStateUsing(fn (string $state): HtmlString => new HtmlString($state))
 ```
 
-或者，你也可以从 `formatStateUsing()` 方法返回一个 `view()` 对象，该对象不会被清理：
+或者，你也可以从 `formatStateUsing()` 方法返回一个 `view()` 对象，该对象不会被净化：
 
 ```php
 use Filament\Infolists\Components\TextEntry;

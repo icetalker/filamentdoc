@@ -1,0 +1,333 @@
+---
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/forms/docs/18-toggle-buttons.md"
+title: Toggle buttons
+---
+import AutoScreenshot from "@components/AutoScreenshot.astro"
+import UtilityInjection from "@components/UtilityInjection.astro"
+
+## 简介
+
+Toogle Buttons 提供了从一个预定义选项列表中选择一个或多个值的按钮组：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('status')
+    ->options([
+        'draft' => 'Draft',
+        'scheduled' => 'Scheduled',
+        'published' => 'Published'
+    ])
+```
+
+<UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`options()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/toggle-buttons/simple" alt="Toggle buttons" version="5.x" />
+
+## 修改选项按钮的颜色
+
+使用 `colors()` 方法，你可以修改选项按钮的[颜色]。数组中的每个键应该对应于选项值：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('status')
+    ->options([
+        'draft' => 'Draft',
+        'scheduled' => 'Scheduled',
+        'published' => 'Published'
+    ])
+    ->colors([
+        'draft' => 'info',
+        'scheduled' => 'warning',
+        'published' => 'success',
+    ])
+```
+
+如果你的选项使用了枚举，你可以使用 [`HasColor` 接口](../advanced/enums#enum-colors)来定义颜色。
+
+<UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`colors()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/toggle-buttons/colors" alt="Toggle buttons with different colors" version="5.x" />
+
+## 添加图标到选项按钮
+
+使用 `icons()` 方法，你可以添加[图标](../styling/icons)到选项按钮中。数组的每个键对应于选项值，并且选项值应该是有效的[图标](../styling/icons)：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+use Filament\Support\Icons\Heroicon;
+
+ToggleButtons::make('status')
+    ->options([
+        'draft' => 'Draft',
+        'scheduled' => 'Scheduled',
+        'published' => 'Published'
+    ])
+    ->icons([
+        'draft' => Heroicon::OutlinedPencil,
+        'scheduled' => Heroicon::OutlinedClock,
+        'published' => Heroicon::OutlinedCheckCircle,
+    ])
+```
+
+<UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`icons()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+
+如果你的选项使用了枚举值，你可以使用 [`HasIcon` 接口](../advanced/enums#enum-icons)来定义图标。
+
+<AutoScreenshot name="forms/fields/toggle-buttons/icons" alt="Toggle buttons with icons" version="5.x" />
+
+如果你想只展示图标，你可以使用 `hiddenButtonLabels()` 来隐藏选项标签。
+
+<AutoScreenshot name="forms/fields/toggle-buttons/hidden-labels" alt="Toggle buttons with hidden labels" version="5.x" />
+
+## Adding tooltips to option buttons
+
+You can add different tooltips to each option button using the `tooltips()` method.
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('status')
+    ->options([
+        'draft' => 'Draft',
+        'scheduled' => 'Scheduled',
+        'published' => 'Published',
+    ])
+    ->tooltips([
+        'draft' => 'Set as a draft before publishing.',
+        'scheduled' => 'Schedule publishing on a specific date.',
+        'published' => 'Publish now',
+    ])
+```
+
+<UtilityInjection set="formFields" version="5.x">As well as allowing a static array, the `tooltips()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/toggle-buttons/tooltips" alt="Toggle buttons with tooltips" version="5.x" />
+
+## 布尔值选项
+
+如果你想要使用简单的布尔值 Toggle 按钮组，该按钮组使用 “Yes” 和 “No” 选项，你可以使用 `boolean()` 方法：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('feedback')
+    ->label('Like this post?')
+    ->boolean()
+```
+
+这些选项将自动设置[颜色](#修改选项按钮的颜色)和[图标](#添加图标到选项按钮)，不过你可以通过 `colors()` 和 `icons()` 按钮重写。
+
+<AutoScreenshot name="forms/fields/toggle-buttons/boolean" alt="Boolean toggle buttons" version="5.x" />
+
+要自定义 “Yes” 标签，你可以在 `boolean()` 方法中使用 `trueLabel` 参数：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('feedback')
+    ->label('Like this post?')
+    ->boolean(trueLabel: 'Absolutely!')
+```
+
+要自定义 “No” 的标签，你可以在 `boolean()` 方法中使用 `falseLabel` 参数：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('feedback')
+    ->label('Like this post?')
+    ->boolean(falseLabel: 'Not at all!')
+```
+
+## 选项行内显示
+
+使用 `inline()` 方法，你可以行内显示按钮：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('feedback')
+    ->label('Like this post?')
+    ->boolean()
+    ->inline()
+```
+
+<AutoScreenshot name="forms/fields/toggle-buttons/inline" alt="Inline toggle buttons" version="5.x" />
+
+或者，你也可以传入一个布尔值，以控制按钮是否应该以行内方式布局：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('feedback')
+    ->label('Like this post?')
+    ->boolean()
+    ->inline(FeatureFlag::active())
+```
+
+<UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`inline()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+
+## 选项按钮分组
+
+如果你想将选项按钮分组到一起，使之更为紧凑，请使用 `grouped()` 方法。这也使它们呈水平排列：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('feedback')
+    ->label('Like this post?')
+    ->boolean()
+    ->grouped()
+```
+
+<AutoScreenshot name="forms/fields/toggle-buttons/grouped" alt="Grouped toggle buttons" version="5.x" />
+
+或者，你也可以传入一个布尔值，以控制按钮是否应该分组：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('feedback')
+    ->label('Like this post?')
+    ->boolean()
+    ->grouped(FeatureFlag::active())
+```
+
+<UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`grouped()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+
+## 多选
+
+`ToggleButtons` 组件的 `multiple()` 方法允许你从选项列表中选择多个值：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('technologies')
+    ->multiple()
+    ->options([
+        'tailwind' => 'Tailwind CSS',
+        'alpine' => 'Alpine.js',
+        'laravel' => 'Laravel',
+        'livewire' => 'Laravel Livewire',
+    ])
+```
+
+<AutoScreenshot name="forms/fields/toggle-buttons/multiple" alt="Multiple toggle buttons selected" version="5.x" />
+
+这些渲染以 JSON 格式返回。如果你使用 Eloquent 保存这些数据，请确保添加 `array` [强制转换(cast)]到模型属性中：
+
+```php
+use Illuminate\Database\Eloquent\Model;
+
+class App extends Model
+{
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    { 
+        return [
+            'technologies' => 'array',
+        ];
+    }
+
+    // ...
+}
+```
+
+或者，你也可以传入一个布尔值，以控制按钮是否允许多选：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('technologies')
+    ->multiple(FeatureFlag::active())
+    ->options([
+        'tailwind' => 'Tailwind CSS',
+        'alpine' => 'Alpine.js',
+        'laravel' => 'Laravel',
+        'livewire' => 'Laravel Livewire',
+    ])
+```
+
+<UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`multiple()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+
+## 将选项分割成多列
+
+使用 `columns()` 方法，你可以将选项分割成多列：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('technologies')
+    ->options([
+        // ...
+    ])
+    ->columns(2)
+```
+
+<UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`columns()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/toggle-buttons/columns" alt="Toggle buttons with 2 columns" version="5.x" />
+
+该方法接收与[网格](../schemas/layouts#网格系统)的 `columns()` 方法同样的选项。这允许你在不同临界点响应式地自定义列数。
+
+### 设置网格方向
+
+默认情况下，当你将按钮排列到列中时，按钮会以垂直方式按顺序排列。如果你想水平排列，请使用 `gridDirection(GridDirection::Row)` 方法：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+use Filament\Support\Enums\GridDirection;
+
+ToggleButtons::make('technologies')
+    ->options([
+        // ...
+    ])
+    ->columns(2)
+    ->gridDirection(GridDirection::Row)
+```
+
+<UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`gridDirection()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/toggle-buttons/rows" alt="Toggle buttons with 2 rows" version="5.x" />
+
+## 禁用指定选项
+
+使用 `disableOptionWhen` 你可以禁用指定选项。它接收一个闭包，该闭包用于检测有指定 `$value` 值的选项是否该被禁用：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('status')
+    ->options([
+        'draft' => 'Draft',
+        'scheduled' => 'Scheduled',
+        'published' => 'Published',
+    ])
+    ->disableOptionWhen(fn (string $value): bool => $value === 'published')
+```
+
+<UtilityInjection set="formFields" version="5.x" extras="Option value;;mixed;;$value;;The value of the option to disable.||Option label;;string | Illuminate\Contracts\Support\Htmlable;;$label;;The label of the option to disable.">你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+
+<AutoScreenshot name="forms/fields/toggle-buttons/disabled-option" alt="Toggle buttons with disabled option" version="5.x" />
+
+如果你想要检索未被禁用的选项，比如，用于验证，你可以使用 `getEnabledOptions()` 方法：
+
+```php
+use Filament\Forms\Components\ToggleButtons;
+
+ToggleButtons::make('status')
+    ->options([
+        'draft' => 'Draft',
+        'scheduled' => 'Scheduled',
+        'published' => 'Published',
+    ])
+    ->disableOptionWhen(fn (string $value): bool => $value === 'published')
+    ->in(fn (ToggleButtons $component): array => array_keys($component->getEnabledOptions()))
+```
+
+更多关于 `in()` 函数的信息，请查看[验证文档](validation#in)。

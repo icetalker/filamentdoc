@@ -342,7 +342,7 @@ Select::make('author_id')
 
 ### 处理 `MorphTo` 关联
 
-`MorphTo` 关联比较特别，因为它让用户可以从一系列不同模型中选择记录。一次，我们有一个专用的 `MorphToSelect` 组件，该组件实际上不是一个 Select 字段，而是在 Fieldset 里面的 2 个 Select 字段。第一个 Select 字段允许你选择类型，第二个允许你选择该类型下的记录。
+`MorphTo` 关联比较特别，因为它让用户可以从一系列不同模型中选择记录。因此，我们有一个专用的 `MorphToSelect` 组件，该组件实际上不是一个 Select 字段，而是在 Fieldset 里面的 2 个 Select 字段。第一个 Select 字段允许你选择类型，第二个允许你选择该类型下的记录。
 
 要使用 `MorphToSelect`，你必须传入 `types()` 到组件中，以告知如何从不同类型中渲染选项：
 
@@ -615,7 +615,7 @@ Select::make('technologies')
 
 - `createOptionAction()`
 - `editOptionAction()`
-- `manageOptionActions()` (for customizing both the create and edit option actions at once)
+- `manageOptionActions()` (用于一次性自定义创建和编辑选项操作)
 
 下面是一个如何自定义 action 的示例：
 

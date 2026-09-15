@@ -59,7 +59,7 @@ public function table(Table $table): Table
 
 [需要创建 "importer" 类](#创建-importer)，告知 Filament 如何导入 CSV 的每一行。
 
-如果在某些地方有多个 `ImportAction`，你需要在 `make()` 方法中为每个 Action 都指定一个唯一的名称：
+如果在同一个地方有多个 `ImportAction`，你需要在 `make()` 方法中为每个 Action 都指定一个唯一的名称：
 
 ```php
 ImportAction::make('importProducts')
@@ -205,7 +205,7 @@ ImportColumn::make('is_visible')
 
 #### 强制转换后改变状态
 
-如果你使用了[内置转 方法](#强制转换状态)或者[数组转换](#以数组的方式在单个字段中处理多个值)，将函数传入到 `castStateUsing()` 方法，你可以在转换后改变其状态：
+如果你使用了[内置转换方法](#强制转换状态)或者[数组转换](#以数组的方式在单个字段中处理多个值)，将函数传入到 `castStateUsing()` 方法，你可以在转换后改变其状态：
 
 ```php
 use Filament\Actions\Imports\ImportColumn;
@@ -301,7 +301,7 @@ ImportColumn::make('author')
 
 ### 以数组的方式在单个字段中处理多个值
 
-你可以使用 `array()` 方法，将字段中的值强制转换到数组中。它接受分隔符作为第一个参数，用于将列中的值拆分为数组。例如，如果 CSV 中有一个 `documentation_urls` 列，则可能需要将其强制转换为 URL 数组：
+你可以使用 `array()` 方法，将字段中的值强制转换成数组。它接受分隔符作为第一个参数，用于将列中的值拆分为数组。例如，如果 CSV 中有一个 `documentation_urls` 列，你可能希望将其强制转换为 URL 数组：：
 
 ```php
 use Filament\Actions\Imports\ImportColumn;
@@ -394,7 +394,7 @@ public function resolveRecord(): ?Product
 }
 ```
 
-该方法在 CSV 的每一行中调用，负责返回要从 CSV 中填入的数据的模型实例，并保存到数据库中。默认情况下，它将为每一行创建新记录。不过，你可以自定义该行为，用以更新现有记录。比如，如果一个产品已经存在，你可能想对其进行更新；如果不存在，则新建一条记录。为此，你可以取消 `firstOrNew()` 行的注释，并你想匹配的传递字段名。对于产品，你可能会匹配 `sku` 字段：
+该方法在 CSV 的每一行中调用，负责返回要从 CSV 中填入的数据的模型实例，并保存到数据库中。默认情况下，它将为每一行创建新记录。不过，你可以自定义该行为，用以更新现有记录。比如，如果一个产品已经存在，你可能想对其进行更新；如果不存在，则新建一条记录。为此，你可以取消 `firstOrNew()` 行的注释，并且传入你想匹配的列名。对于产品，你可能会匹配 `sku` 字段：
 
 ```php
 use App\Models\Product;
@@ -409,7 +409,7 @@ public function resolveRecord(): ?Product
 
 ### 导入时只更新现有记录
 
-如果你要编写一个只更新现有记录的 importer，而不想创建新纪录，如果没找到记录，你可以返回 `null`：
+如果你要编写一个只更新现有记录的导入器，而不希望它创建新纪录，你可以在未找到记录时返回 `null`：
 
 ```php
 use App\Models\Product;
@@ -446,7 +446,7 @@ public function resolveRecord(): ?Product
 
 ### 为导入字段忽视空状态
 
-默认情况下，如果 CSV 中的字段是空的，并且由用户映射，并且验证不需要该字段，则该列字段作为 `null` 导入数据库。如果想忽略空白状态，而使用数据库中的现有值，可以调用 `ignoreBlankState()` 方法：
+默认情况下，如果 CSV 中的字段是空的，并且由用户映射，并且验证不需要该字段，则该列字段以 `null` 导入数据库。如果想忽略空白状态，而使用数据库中的现有值，可以调用 `ignoreBlankState()` 方法：
 
 ```php
 use Filament\Actions\Imports\ImportColumn;
@@ -457,7 +457,7 @@ ImportColumn::make('price')
 
 ## 使用导入选项
 
-导入操作可以渲染额外的表单组件，用户可以在导入 CSV 时与之交互。这对于允许用户自定义 importer 的行为非常有用。例如，你可能希望用户能够选择是在导入时更新现有记录，还是仅创建新记录。为此，可以从 importer 类的 `getOptionsFormComponents()` 方法返回选项表单组件：
+导入操作可以渲染额外的表单组件，用户可以在导入 CSV 时与之交互。这对于允许用户自定义导入器的行为非常有用。例如，你可能希望用户能够选择是在导入时更新现有记录，还是只创建新记录。为此，你可以在导入类的 `getOptionsFormComponents()` 方法中返回选项表单组件：
 
 ```php
 use Filament\Forms\Components\Checkbox;
@@ -483,7 +483,7 @@ ImportAction::make()
     ])
 ```
 
-现在，你可以通过调用 `$this->options` 在 importer 类中从这些选项中访问数据。比如，你可能想在 `resolveRecord()` 中使用它来[更新现有产品](#导入时更新现有记录)：
+现在，你可以通过调用 `$this->options` 在导入器类中访问这些选项中的数据。比如，你可能想在 `resolveRecord()` 中使用它来[更新现有产品](#导入时更新现有记录)：
 
 ```php
 use App\Models\Product;
@@ -502,7 +502,7 @@ public function resolveRecord(): ?Product
 
 ## 改进导入字段映射猜测
 
-默认情况下，Filament 会尝试猜想(guess) CSV 中的那一个字段匹配数据库中的哪一个字段，以节约用户时间。它通过尝试查找字段名的不同组合来做到这一点，这些组合带有空格、`-`、`_`，所有大小写都不区分。但是，如果想改进猜测，可以调用 `guess()` 方法，并提供 CSV 中可能存在的字段名的更多示例：
+默认情况下，Filament 会尝试猜测 CSV 中的那一列匹配数据库中的哪一个字段，以节约用户时间。它通过尝试查找字段名的不同组合来做到这一点，这些组合包括空格、`-`、`_`，大小写不敏感。但是，如果想改进猜测，可以调用 `guess()` 方法，并提供 CSV 中可能存在的列名的更多示例：
 
 ```php
 use Filament\Actions\Imports\ImportColumn;
@@ -591,9 +591,9 @@ ImportAction::make()
     ->maxRows(100000)
 ```
 
-## 更改导入区块大小
+## 更改导入分块大小
 
-Filament  将对 CSV 进行分块(chunk)，并在不同的队列作业中处理每个分块。默认情况下，块一次是 100 行。可以通过在 Action 上调用 `chunkSize()` 方法来更改这一点：
+Filament 将对 CSV 进行分块(chunk)，并在不同的队列作业中处理每个分块。默认情况下，每个块是 100 行。你可以在 Action 上调用 `chunkSize()` 方法来修改：
 
 ```php
 ImportAction::make()
@@ -601,7 +601,7 @@ ImportAction::make()
     ->chunkSize(250)
 ```
 
-如果在导入大型 CSV 文件时遇到内存问题，你可能希望减小块大小。
+如果在导入大型 CSV 文件时遇到内存问题，你可能希望减小分块大小。
 
 ## 修改 CSV 分隔符
 
@@ -617,7 +617,7 @@ ImportAction::make()
 
 ## 自定义导入作业
 
-处理导入的默认 job 是 `Filament\Actions\imports\Jobs\ImportCsv`。如果想扩展这个类并重写它的方法，你可以替换服务提供者的 `register()` 方法中的原始类：
+处理导入的默认 job 是 `Filament\Actions\imports\Jobs\ImportCsv`。如果想继承该类并重写它的方法，你可以在服务提供者的 `register()` 方法中替换掉原来的类：
 
 ```php
 use App\Jobs\ImportCsv;
@@ -626,7 +626,7 @@ use Filament\Actions\Imports\Jobs\ImportCsv as BaseImportCsv;
 $this->app->bind(BaseImportCsv::class, ImportCsv::class);
 ```
 
-或者，也可以传递新的 Job 类到 Action 的 `job()` 方法中， 以为特定的导入自定义 job：
+或者，也可以将新的 Job 类传入到 Action 的 `job()` 方法中，以自定义特定导入任务：
 
 ```php
 use App\Jobs\ImportCsv;
@@ -638,7 +638,7 @@ ImportAction::make()
 
 ### 自定义导入队列与连接
 
-默认情况下，导入系统将使用默认队列和连接。如果你想自定义队列用于特定 importer 的 Job，你可以在 importer 类中重写 `getJobQueue()` 方法：
+默认情况下，导入系统将使用默认队列和连接。如果你想自定义用于特定导入器的 Job 队列，你可以在你的导入器类中重写 `getJobQueue()` 方法：
 
 ```php
 public function getJobQueue(): ?string
@@ -647,7 +647,7 @@ public function getJobQueue(): ?string
 }
 ```
 
-重写 importer 类中的 `getJobConnection()` 方法，你也可以自定义用于某个导入程序的作业的连接：
+重写你的导入类中的 `getJobConnection()` 方法，你也可以自定义用于特定导入器 Job 的连接：
 
 ```php
 public function getJobConnection(): ?string
@@ -669,11 +669,11 @@ public function getJobMiddleware(): array
 }
 ```
 
-如果你想自定义应用于某个 importer 的作业的中间件，你可以在导入程序中重写此方法。更多关于 Job 中间件的信息，请查询 [Laravel 文档](https://laravel.com/docs/queues#job-middleware)。
+如果你想自定义应用于某个导入器的 Job 所应用的中间件，你可以在导入类中重写此方法。更多关于 Job 中间件的信息，请查阅 [Laravel 文档](https://laravel.com/docs/queues#job-middleware)。
 
 ### 自定义导入 Job 的重试
 
-默认情况下，导入系统会在 24 小时内重试一次 Job。这是为了解决临时问题，比如数据库不可用。该功能在 importer 类的 `getJobRetryUntil()` 方法中定义：
+默认情况下，导入系统会在 24 小时内重试任务，或者重试任务直到因未处理异常而失败 5 次时(以先发生为准)。这是为了解决临时问题，比如数据库不可用。你可以修改 Job 的重试时间周期，它在导出器类的 `getJobRetryUntil()` 方法中定义：
 
 ```php
 use Carbon\CarbonInterface;
@@ -688,7 +688,7 @@ public function getJobRetryUntil(): ?CarbonInterface
 
 ### 自定义导入 Job 标签
 
-默认情况下，导入系统将使用导入的 ID 为每个 Job 打上标签。这将让你更容易找到所有关联到特定导入的 Job。该功能在 importer 类中定义 `getJobTags()` 方法：
+默认情况下，导入系统将使用导入的 ID 为每个 Job 打上标签。这将让你更容易找到所有关联到特定导入的 Job。该功能在 importer 类的 `getJobTags()` 方法中定义：
 
 ```php
 public function getJobTags(): array
@@ -826,13 +826,13 @@ class ProductImporter extends Importer
 }
 ```
 
-在钩子中，你可以使用 `$this->data` 访问当前行数据。使用 `$this->originalData`，你也可以在[强制转换](#强制转换状态)或者映射之前访问来自 CSV 的原始行数据，
+在钩子中，你可以使用 `$this->data` 访问当前行数据。使用 `$this->originalData`，你也可以访问[强制转换](#强制转换状态)或者映射之前的 CSV 的原始行数据。
 
 当前记录(如果已经存在)可以使用 `$this->record` 访问，并且可以使用 `$this->options` 访问[导入表单选项](#使用导入选项)。
 
 ## 授权
 
-默认情况下，只有开启导入的用户可以访问才能访问在部分导入失败时生成的失败 CSV 文件。如果你像自定义授权逻辑，可以创建 `ImportPolicy` 类，并且在 [`AuthServiceProvider` 中注册它](https://laravel.com/docs/10.x/authorization#registering-policies)：
+默认情况下，只有开启导入的用户可以访问才能访问在部分导入失败时生成的失败 CSV 文件。如果你想自定义授权逻辑，可以创建 `ImportPolicy` 类，并且在 [`AuthServiceProvider` 中注册它](https://laravel.com/docs/10.x/authorization#registering-policies)：
 
 ```php
 use App\Policies\ImportPolicy;

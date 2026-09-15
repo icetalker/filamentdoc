@@ -1,0 +1,75 @@
+---
+sidebar_position: 3
+layout: "@layouts/BaseLayout.astro"
+githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/notifications/docs/03-broadcast-notifications.md"
+title: 广播通知
+---
+
+## 简介
+
+默认情况下，Filament 会通过 Laravel 会话发送 Flash 通知。但是，你可能希望将通知实时“广播”给用户。这可用于在队列任务处理完成后发送临时成功通知。
+
+我们与 [Laravel Echo](https://laravel.com/docs/broadcasting#client-side-installation) 进行了原生集成。请确保已安装 Echo 以及类似 Pusher 的 [服务器端 WebSocket 集成](https://laravel.com/docs/broadcasting#server-side-installation)。
+
+## 发送广播通知
+
+发送广播通知有多种方式，请根据实际情况选择。
+
+可以使用 fluent API：
+
+```php
+use Filament\Notifications\Notification;
+
+$recipient = auth()->user();
+
+Notification::make()
+    ->title('Saved successfully')
+    ->broadcast($recipient);
+```
+
+或者使用 `notify()` 方法：
+
+```php
+use Filament\Notifications\Notification;
+
+$recipient = auth()->user();
+
+$recipient->notify(
+    Notification::make()
+        ->title('Saved successfully')
+        ->toBroadcast(),
+)
+```
+
+或者，也可以使用传统的 [Laravel 通知类](https://laravel.com/docs/notifications#generating-notifications)，通过 `toDatabase()` 方法返回通知：
+
+```php
+use App\Models\User;
+use Filament\Notifications\Notification;
+use Illuminate\Notifications\Messages\BroadcastMessage;
+
+public function toBroadcast(User $notifiable): BroadcastMessage
+{
+    return Notification::make()
+        ->title('Saved successfully')
+        ->getBroadcastMessage();
+}
+```
+
+## 在面板中设置 WebSocket
+
+面板构建器内置了对实时广播和数据库通知的支持。但是，你需要安装和配置一些组件才能连接并使其正常工作。
+
+1. 如果你还没有安装，请阅读 Laravel 文档中关于[广播](https://laravel.com/docs/broadcasting)的相关内容。
+2. 安装并配置广播，以便使用[服务器端 WebSocket 集成](https://laravel.com/docs/broadcasting#server-side-installation)，例如 Pusher。
+3. 如果你还没有安装，则需要发布 Filament 包配置：
+
+```bash
+php artisan vendor:publish --tag=filament-config
+```
+
+4. 编辑 `config/filament.php` 中的配置，并取消 `broadcasting.echo` 注释 - 确保这些设置已根据你的广播安装正确配置。
+5. 确保 `.env` 文件中存在[相关的 `VITE_*` 条目](https://laravel.com/docs/broadcasting#client-pusher-channels)。
+6. 使用 `php artisan route:clear` 和 `php artisan config:clear` 清除相关缓存，以确保新配置生效。
+
+你的面板现在应该可以连接到广播服务了。例如，如果你登录 Pusher 调试控制台，每次加载页面时都应该看到一个传入的连接。
