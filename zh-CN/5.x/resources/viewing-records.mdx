@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/03-resources/05-viewing-records.md"
-title: Viewing records
+title: 查看记录
 ---
 import AutoScreenshot from "@components/AutoScreenshot.astro"
 
@@ -122,9 +122,9 @@ class ViewUser extends ViewRecord
 }
 ```
 
-### Defining lifecycle hooks in traits
+### 在 Trait 中定义生命周期钩子
 
-To define a lifecycle hook in a trait, suffix the hook name with the trait's name. This follows the `boot{TraitName}()` convention used by Eloquent and the `mount{TraitName}()` convention used by Livewire, allowing reusable traits to hook into the page lifecycle without colliding with hooks defined on the page itself:
+若要在 Trait 中定义生命周期钩子，需在钩子名称后加上该 Trait 的名称作为后缀。这种做法遵循了 Eloquent 的 `boot{TraitName}()` 和 Livewire 的 `mount{TraitName}()` 约定，使得可复用的 Trait 能够挂载到页面生命周期中，同时又不会与页面自身定义的钩子发生冲突：
 
 ```php
 use Filament\Resources\Pages\ViewRecord;
@@ -149,7 +149,7 @@ class ViewUser extends ViewRecord
 }
 ```
 
-The page's own hook is called first, followed by each trait hook. Hooks from traits used by other traits are also called. Trait hooks are called automatically, so you should not also call them from the page's own hook.
+首先调用页面自身的钩子，随后依次调用各个 Trait 的钩子。由其他 Trait 所使用的 Trait 中的钩子也会被调用。由于 Trait 钩子是自动调用的，因此不应在页面自身的钩子中再次调用它们。
 
 ## 授权
 

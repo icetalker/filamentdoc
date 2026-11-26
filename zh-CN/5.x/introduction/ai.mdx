@@ -5,7 +5,7 @@ title: AI-辅助开发
 ---
 import Aside from "@components/Aside.astro"
 
-## Introduction
+## 介绍
 
 <Aside variant="info">
     This page is inspired by Laravel's [AI Assisted Development documentation](https://laravel.com/docs/ai). Laravel Boost is developed by the Laravel team, and you can find out more about it in their official docs, alongside other information about building Laravel projects with AI assistance.
@@ -13,55 +13,55 @@ import Aside from "@components/Aside.astro"
 
 AI coding agents like [Claude Code](https://www.claude.com/product/claude-code), [Cursor](https://cursor.com), and [GitHub Copilot](https://github.com/features/copilot) can significantly accelerate your Filament development. Filament includes an Agent Skill for [Laravel Boost](https://laravel.com/ai/boost) that teaches AI agents how to write idiomatic Filament code and follow framework conventions. Laravel Boost even allows your agent to search the Filament documentation for answers when it encounters unfamiliar requirements.
 
-## Installing Laravel Boost
+## 安装 Laravel Boost
 
-Install Boost as a development dependency:
+安装 Boost 作为开发依赖：
 
 ```bash
 composer require laravel/boost --dev
 ```
 
-Then run the interactive installer. Select **Agent Skills**, followed by **filament/filament (skills)** when prompted:
+然后运行交互式安装器。选择 **Agent Skills**，出现提示词时，接下来选择  **filament/filament (skills)**。
 
 ```bash
 php artisan boost:install
 ```
 
-The installer will detect your IDE and AI agents, generating the necessary configuration files. To verify installation, check your agent's skills directory for `filament-development/SKILL.md`.
+该安装器将检测你的 IDE 及 AI 代理，生成必要的配置文件。要验证安装，请检查 `filament-development/SKILL.md` 目录下的代理技能目录。
 
 <Aside variant="info">
-    If you installed Boost before Filament provided an Agent Skill, rerun `php artisan boost:install` and select **Agent Skills**. Running `php artisan boost:update` alone does not enable new features.
+    如果你在 Filament 提供的 Agent Skill 前安装 Boost，请运行 `php artisan boost:install` 并选择 **Agent Skills**。单独运行 `php artisan boost:update` 不会启用新特性。
 </Aside>
 
-For more information about Laravel Boost, including available tools, documentation search, and IDE integration, see the [Laravel AI documentation](https://laravel.com/docs/ai).
+更多关于 Laravel Boost 的信息，包括可用工具、文档搜索和 IDE 集成，请查阅 [Laravel AI 文档](https://laravel.com/docs/ai)。
 
 ## Filament Blueprint
 
-The Filament skill is designed primarily for **implementing agents**: it helps agents write correct Filament code once they know what to build. However, the quality of AI-generated code depends heavily on the quality of the plan. When an implementing agent has a clear, detailed specification, it can focus entirely on writing correct code rather than guessing at requirements or making assumptions about your intent.
+Filament 技能主要面向**实现代理**：它能帮助代理在了解需要构建的内容后编写正确的 Filament 代码。然而，AI 生成的代码质量很大程度上取决于计划的质量。当实现代理拥有清晰、详细的规范时，它就能专注于编写正确的代码，而无需猜测需求或对你的意图做出假设。
 
-For complex features, you may find that agents struggle with the planning phase: choosing the right components, structuring relationships, and anticipating edge cases. A vague plan leads to vague code, and you end up spending more time correcting the agent than you saved by using it.
+对于复杂的功能，你可能会发现代理在规划阶段会遇到困难：选择合适的组件、构建关联以及预测边界情况。模糊的计划会导致模糊的代码，最终花费在纠正代理上的时间比使用它所节省的时间还要多。
 
-**Filament Blueprint is a premium extension that helps AI agents produce accurate, detailed implementation plans for Filament.** Blueprint 2.x supports Filament v5.
+**Filament Blueprint 是一个高级扩展，可以帮助 AI 代理生成准确、详细的 Filament 实现计划。** Blueprint 2.x 支持 Filament v5。
 
-Blueprint bridges the gap between what you want and what AI agents build. Instead of hoping an agent understands Filament's conventions, Blueprint provides a structured planning skill that produces unambiguous specification documents.
+Blueprint 弥合了你的需求与 AI 代理实际构建的内容之间的差距。Blueprint 提供了一种结构化的规划技能，可以生成清晰明确的规范文档，而无需寄希望于代理理解 Filament 的约定。
 
-A blueprint specifies everything an implementing agent needs:
+Blueprint 详细说明了实现代理所需的一切：
 
-- **Models**: Attributes, casts, relationships, and enums with exact syntax
-- **Resources**: Full namespaces, scaffold commands, and configuration
-- **Forms**: Field components, validation rules, and layout structure
-- **Tables**: Columns, filters, actions, and sorting behavior
-- **Authorization**: Plain-English policy rules that translate directly to code
-- **Testing**: What to test and how to verify it works
-- **More**: Reactive fields, wizards, imports/exports, bulk actions, widgets, multi-tenancy, and more
+- **模型**：属性、类型转换、关联和枚举，以及精确的语法
+- **资源**：完整的命名空间、脚手架命令和配置
+- **表单**：字段组件、验证规则和布局结构
+- **表格**：列、筛选器、操作和排序行为
+- **授权**：可直接转换为代码的简明策略规则
+- **测试**：测试内容以及如何验证其有效性
+- **更多**：响应式字段、向导、导入/导出、批量操作、小部件、多租户等
 
-The planning skill covers details that agents commonly get wrong, like namespaces, method names, component selection, and nested layout calculations, so the implementing agent can write correct code on the first try.
+规划技能涵盖了智能体经常出错的细节，例如命名空间、方法名称、组件选择和嵌套布局计算，从而确保实现智能体能够一次性编写出正确的代码。
 
-The planning skill is designed for planning agents only, so it shouldn't consume the implementing agent's context window. The planning agent copies all necessary details (namespaces, documentation URLs to fetch, exact method syntax) into the blueprint itself, so the implementing agent has everything it needs without loading the planning skill.
+规划技能仅供规划智能体使用，因此不会占用实现智能体的上下文窗口。规划智能体会将所有必要的细节（命名空间、要获取的文档 URL、确切的方法语法）复制到蓝图本身，因此实现智能体无需加载规划技能即可获得所需的一切。
 
-If you're interested in an example of a plan that GPT-6 Astra can write with and without Blueprint, visit the [Blueprint Plan Example](#blueprint-plan-example) section.
+如果你想查看 GPT-6 Astra 使用和不使用蓝图编写的规划示例，请访问[蓝图规划示例](#蓝图规划示例)部分。
 
-### Installing Blueprint
+### 安装 Blueprint
 
 Use Blueprint 2.x with Filament v5.
 
@@ -85,9 +85,9 @@ To verify installation, check your agent's skills directory for `planning-filame
     To access your purchased license, sign in to [Filament Packages](https://packages.filamentphp.com) with the email address used to purchase your Blueprint license.
 </Aside>
 
-### Using Blueprint
+### 使用 Blueprint
 
-#### Writing a blueprint
+#### 编写蓝图(blueprint)
 
 To create a blueprint, enable **planning mode** in your AI agent, ask it to use the `planning-filament` skill, and specify a Markdown file for the plan:
 
@@ -127,9 +127,9 @@ The report traces plan requirements to code and test evidence using **Conforms**
 
 This is a plan-conformance review, not a second planning pass or a general security audit. It does not invent requirements omitted from the blueprint or treat omissions in an update plan as deletions.
 
-### Blueprint Plan Example
+### 蓝图规划示例
 
-The following Filament v5 prompt was used with GPT-6 Astra in Amp's standard `astra` mode, in independent threads with and without the `planning-filament` skill:
+以下 Filament v5 提示符是在 Amp 的标准 `astra` 模式下，与 GPT-6 Astra 一起使用的，分别在启用和禁用 `planning-filament` 技能的独立线程中使用：
 
 ```markdown
 Produce an implementation plan for a Filament v5 application. The application is

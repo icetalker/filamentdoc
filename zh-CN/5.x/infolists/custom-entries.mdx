@@ -212,13 +212,13 @@ AudioPlayerEntry::make('recording')
     ->speed(fn (Conference $record): float => $record->isGlobal() ? 1 : 0.5)
 ```
 
-## Calling entry methods from JavaScript
+## 从 JavaScript 调用 Entry 方法
 
-Sometimes you need to call a method on the entry class from JavaScript in the Blade view. For example, you might want to fetch data asynchronously or perform some server-side computation. Filament provides a way to expose methods on your entry class to JavaScript using the `#[ExposedLivewireMethod]` attribute.
+有时，你需要在 Blade 视图中通过 JavaScript 调用 Entry 类中的方法。例如，你可能希望异步获取数据或执行某些服务端计算。Filament 提供了一种机制，允许你使用 `#[ExposedLivewireMethod]` 属性将 Entry 类中的方法暴露给 JavaScript。
 
-### Exposing a method
+### 暴露方法
 
-To expose a method to JavaScript, add the `#[ExposedLivewireMethod]` attribute to a public method on your custom entry class:
+若要将方法暴露给 JavaScript，请在​​自定义 Entry 类的公共方法上添加 `#[ExposedLivewireMethod]` 属性：
 
 ```php
 use Filament\Infolists\Components\Entry;
@@ -242,9 +242,9 @@ class AudioPlayerEntry extends Entry
     Only methods marked with `#[ExposedLivewireMethod]` can be called from JavaScript. This is a security measure to prevent arbitrary method execution.
 </Aside>
 
-### Calling the method from JavaScript
+### 从 JavaScript 调用方法
 
-In your Blade view, you may call the exposed method using `$wire.callSchemaComponentMethod()`. The first argument is the component's key (available via `$getKey()`), and the second argument is the method name. You may pass arguments as a third argument:
+在 Blade 视图中，你可以使用 `$wire.callSchemaComponentMethod()` 调用暴露的方法。第一个参数是组件的键（可通过 `$getKey()` 获得），第二个参数是方法名称。你可以将参数作为第三个参数传递：
 
 ```blade
 @php
@@ -274,9 +274,9 @@ In your Blade view, you may call the exposed method using `$wire.callSchemaCompo
 </x-dynamic-component>
 ```
 
-### Preventing re-renders
+### 避免重新渲染
 
-By default, calling an exposed method will trigger a re-render of the Livewire component. If your method doesn't need to update the UI, you may add Livewire's `#[Renderless]` attribute alongside `#[ExposedLivewireMethod]` to skip the re-render:
+默认情况下，调用公开方法会触发 Livewire 组件的重新渲染。如果你的方法不需要更新 UI，可以在 `#[ExposedLivewireMethod]` 旁边添加 Livewire 的 `#[Renderless]` 属性，从而跳过重新渲染：
 
 ```php
 use Filament\Infolists\Components\Entry;

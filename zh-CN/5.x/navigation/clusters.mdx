@@ -129,15 +129,15 @@ public static function getClusterBreadcrumb(): string
 }
 ```
 
-## Removing the sub navigation from a cluster
+## 移除 Cluster 的子导航
 
-By default, all resources and pages in a cluster will show the sub-navigation. If you want to remove the sub-navigation from all resources and pages in a cluster, you can set the `$shouldRegisterSubNavigation` property to `false` in the cluster class:
+默认情况下，Cluster 中的所有资源和页面都会显示子导航。如果你希望移除 Cluster 中所有资源和页面的子导航，可以在 Cluster 类中将 `$shouldRegisterSubNavigation` 属性设置为 `false`：
 
 ```php
 protected static bool $shouldRegisterSubNavigation = false;
 ```
 
-Alternatively, you may override the `shouldRegisterSubNavigation()` method to define dynamic behavior:
+或者，你也可以重写 `shouldRegisterSubNavigation()` 方法来定义动态行为：
 
 ```php
 public static function shouldRegisterSubNavigation(): bool

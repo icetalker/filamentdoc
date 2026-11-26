@@ -793,7 +793,7 @@ Repeater::make('members')
     ])
 ```
 
-<UtilityInjection set="formFields" version="5.x">As well as allowing a static value, the `compact()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`compact()`  方法也接受一个函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
 <AutoScreenshot name="forms/fields/repeater/table-compact" alt="Repeater with a compact table layout" version="5.x" />
 
@@ -844,7 +844,7 @@ Repeater::make('answers')
 - 如果字段返回的是布尔值，比如[复选框](checkbox)或[切换按钮](toggle)，验证将确保只有一项的值会是 `true`。Repeater 中可能有多个字段值为 `false`。
 - 此外，像[下拉列表](select)、[单选框](radio)、[复选框列表](checkbox-list)或[切换按钮组](toggle-buttons)这些字段，验证会确保每个选项只能被选择一次。
 
-或者，你也可以传入一个布尔值到 `distinct()` 方法，用以控制字段是否该为 distinc：
+或者，你也可以传入一个布尔值到 `distinct()` 方法，用以控制字段是否该为 distinct：
 
 ```php
 use Filament\Forms\Components\Checkbox;

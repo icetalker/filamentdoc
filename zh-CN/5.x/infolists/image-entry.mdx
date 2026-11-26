@@ -23,7 +23,7 @@ ImageEntry::make('header_image')
 
 <AutoScreenshot name="infolists/entries/image/simple" alt="Image entry" version="5.x" />
 
-## Setting the alt text
+## 设置 alt 文本
 
 You should set descriptive alt text on your images so that screen reader users understand what each image shows. Use the `alt()` method:
 
@@ -34,12 +34,12 @@ ImageEntry::make('header_image')
     ->alt('Article header image')
 ```
 
-<UtilityInjection set="infolistEntries" version="5.x">As well as allowing a static value, the `alt()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters, including the `$state` of the current image, which is useful when the entry renders multiple images.</UtilityInjection>
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`alt()`  方法也接受函数作为参数以动态计算其值。你可以将各种 Utility作为参数注入到该函数中。其中包括当前图片的 `$state` 值，这对于渲染多图尤其有用。</UtilityInjection>
 
-If you do not set any alt text, the image is rendered with an empty `alt` attribute, which marks it as decorative for assistive technology.
+如果你没有设置任何 alt 文本，则图片会使用空的 `alt` 属性值进行渲染，这向辅助阅读表明该图像被标记为装饰性内容。
 
 <Aside variant="warning">
-    When an image [links to a URL](overview#opening-a-url-when-an-entry-is-clicked), its alt text becomes the accessible name of the link. Always set meaningful `alt()` text on linked images, otherwise screen reader users will encounter a link with no name.
+    当图像[链接到某个 URL](overview#点击-entry-时打开-url)时，其 `alt` 文本将成为该链接的可访问名称。请务必为链接图像设置具有实际意义的 `alt` 文本，否则使用屏幕阅读器的用户将遇到一个没有名称的链接。
 </Aside>
 
 ## 管理图片磁盘

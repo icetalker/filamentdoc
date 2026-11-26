@@ -105,7 +105,7 @@ TagsInput::make('percentages')
 
 <AutoScreenshot name="forms/fields/tags-input/tag-prefix" alt="Tags input with tag prefix" version="5.x" />
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`tagPrefix()` 和 `tagSuffix()` 方法也接受函数来动态计算它们的值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`tagPrefix()` 和 `tagSuffix()` 方法也接受函数来动态计算它们的值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
 ## 标签重新排序
 
@@ -144,9 +144,9 @@ TagsInput::make('tags')
 
 <UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`color()` 方法也接受函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
-## Trimming whitespace
+## 去除空白字符
 
-You can automatically trim whitespace from the beginning and end of each tag using the `trim()` method:
+你可以使用 `trim()` 方法自动去除每个标签首尾的空白字符：
 
 ```php
 use Filament\Forms\Components\TagsInput;
@@ -155,7 +155,7 @@ TagsInput::make('tags')
     ->trim()
 ```
 
-You may want to enable trimming globally for all tags inputs, similar to Laravel's `TrimStrings` middleware. You can do this in a service provider using the `configureUsing()` method:
+你可能希望为所有标签输入全局启用去除首尾空格的功能，这类似于 Laravel 的 `TrimStrings` 中间件。你可以在服务提供者中使用 `configureUsing()` 方法来实现这一点：
 
 ```php
 use Filament\Forms\Components\TagsInput;

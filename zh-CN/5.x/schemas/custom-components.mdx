@@ -1,4 +1,5 @@
 ---
+sidebar_position: 9
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/schemas/docs/09-custom-components.md"
 title: 自定义组件
@@ -18,7 +19,7 @@ View::make('filament.schemas.components.chart')
 
 此处假定你有一个 `resources/views/filament/schemas/components/chart.blade.php` 文件。
 
-You may pass data to this view through the `viewData()` method:
+你可以通过 `viewData()` 方法，将数据传入给视图：
 
 ```php
 use Filament\Schemas\Components\View;
@@ -392,13 +393,13 @@ class Chart extends Component
 }
 ```
 
-### Calling component methods from JavaScript
+### 从 JavaScript 调用组件方法
 
-Sometimes you need to call a method on the component class from JavaScript in the Blade view. For example, you might want to fetch data asynchronously or perform some server-side computation. Filament provides a way to expose methods on your component class to JavaScript using the `#[ExposedLivewireMethod]` attribute.
+有时，你需要在 Blade 视图中通过 JavaScript 调用组件类中的方法。例如，你可能需要异步获取数据或执行某些服务端计算。Filament 提供了一种方式，利用 `#[ExposedLivewireMethod]` 属性将组件类中的方法暴露给 JavaScript。
 
-#### Exposing a method
+#### 暴露方法
 
-To expose a method to JavaScript, add the `#[ExposedLivewireMethod]` attribute to a public method on your custom component class:
+若要将方法暴露给 JavaScript，请在​​自定义组件类的公共方法上添加 `#[ExposedLivewireMethod]` 属性：
 
 ```php
 use Filament\Schemas\Components\Component;
@@ -424,12 +425,12 @@ class Chart extends Component
 ```
 
 <Aside variant="info">
-    Only methods marked with `#[ExposedLivewireMethod]` can be called from JavaScript. This is a security measure to prevent arbitrary method execution.
+    只有标记了 `#[ExposedLivewireMethod]` 的方法才能从 JavaScript 调用。这是一项旨在防止任意方法执行的安全措施。
 </Aside>
 
-#### Calling the method from JavaScript
+#### 从 JavaScript 调用方法
 
-In your Blade view, you may call the exposed method using `$wire.callSchemaComponentMethod()`. The first argument is the component's key (available via `$getKey()`), and the second argument is the method name. You may pass arguments as a third argument:
+在 Blade 视图中，你可以使用 `$wire.callSchemaComponentMethod()` 来调用该公开方法。第一个参数是组件的键（可通过 `$getKey()` 获取），第二个参数是方法名称。你可以将参数作为第三个参数传入：
 
 ```blade
 @php
@@ -454,7 +455,7 @@ In your Blade view, you may call the exposed method using `$wire.callSchemaCompo
 </div>
 ```
 
-You may pass arguments to the method by providing an object as the third argument:
+通过提供一个对象作为第三个参数，你可以将参数传递给该方法：
 
 ```blade
 @php
@@ -487,9 +488,9 @@ You may pass arguments to the method by providing an object as the third argumen
 </div>
 ```
 
-#### Preventing re-renders
+#### 防止重新渲染
 
-By default, calling an exposed method will trigger a re-render of the Livewire component. If your method doesn't need to update the UI, you may add Livewire's `#[Renderless]` attribute alongside `#[ExposedLivewireMethod]` to skip the re-render:
+默认情况下，调用公开方法会触发 Livewire 组件的重新渲染。如果你的方法不需要更新 UI，可以在 `#[ExposedLivewireMethod]` 之外同时添加 Livewire 的 `#[Renderless]` 属性，以跳过重新渲染：
 
 ```php
 use Filament\Schemas\Components\Component;

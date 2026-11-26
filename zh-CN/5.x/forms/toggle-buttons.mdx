@@ -27,7 +27,7 @@ ToggleButtons::make('status')
 
 ## 修改选项按钮的颜色
 
-使用 `colors()` 方法，你可以修改选项按钮的[颜色]。数组中的每个键应该对应于选项值：
+使用 `colors()` 方法，你可以修改选项按钮的[颜色](../styling/colors)。数组中的每个键应该对应于选项值：
 
 ```php
 use Filament\Forms\Components\ToggleButtons;
@@ -45,7 +45,7 @@ ToggleButtons::make('status')
     ])
 ```
 
-如果你的选项使用了枚举，你可以使用 [`HasColor` 接口](../advanced/enums#enum-colors)来定义颜色。
+如果你的选项使用了枚举，你可以使用 [`HasColor` 接口](../advanced/enums#枚举颜色)来定义颜色。
 
 <UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`colors()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
@@ -74,7 +74,7 @@ ToggleButtons::make('status')
 
 <UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`icons()` 方法也接受函数以动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
-如果你的选项使用了枚举值，你可以使用 [`HasIcon` 接口](../advanced/enums#enum-icons)来定义图标。
+如果你的选项使用了枚举值，你可以使用 [`HasIcon` 接口](../advanced/enums#枚举图标)来定义图标。
 
 <AutoScreenshot name="forms/fields/toggle-buttons/icons" alt="Toggle buttons with icons" version="5.x" />
 
@@ -82,9 +82,9 @@ ToggleButtons::make('status')
 
 <AutoScreenshot name="forms/fields/toggle-buttons/hidden-labels" alt="Toggle buttons with hidden labels" version="5.x" />
 
-## Adding tooltips to option buttons
+## 为选项按钮添加工具提示
 
-You can add different tooltips to each option button using the `tooltips()` method.
+你可以使用 `tooltips()` 方法为每个选项按钮添加不同的工具提示。
 
 ```php
 use Filament\Forms\Components\ToggleButtons;
@@ -102,7 +102,7 @@ ToggleButtons::make('status')
     ])
 ```
 
-<UtilityInjection set="formFields" version="5.x">As well as allowing a static array, the `tooltips()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许动态数组之外，`tooltips()` 方法也接受函数作为其参数以动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 <AutoScreenshot name="forms/fields/toggle-buttons/tooltips" alt="Toggle buttons with tooltips" version="5.x" />
 
@@ -217,7 +217,7 @@ ToggleButtons::make('technologies')
 
 <AutoScreenshot name="forms/fields/toggle-buttons/multiple" alt="Multiple toggle buttons selected" version="5.x" />
 
-这些渲染以 JSON 格式返回。如果你使用 Eloquent 保存这些数据，请确保添加 `array` [强制转换(cast)]到模型属性中：
+这些渲染以 JSON 格式返回。如果你使用 Eloquent 保存这些数据，请确保添加 `array` [强制转换(cast)](https://laravel.com/docs/eloquent-mutators#array-and-json-casting)到模型属性中：
 
 ```php
 use Illuminate\Database\Eloquent\Model;

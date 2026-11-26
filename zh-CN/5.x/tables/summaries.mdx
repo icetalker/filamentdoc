@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/tables/docs/06-summaries.md"
-title: Summaries
+title: 汇总
 ---
 import AutoScreenshot from "@components/AutoScreenshot.astro"
 
@@ -194,9 +194,9 @@ TextColumn::make('price')
     ->summarize(Sum::make()->label('Total'))
 ```
 
-### Hiding a summarizer's label
+### 隐藏汇总器的标签
 
-It may be tempting to set the label to an empty string to hide it, but this is not recommended. Setting the label to an empty string will not communicate the purpose of the summarizer to screen readers, even if the purpose is clear visually. Instead, you should use the `hiddenLabel()` method, so it is hidden visually but still accessible to screen readers:
+你可能会想通过将标签设置为空字符串来隐藏它，但不建议这样做。将标签设置为空字符串会导致屏幕阅读器无法获知摘要器的用途，即便该用途在视觉上显而易见。相反，你应该使用 `hiddenLabel()` 方法；这样既能在视觉上隐藏标签，又能确保屏幕阅读器能够访问它：
 
 ```php
 use Filament\Tables\Columns\Summarizers\Sum;
@@ -206,7 +206,7 @@ TextColumn::make('price')
     ->summarize(Sum::make()->hiddenLabel())
 ```
 
-You can also conditionally hide the label:
+你也可以根据条件隐藏标签：
 
 ```php
 use Filament\Tables\Columns\Summarizers\Sum;
@@ -399,7 +399,7 @@ TextColumn::make('sku')
         ->visible(fn (Builder $query): bool => $query->exists()))
 ```
 
-## 汇总行组
+## 分组汇总
 
 你可以使用[分组](grouping)汇总来显示组内记录的摘要。如果你选择向分组表格的列添加汇总，则此功能会自动工作。
 
@@ -426,9 +426,9 @@ public function table(Table $table): Table
 }
 ```
 
-## Hiding summary rows
+## 隐藏汇总行
 
-By default, both the page summary and total summary rows are displayed when columns have summarizers. You can control which summary rows appear using the `summaries()` method on the table:
+默认情况下，当列包含汇总器时，页面汇总行和总计汇总行都会显示。你可以使用表格的 `summaries()` 方法来控制显示哪些汇总行：
 
 ```php
 use Filament\Tables\Table;
@@ -443,6 +443,6 @@ public function table(Table $table): Table
 }
 ```
 
-`pageCondition` controls whether the "this page" summary row is shown, and `allTableCondition` controls whether the total summary row for the entire table is shown.
+`pageCondition` 用于控制是否显示“当前页”汇总行，而 `allTableCondition` 用于控制是否显示整个表格的总汇总行。
 
-This is useful when using [group summaries](#summarising-groups-of-rows) where you only want to display summaries per group, or when the page summary is redundant and you only need the total across all records.
+当使用[分组汇总](#分组汇总)且只想显示各组汇总，或者当页面汇总显得多余、只需显示所有记录的总汇总时，此功能非常有用。

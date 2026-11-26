@@ -7,9 +7,9 @@ import AutoScreenshot from "@components/AutoScreenshot.astro"
 import Aside from "@components/Aside.astro"
 import UtilityInjection from "@components/UtilityInjection.astro"
 
-## Introduction
+## 简介
 
-Icon columns render an [icon](../../styling/icons) representing the state of the column:
+图标列字段用来渲染表示字段状态的[图标](../../styling/icons)：
 
 ```php
 use Filament\Tables\Columns\IconColumn;
@@ -23,13 +23,13 @@ IconColumn::make('status')
     })
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">The `icon()` method can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">`icon()` 方法可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
 <AutoScreenshot name="tables/columns/icon/simple" alt="Icon column" version="5.x" />
 
-## Customizing the color
+## 自定义颜色
 
-You may change the [color](../../styling/colors) of the icon, using the `color()` method:
+使用 `color()` 方法，你可以修改图标的[颜色](../../styling/colors)：
 
 ```php
 use Filament\Tables\Columns\IconColumn;
@@ -38,7 +38,7 @@ IconColumn::make('status')
     ->color('success')
 ```
 
-By passing a function to `color()`, you can customize the color based on the state of the column:
+通过传入函数到 `color()` 中，你可以基于字段的状态自定义颜色：
 
 ```php
 use Filament\Tables\Columns\IconColumn;
@@ -52,13 +52,13 @@ IconColumn::make('status')
     })
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">The `color()` method can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">`color()` 方法可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
 <AutoScreenshot name="tables/columns/icon/color" alt="Icon column with color" version="5.x" />
 
-## Customizing the size
+## 自定义大小
 
-The default icon size is `IconSize::Large`, but you may customize the size to be either `IconSize::ExtraSmall`, `IconSize::Small`, `IconSize::Medium`, `IconSize::ExtraLarge` or `IconSize::TwoExtraLarge`:
+图标默认大小是 `IconSize::Large`，不过你可以将其自定义为 `IconSize::ExtraSmall`、`IconSize::Small`、`IconSize::Medium` 、`IconSize::ExtraLarge` 或 `IconSize::TwoExtraLarge`：
 
 ```php
 use Filament\Tables\Columns\IconColumn;
@@ -68,13 +68,13 @@ IconColumn::make('status')
     ->size(IconSize::Medium)
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `size()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`size()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
 <AutoScreenshot name="tables/columns/icon/medium" alt="Medium-sized icon column" version="5.x" />
 
-## Handling booleans
+## 处理布尔值
 
-Icon columns can display a check or "X" icon based on the state of the column, either true or false, using the `boolean()` method:
+使用 `boolean()` 方法，图标列可以根据列的状态（true 或 false）显示勾号或“X”图标：
 
 ```php
 use Filament\Tables\Columns\IconColumn;
@@ -83,11 +83,11 @@ IconColumn::make('is_featured')
     ->boolean()
 ```
 
-> If this attribute in the model class is already cast as a `bool` or `boolean`, Filament is able to detect this, and you do not need to use `boolean()` manually.
+> 如果模型类的字段已经强制转换为 `bool` 或 `boolean`，Filament 可以检测到，你无需手动调用 `boolean()`。
 
 <AutoScreenshot name="tables/columns/icon/boolean" alt="Icon column to display a boolean" version="5.x" />
 
-Optionally, you may pass a boolean value to control if the icon should be boolean or not:
+此外，你也可以传入一个布尔值，控制图标是否为布尔值：
 
 ```php
 use Filament\Tables\Columns\IconColumn;
@@ -96,11 +96,11 @@ IconColumn::make('is_featured')
     ->boolean(FeatureFlag::active())
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `boolean()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`boolean()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
-### Customizing the boolean icons
+### 自定义布尔值图标
 
-You may customize the [icon](../../styling/icons) representing each state:
+你可以自定义代表每个状态的[图标](../../styling/icons)：
 
 ```php
 use Filament\Tables\Columns\IconColumn;
@@ -112,13 +112,13 @@ IconColumn::make('is_featured')
     ->falseIcon(Heroicon::OutlinedXMark)
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing static values, the `trueIcon()` and `falseIcon()` methods also accept functions to dynamically calculate them. You can inject various utilities into the functions as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`trueIcon()` 和 `falseIcon()` 方法也可以接受函数来动态计算它们的值。你可以将多个 utility 作为参数注入到这些函数中。</UtilityInjection>
 
 <AutoScreenshot name="tables/columns/icon/boolean-icon" alt="Icon column to display a boolean with custom icons" version="5.x" />
 
-### Customizing the boolean colors
+### 自定义布尔值颜色
 
-You may customize the icon [color](../../styling/colors) representing each state:
+你可以自定义代表每个状态的图标[颜色](../../styling/colors)：
 
 ```php
 use Filament\Tables\Columns\IconColumn;
@@ -129,13 +129,13 @@ IconColumn::make('is_featured')
     ->falseColor('warning')
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing static values, the `trueColor()` and `falseColor()` methods also accept functions to dynamically calculate them. You can inject various utilities into the functions as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`trueColor()` 和 `falseColor()` 方法也可以接受函数来动态计算它们的值。你可以将多个 utility 作为参数注入到这些函数中。</UtilityInjection>
 
 <AutoScreenshot name="tables/columns/icon/boolean-color" alt="Icon column to display a boolean with custom colors" version="5.x" />
 
-## Wrapping multiple icons
+## 多个图标换行
 
-When displaying multiple icons, they can be set to wrap if they can't fit on one line, using `wrap()`:
+当显示多个图标时，如果这些图标在同一行中放不下，使用 `wrap()` 可以设置换行：
 
 ```php
 use Filament\Tables\Columns\IconColumn;
@@ -147,5 +147,5 @@ IconColumn::make('icon')
 <AutoScreenshot name="tables/columns/icon/wrap" alt="Icon column with wrapping" version="5.x" />
 
 <Aside variant="tip">
-    The "width" for wrapping is affected by the column label, so you may need to use a shorter or hidden label to wrap more tightly.
+    换行时的“宽度”会受到列标签的影响，因此你可能需要使用较短或隐藏的标签，以实现更紧凑的换行效果。
 </Aside>

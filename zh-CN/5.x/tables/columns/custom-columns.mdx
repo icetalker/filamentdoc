@@ -1,21 +1,21 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/tables/docs/02-columns/10-custom-columns.md"
-title: Custom columns
+title: 自定义 Column
 ---
 import Aside from "@components/Aside.astro"
 
-## Introduction
+## 简介
 
-You may create your own custom column classes and views, which you can reuse across your project, and even release as a plugin to the community.
+你可以创建自定义 Column 列和视图，以便在项目中重用。甚至可以将它们以插件的形式发布到社区。
 
-To create a custom column class and view, you may use the following command:
+要创建自定义 Column 列和视图，你可以使用如下命令：
 
 ```bash
 php artisan make:filament-table-column AudioPlayerColumn
 ```
 
-This will create the following component class:
+该命令将会创建如下组件类：
 
 ```php
 use Filament\Tables\Columns\Column;
@@ -26,15 +26,15 @@ class AudioPlayerColumn extends Column
 }
 ```
 
-It will also create a view file at `resources/views/filament/tables/columns/audio-player-column.blade.php`.
+同时会新建一个视图文件：`resources/views/filament/tables/columns/audio-player-column.blade.php`
 
 <Aside variant="info">
-    Filament table columns are **not** Livewire components. Defining public properties and methods on a table column class will not make them accessible in the Blade view.
+    Filament 表格列 **不是** Livewire 组件。在表格 Column 类中定义 public 属性，不会让这些属性在 Blade 视图可访问。
 </Aside>
 
-## Accessing the state of the column in the Blade view
+## 在 Blade 视图中访问列状态
 
-Inside the Blade view, you may access the [state](overview#column-content-state) of the column using the `$getState()` function:
+在 Blade 视图内部，你可以使用 `getState()` 函数访问列[状态](overview#列内容-state)：
 
 ```blade
 <div>
@@ -42,9 +42,9 @@ Inside the Blade view, you may access the [state](overview#column-content-state)
 </div>
 ```
 
-## Accessing the Eloquent record in the Blade view
+## 在 Blade 视图中访问 Eloquent 记录
 
-Inside the Blade view, you may access the current table row's Eloquent record using the `$record` variable:
+在 Blade 视图中，你可以使用 `$record` 变量访问当前表格行的 Eloquent 记录：
 
 ```blade
 <div>
@@ -52,9 +52,9 @@ Inside the Blade view, you may access the current table row's Eloquent record us
 </div>
 ```
 
-## Accessing the current Livewire component instance in the Blade view
+## 在 Blade 视图中访问当前 Livewire 组件实例
 
-Inside the Blade view, you may access the current Livewire component instance using `$this`:
+在 Blade 视图中，你可以使用 `$this` 变量访问当前 Livewire 组件实例：
 
 ```blade
 @php
@@ -68,9 +68,9 @@ Inside the Blade view, you may access the current Livewire component instance us
 </div>
 ```
 
-## Accessing the current column instance in the Blade view
+## 在 Blade 视图中访问当前列实例
 
-Inside the Blade view, you may access the current column instance using `$column`. You can call public methods on this object to access other information that may not be available in variables:
+在 Blade 视图中，你可以使用 `$column` 变量访问当前列实例。你可以在此对象上调用 public 方法，访问变量中获取不到的信息：
 
 ```blade
 <div>
@@ -80,9 +80,9 @@ Inside the Blade view, you may access the current column instance using `$column
 </div>
 ```
 
-## Adding a configuration method to a custom column class
+## 添加配置方法到自定义 Column 类
 
-You may add a public method to the custom column class that accepts a configuration value, stores it in a protected property, and returns it again from another public method:
+你可以添加 public 方法到自定义 Column 类中，使之接受配置值，并保存到 pretected 属性，并从另一个 public 方法中返回：
 
 ```php
 use Filament\Tables\Columns\Column;
@@ -107,7 +107,7 @@ class AudioPlayerColumn extends Column
 }
 ```
 
-Now, in the Blade view for the custom column, you may access the speed using the `$getSpeed()` function:
+现在，在该自定义列的 Blade 视图中，你可以使用 `$getSpeed()` 函数访问 speed 变量：
 
 ```blade
 <div>
@@ -115,9 +115,9 @@ Now, in the Blade view for the custom column, you may access the speed using the
 </div>
 ```
 
-Any public method that you define on the custom column class can be accessed in the Blade view as a variable function in this way.
+任何你在自定义 Column 类中定义的 public 方法，都可以通过这种方式在 Blade 视图以变量函数的方式访问。
 
-To pass the configuration value to the custom column class, you may use the public method:
+若要将配置值传递给自定义列类，可以使用该 public 方法
 
 ```php
 use App\Filament\Tables\Columns\AudioPlayerColumn;
@@ -126,9 +126,9 @@ AudioPlayerColumn::make('recording')
     ->speed(0.5)
 ```
 
-## Allowing utility injection in a custom column configuration method
+## 允许在自定义列配置方法中注入 utility
 
-[Utility injection](overview#column-utility-injection) is a powerful feature of Filament that allows users to configure a component using functions that can access various utilities. You can allow utility injection by ensuring that the parameter type and property type of the configuration allows the user to pass a `Closure`. In the getter method, you should pass the configuration value to the `$this->evaluate()` method, which will inject utilities into the user's function if they pass one, or return the value if it is static:
+[Utility 注入](overview#列-utility-注入)是 Filament 的一个强大功能，F允许用户利用能够访问各种 utility 的函数来配置组件。若要启用 utility 注入，需确保配置项的参数类型和属性类型允许用户传入一个闭包（`Closure`）。在获取器（getter）方法中，应将配置值传递给 `$this->evaluate()` 方法；该方法会检测用户是否传入了函数，若有，则向其中注入 utility；若传入的是静态值，则直接返回该值。
 
 ```php
 use Closure;
@@ -154,7 +154,7 @@ class AudioPlayerColumn extends Column
 }
 ```
 
-Now, you can pass a static value or a function to the `speed()` method, and [inject any utility](overview#component-utility-injection) as a parameter:
+现在，你可以传递一个静态值或者函数给 `speed()` 方法，并[注入任何 utility](overview#组件-utility-注入)作为参数：
 
 ```php
 use App\Filament\Tables\Columns\AudioPlayerColumn;

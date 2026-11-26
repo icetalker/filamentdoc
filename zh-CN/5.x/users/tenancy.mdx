@@ -376,9 +376,9 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-### Grouping tenant menu items
+### 对租户菜单项进行分组
 
-By default, all tenant menu items are rendered in a single list. If you want to separate them into distinct groups, you can pass an array of arrays to the `tenantMenuItems()` method. Each array is rendered as its own group, separated by a divider:
+默认情况下，所有租户菜单项都渲染在同一个列表中。如果你希望将它们分为不同的组，可以向 `tenantMenuItems()` 方法传入一个包含多个数组的数组。每个数组都会渲染为一个独立的分组，并以分隔线隔开：
 
 ```php
 use App\Filament\Pages\Members;
@@ -411,7 +411,7 @@ public function panel(Panel $panel): Panel
 <AutoScreenshot name="tenancy/tenant-menu-grouping" alt="Tenant menu items split into separate groups" version="5.x" />
 
 <Aside variant="info">
-    The `register` item is added to the last group by default. To place it yourself, register it explicitly in any group using the `register` array key. Since its default `sort()` puts it at the end of its group, adjust the sort if you want it elsewhere within the group:
+    `register` 项默认会被添加到最后一组中。若需自行指定位置，可使用 `register` 数组键将其显式注册到任意组内。由于默认的 `sort()` 行为会将其置于所在组的末尾，若希望将其放置在组内其他位置，则需调整排序设置：
 
     ```php
     ->tenantMenuItems([
@@ -423,9 +423,9 @@ public function panel(Panel $panel): Panel
     ```
 </Aside>
 
-### Allowing the tenants to be searched
+### 允许搜索租户
 
-You can use the `searchableTenantMenu()` method in the [configuration](../panel-configuration) to allow the tenants to be searched:
+你可以在[配置](../panel-configuration)中使用 `searchableTenantMenu()` 方法，以允许搜索租户：
 
 ```php
 use Filament\Panel;
@@ -438,7 +438,7 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-This is automatically enabled when there are more than 10 tenants in a user's list. You can disable it using `searchableTenantMenu(false)`.
+当用户列表中的租户超过 10 个时，此功能会自动启用。你可以使用 `searchableTenantMenu(false)` 禁用它。
 
 ### 自定义注册链接
 
@@ -522,9 +522,9 @@ Action::make('lockSession')
     ->postToUrl()
 ```
 
-### Disabling the tenant switcher
+### 禁用租户切换器
 
-By default, users can switch between tenants using the tenant menu. If you want to keep the tenant menu visible but prevent users from switching tenants, you can use the `tenantSwitcher()` method in the [configuration](../panel-configuration):
+默认情况下，用户可以使用租户菜单在不同租户之间切换。如果你希望保留租户菜单的显示，但禁止用户切换租户，可以使用[配置](../panel-configuration)中的 `tenantSwitcher()` 方法：
 
 ```php
 use Filament\Panel;
@@ -537,7 +537,7 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-This keeps the tenant menu visible, showing the current tenant name and any custom menu items, but hides the list of other tenants. This is useful when you want to display tenant information without allowing switching, or when switching should be controlled through other means.
+这样可以保持租户菜单可见，显示当前租户名及任何自定义菜单项，但会隐藏其他租户的列表。当你希望显示租户信息但不允许切换，或者希望通过其他方式控制切换时，此功能非常有用。
 
 ### 隐藏租户菜单
 

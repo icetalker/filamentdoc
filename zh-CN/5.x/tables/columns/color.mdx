@@ -7,9 +7,9 @@ import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
 import UtilityInjection from "@components/UtilityInjection.astro"
 
-## Introduction
+## 简介
 
-The color column allows you to show the color preview from a CSS color definition, typically entered using the [color picker field](../../forms/color-picker), in one of the supported formats (HEX, HSL, RGB, RGBA).
+颜色列(ColorColumn)允许你以支持的格式之一(HEX、HSL、RGB、RGBA)显示 CSS 颜色定义的颜色预览，通常使用[拾色器字段](../../forms/color-picker)输入。
 
 ```php
 use Filament\Tables\Columns\ColorColumn;
@@ -19,9 +19,9 @@ ColorColumn::make('color')
 
 <AutoScreenshot name="tables/columns/color/simple" alt="Color column" version="5.x" />
 
-## Allowing the color to be copied to the clipboard
+## 允许将颜色复制到剪贴板
 
-You may make the color copyable, such that clicking on the preview copies the CSS value to the clipboard, and optionally specify a custom confirmation message and duration in milliseconds. This feature only works when SSL is enabled for the app.
+你可以让颜色可复制，通过点击预览将 CSS 值复制到剪贴板，并可选地指定自定义确认消息和时长(以毫秒计时)。该特性只有在应用启用 SSL 时有效。
 
 ```php
 use Filament\Tables\Columns\ColorColumn;
@@ -34,7 +34,7 @@ ColorColumn::make('color')
 
 <AutoScreenshot name="tables/columns/color/copyable" alt="Color column with a button to copy it" version="5.x" />
 
-Optionally, you may pass a boolean value to control if the text should be copyable or not:
+此外，你也可以传入一个布尔值，控制颜色是否可复制：
 
 ```php
 use Filament\Tables\Columns\ColorColumn;
@@ -43,11 +43,11 @@ ColorColumn::make('color')
     ->copyable(FeatureFlag::active())
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing static values, the `copyable()`, `copyMessage()`, and `copyMessageDuration()` methods also accept functions to dynamically calculate them. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`copyable()`、`copyMessage()` 和 `copyMessageDuration()` 方法也可以接受函数来动态计算它们的值。你可以将多个 utility 作为参数注入到这些函数中。</UtilityInjection>
 
-## Wrapping multiple color blocks
+## 多色块换行
 
-Color blocks can be set to wrap if they can't fit on one line, by setting `wrap()`:
+当显示多个色块时，如果这些色块能在同一行中放不下，使用 `wrap()` 可以设置换行：
 
 ```php
 use Filament\Tables\Columns\ColorColumn;
@@ -59,5 +59,5 @@ ColorColumn::make('color')
 <AutoScreenshot name="tables/columns/color/wrap" alt="Color column with wrapping" version="5.x" />
 
 <Aside variant="tip">
-    The "width" for wrapping is affected by the column label, so you may need to use a shorter or hidden label to wrap more tightly.
+    换行时的“宽度”会受到列标签的影响，因此你可能需要使用较短或隐藏的标签，以实现更紧凑的换行效果。
 </Aside>

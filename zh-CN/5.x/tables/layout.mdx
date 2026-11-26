@@ -23,14 +23,14 @@ TextColumn::make('slug')
 
 这很好，但仍然存在一个明显的问题 —— **在移动设备上，用户如果不滚动，就无法一次看到表格行中的很多信息。**
 
-Filament offers two solutions to this problem:
+Filament 针对这一问题提供了两种解决方案：
 
-1. **Simple stacking** - Use `stackedOnMobile()` to automatically stack all cells vertically on mobile without changing your column definitions
-2. **Custom layouts** - Use `Split`, `Stack`, and other layout components for fine-grained control over how content appears at each breakpoint
+1. **简单堆叠** - 使用 `stackedOnMobile()` 方法，无需更改列定义，即可在移动设备上自动将所有单元格垂直堆叠。
+2. **自定义布局** - 使用 `Split`、`Stack` 等布局组件，针对不同断点精确控制内容的显示方式。
 
-## Stacking table cells on mobile
+## 在移动设备上堆叠表格单元格
 
-The simplest way to make your table responsive is to use the `stackedOnMobile()` method on the table. This automatically converts the traditional horizontal table layout into a vertical card-like layout on mobile screens, while preserving the standard table appearance on larger screens:
+实现表格响应式布局最简单的方法是在表格上使用 `stackedOnMobile()` 方法。该方法会自动将传统的水平表格布局转换为移动设备屏幕上的垂直卡片式布局，同时在大屏幕上保持标准的表格外观：
 
 ```php
 use Filament\Tables\Columns\TextColumn;
@@ -55,13 +55,13 @@ public function table(Table $table): Table
 
 <AutoScreenshot name="tables/layout/stacked-on-mobile/mobile" alt="Table with stacked mobile layout on mobile" version="5.x" />
 
-On mobile, each row displays as a card with the column label above its value. If you have sortable columns, a sort dropdown appears at the top of the table on mobile, allowing users to sort without the traditional header row. Bulk selection is also supported, with a checkbox appearing in the header area.
+在移动端，每一行数据会以卡片形式展示，列标签位于对应数值的上方。如果表格包含可排序的列，移动端界面会在表格顶部显示一个排序下拉菜单，让用户无需依赖传统的表头行即可进行排序。此外，系统也支持批量选择功能，表头区域会显示相应的复选框。
 
-This approach works well when you want a quick responsive solution without restructuring your columns. However, for more complex layouts or fine-grained control over how content appears at different breakpoints, you may prefer to use the layout components described below.
+如果你希望在不重构列结构的前提下快速实现响应式布局，这种方案非常适用。不过，如果你需要更复杂的布局，或者希望精细控制内容在不同断点（breakpoint）下的显示方式，则建议使用下文介绍的布局组件。
 
-## Custom column layouts
+## 自定义列布局
 
-Filament lets you build responsive table-like interfaces, without touching HTML or CSS. These layouts let you define exactly where content appears in a table row, at each responsive breakpoint.
+使用 Filament，你无需编写 HTML 或 CSS 代码，即可构建响应式的类表格界面。通过这些布局功能，你可以精确指定内容在表格行内的显示位置，并针对不同的响应式断点进行配置。
 
 <AutoScreenshot name="tables/layout/demo" alt="Table with responsive layout" version="5.x" />
 

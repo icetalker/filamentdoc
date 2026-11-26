@@ -405,9 +405,9 @@ Action::make('updateAuthor')
 
 不再是在屏幕的中间打开，模态框内容现在会从右边滑入(slide in)并占用浏览器的全部高度。
 
-### Changing the slide-over position
+### 修改 Slide-over 的位置
 
-By default, slide-overs enter from the end of the screen (the right side in left-to-right languages, the left side in right-to-left languages). You may change this to the start of the screen by passing `SlideOverPosition::Start` to the `slideOverPosition()` method:
+默认情况下，Slide-over 从屏幕末端（对于从左向右书写的语言是右侧，对于从右向左书写的语言是左侧）滑入。你可以通过向 `slideOverPosition()` 方法传入 `SlideOverPosition::Start`，将其更改为从屏幕起始端滑入：
 
 ```php
 use Filament\Actions\Action;
@@ -426,7 +426,7 @@ Action::make('updateAuthor')
 
 <AutoScreenshot name="actions/modal/slide-over-start" alt="Slide over from the start of the screen" version="5.x" />
 
-This is useful when the action trigger sits near the start of the viewport — for example, a row action at the beginning of a table row — so the slide-over opens adjacent to its trigger instead of across the screen.
+当操作触发器位于视口起始位置附近时（例如表格行首的行操作），这种方式非常有用，因为它能让滑出式面板紧邻触发点打开，而不是横跨整个屏幕。
 
 ## 修改模态框宽度
 
@@ -749,9 +749,9 @@ use Filament\Support\View\Components\ModalComponent;
 ModalComponent::closedByEscaping(false);
 ```
 
-### Disabling the unsaved changes alert
+### 禁用修改未保存提示
 
-When [unsaved changes alerts](../panel-configuration#unsaved-changes-alerts) are enabled for a panel, users are warned before leaving the page while an action modal is open. If a specific action's modal cannot contain unsaved changes, you can disable the warning for it using the `unsavedChangesAlert(false)` method:
+当为面板启用了[未保存更改提示](../panel-configuration#修改未保存提示)时，如果用户在操作模态框打开的情况下尝试离开页面，系统会发出警告。如果某个特定操作的模态框不涉及未保存的更改，你可以使用 `unsavedChangesAlert(false)` 方法针对该操作禁用此警告：
 
 ```php
 use Filament\Actions\Action;
@@ -765,9 +765,9 @@ Action::make('viewAuthor')
     ->unsavedChangesAlert(false)
 ```
 
-<UtilityInjection set="actions" version="5.x">The `unsavedChangesAlert()` method also accepts a function to dynamically calculate the value. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="actions" version="5.x">`unsavedChangesAlert()` 方法也接受函数作为参数动态计算其值。你也可以将各种 utility 作为参数注入其中。</UtilityInjection>
 
-By default, actions with a [disabled schema](#disabling-all-form-fields), such as `ViewAction`, do not trigger the alert, since their modals do not accept user input.
+默认情况下，带有[禁用 Schema](#禁用所有表单字段) 的 Action，比如 `ViewAction，不会触发警报，因为它们的模态框不接受用户输入。
 
 ### 隐藏模态框关闭按钮
 
@@ -798,9 +798,9 @@ ModalComponent::closeButton(false);
 
 <AutoScreenshot name="actions/modal/no-close-button" alt="Modal without a close button" version="5.x" />
 
-## Making the modal click-through
+## 让模态框可以点击穿透(Click Through)
 
-By default, a modal blocks interaction with the rest of the page while it is open. If you want the user to be able to keep interacting with the page behind the modal, you can make it "click-through" using the `modalClickThrough()` method:
+默认情况下，模态框 Block 在打开时会阻止与页面其余部分的交互。如果你希望用户能够继续与模态框后面的页面进行交互，你可以使用 `modalClickThrough()` 方法使其“点击穿过”：
 
 ```php
 use Filament\Actions\Action;
@@ -815,13 +815,13 @@ Action::make('updateAuthor')
     ->modalClickThrough()
 ```
 
-When a modal is click-through, its backdrop is removed, clicks outside the modal window pass through to the page beneath, and the page remains scrollable. The modal can still be closed using its close button or by pressing the escape key.
+当模态框设置为“可穿透点击”（click-through）时，其背景遮罩会被移除，模态框外部的点击操作会穿透至下方的页面，且页面仍可滚动。用户仍可通过关闭按钮或按下 Esc 键来关闭该模态框。
 
 <Aside variant="info">
-    A click-through modal cannot be closed by clicking away, as that would be incompatible with interacting with the page behind it. Enabling `modalClickThrough()` therefore disables closing by clicking away automatically.
+    支持点击穿透的模态框无法通过点击外部区域来关闭，因为这会与页面背景的交互操作产生冲突。因此，启用 `modalClickThrough()` 会自动禁用“点击外部关闭”的功能。
 </Aside>
 
-<UtilityInjection set="actions" version="5.x">The `modalClickThrough()` method also accepts a function to dynamically calculate the value. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="actions" version="5.x">`modalClickThrough()` 方法也接受一个用于动态计算值的函数。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
 ## 阻止模态框自动聚焦
 
@@ -850,9 +850,9 @@ use Filament\Support\View\Components\ModalComponent;
 ModalComponent::autofocus(false);
 ```
 
-## Overlaying child action modals on top of parent action modals
+## 在父级操作模态框之上叠加子级操作模态框
 
-By default, when a child action opens its modal, the parent action's modal is temporarily closed and then reopened after the child action is dismissed. If you'd like the child action's modal to instead appear on top of the parent action's modal (keeping the parent visible underneath), you can use the `overlayParentActions()` method on the child action:
+默认情况下，当子级操作打开其模态框时，父级操作的模态框会暂时关闭，并在子级操作关闭后重新打开。如果你希望子级操作的模态框显示在父级操作模态框的上方（即保持父级模态框在下方可见），可以在子级操作上使用 `overlayParentActions()` 方法：
 
 ```php
 use Filament\Actions\Action;
@@ -876,13 +876,13 @@ Action::make('editItems')
     })
 ```
 
-In this example, when the user clicks the delete button on a repeater item, the confirmation dialog appears on top of the slide-over instead of the slide-over closing first. This creates a smoother experience, especially for actions inside slide-overs or complex forms where closing and reopening the parent would be disorienting.
+此例中，当用户点击 repeater 子项上的删除按钮时，确认对话框会直接显示在侧滑面板（slide-over）上方，而不是先关闭侧滑面板。这种方式带来了更流畅的体验，尤其是在侧滑面板内部的操作或复杂表单场景中——因为在这种情况下，关闭并重新打开父级面板可能会导致用户迷失方向。
 
 <AutoScreenshot name="actions/modal/overlaying-child" alt="Child confirmation modal overlaying a parent slide-over" version="5.x" />
 
-## Canceling parent actions when a modal is closed
+## 在关闭模态框时取消父级操作
 
-The `cancelParentActions()` method above only cancels parent actions when the child action is run. If the user closes the child's modal instead — by pressing Escape, clicking the backdrop, or using the close button — by default only that modal is closed, leaving any parent actions still mounted. To also cancel parent actions when the modal is closed, allowing the user to abandon a multi-step flow entirely rather than closing one modal at a time, use the `cancelParentActionsOnClose()` method:
+上述 `cancelParentActions()` 方法仅在子级操作执行时才会取消父级操作。如果用户转而关闭子级模态框（例如通过按下 Esc 键、点击背景遮罩或使用关闭按钮），默认情况下只会关闭该模态框，而父级操作仍会保持挂载状态。若要在关闭模态框时同时取消父级操作，从而允许用户彻底放弃多步骤流程（而非逐个关闭模态框），请使用 `cancelParentActionsOnClose()` 方法：
 
 ```php
 use Filament\Actions\Action;
@@ -906,9 +906,9 @@ Action::make('createPost')
     })
 ```
 
-Now, closing the `saveAsDraft` modal will also cancel the `createPost` action and close its modal.
+现在，关闭 `saveAsDraft` 模态框也会取消 `createPost` 动作并关闭其对应的模态框。
 
-Like `cancelParentActions()`, you can pass the name of a parent action to cancel back to a specific parent, including its children, rather than all of them:
+就像 `cancelParentActions()` 一样，你可以传入父级操作的名称，从而仅取消特定的父级操作（包括其子级操作），而不是取消所有操作：
 
 ```php
 use Filament\Actions\Action;
@@ -970,9 +970,9 @@ Action::make('updateAuthor')
     默认情况下，多次调用 `extraModalWindowAttributes()` 将会重写之前的属性。如果你想要合并属性，可以传递 `merge: true` 给该方法。
 </Aside>
 
-## Adding extra attributes to the modal overlay
+## 为模态框遮罩层添加额外属性
 
-You can pass extra HTML attributes to the modal overlay via the `extraModalOverlayAttributes()`. The attributes should be represented by an array, where the key is the attribute name and the value is the attribute value:
+通过 `extraModalOverlayAttributes()` 方法，你可以向模态框遮罩层传递额外的 HTML 属性。这些属性应以数组形式表示，其中键（key）为属性名称，值（value）为属性值：
 
 ```php
 use Filament\Actions\Action;
@@ -981,8 +981,8 @@ Action::make('updateAuthor')
     ->extraModalOverlayAttributes(['class' => 'update-author-overlay'])
 ```
 
-<UtilityInjection set="actions" version="5.x">As well as allowing a static value, the `extraModalOverlayAttributes()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="actions" version="5.x">除了允许静态值之外，`extraModalOverlayAttributes()` 方法还接受一个用于动态计算该值的函数。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
 <Aside variant="tip">
-    By default, calling `extraModalOverlayAttributes()` multiple times will overwrite the previous attributes. If you wish to merge the attributes instead, you can pass <code>merge: true</code> to the method.
+    默认情况下，多次调用 `extraModalOverlayAttributes()` 将覆盖之前的属性。如果你希望合并属性，可以将 <code>merge: true</code> 传递给该方法。
 </Aside>

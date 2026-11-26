@@ -444,7 +444,6 @@ TextColumn::make('description')
 
 使用 `description()` 方法，你可以在文本列的内容下方显示描述：
 
-
 ```php
 use Filament\Tables\Columns\TextColumn;
 
@@ -753,5 +752,5 @@ TextColumn::make('email')
 <UtilityInjection set="tableColumns" version="4.x">除了允许静态值之外，`copyable()`、`copyMessage()` 和 `copyMessageDuration()` 方法也可以接受函数来动态计算它们的值。你可以将多个 utility 作为参数注入到这些函数中。</UtilityInjection>
 
 <Aside variant="warning">
-    此特性只有在应用启用时有效。
+    此特性只有在应用启用 SSL 时有效。
 </Aside>

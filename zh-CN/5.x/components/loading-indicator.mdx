@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/12-components/03-loading-indicator.md"
-title: Loading indicator Blade component
+title: 加载指示器 Blade 组件
 ---
 
 import Aside from "@components/Aside.astro"
@@ -17,9 +17,9 @@ import AutoScreenshot from "@components/AutoScreenshot.astro"
 
 <AutoScreenshot name="components/loading-indicator/simple" alt="A loading indicator" version="5.x" />
 
-## Replacing the default loading indicator
+## 替换默认的加载指示器
 
-Filament renders the loading indicator through the `Filament\Support\Contracts\LoadingIndicator` contract, which is bound to `Filament\Support\View\DefaultLoadingIndicator` by default. You may replace it with your own implementation by binding a different class in a service provider:
+Filament 通过 `Filament\Support\Contracts\LoadingIndicator` 契约（Contract）来渲染加载指示器，该契约默认绑定到 `Filament\Support\View\DefaultLoadingIndicator`。你可以通过在服务提供者中绑定不同的类，将其替换为你自己的实现：
 
 ```php
 use App\Support\CustomLoadingIndicator;
@@ -31,7 +31,7 @@ public function register(): void
 }
 ```
 
-Your class must implement the `LoadingIndicator` contract, whose `toHtml()` method receives a `ComponentAttributeBag` and returns the indicator's HTML:
+你的类必须实现 `LoadingIndicator` 契约，该契约的 `toHtml()` 方法接收一个 `ComponentAttributeBag` 并返回该指示器的 HTML：
 
 ```php
 namespace App\Support;
@@ -52,8 +52,8 @@ class CustomLoadingIndicator implements LoadingIndicator
 }
 ```
 
-The attributes already contain the `fi-icon fi-loading-indicator` and size hook classes, so you can forward them directly to your root element.
+这些属性已经包含了 `fi-icon fi-loading-indicator` 和尺寸相关的 hook 类名，因此你可以直接将它们透传给根元素。
 
 <Aside variant="warning">
-    The resolved `LoadingIndicator` instance is cached for the lifetime of the PHP process. Under Laravel Octane, this means the binding is only resolved once when the worker boots and will not be re-resolved between requests. Register your binding in a service provider rather than rebinding it at runtime.
+    解析出的 `LoadingIndicator` 实例会在 PHP 进程的生命周期内被缓存。在使用 Laravel Octane 时，这意味着该绑定仅在 Worker 启动时解析一次，而不会在请求之间重新解析。请在服务提供者中注册绑定，而不是在运行时重新绑定。
 </Aside>

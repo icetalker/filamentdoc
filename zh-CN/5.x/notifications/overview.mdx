@@ -49,7 +49,7 @@ Notification::make()
 标题文本可以包含基本的、安全的 HTML 元素。要使用 Markdown 生成安全的 HTML，可以使用 [`Str::markdown()` 辅助函数](https://laravel.com/docs/strings#method-str-markdown): `title(Str::markdown('Saved **successfully**'))`
 
 <Aside variant="danger">
-    Filament's built-in HTML sanitizer permits inline `style` attributes in order to support rich text formatting features such as font colors, text highlighting, and image sizing. This means that CSS properties like `background: url(...)` or `position: fixed` will not be stripped from sanitized HTML. If your content comes from untrusted users, you should consider restricting the default configuration. See the [security documentation](../advanced/security#customizing-the-sanitizer) for details on how to customize the sanitizer.
+    Filament 内置的 HTML 净化器允许使用行内 `style` 属性，以支持字体颜色、文本高亮和图像尺寸调整等富文本格式功能。这意味着诸如 `background: url(...)` 或 `position: fixed` 之类的 CSS 属性不会在 HTML 清洗过程中被移除。如果的你内容来自不可信用户，建议考虑限制默认配置。有关如何自定义净化器的详细信息，请参阅[安全文档](../advanced/security#自定义净化器)。
 </Aside>
 
 或者使用 JavaScript：
@@ -311,7 +311,7 @@ new FilamentNotification()
 ```
 
 <Aside variant="danger">
-    If you are passing user-controlled data to the `url()` method, you should validate that the URL does not use a dangerous scheme such as `javascript:` or `data:`. Failing to do so could expose your application to XSS attacks. The simplest way to guard against this is to wrap the value in Filament's [`Str::sanitizeUrl()`](../advanced/security#validating-user-input) helper, which returns `null` for any URL that does not use `http`/`https` (or a relative path).
+    如果将用户控制的数据传递给 `url()` 方法，务必验证该 URL 未使用诸如 `javascript:` 或 `data:` 之类的危险协议。若不进行验证，可能会使应用程序面临 XSS 攻击风险。最简单的防范方法是使用 Filament 提供的 [`Str::sanitizeUrl()`](../advanced/security#验证用户输入) 辅助函数来处理该值；对于任何不使用 `http`/`https`（或相对路径）的 URL，该函数都会返回 `null`。
 </Aside>
 
 ### 通过通知 Action 调度 Livewire 事件

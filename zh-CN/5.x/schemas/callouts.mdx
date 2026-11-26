@@ -9,7 +9,7 @@ import UtilityInjection from "@components/UtilityInjection.astro"
 
 ## 简介
 
-Callouts are used to draw attention to important information or messages. They are often used for alerts, notices, or tips. You can create a callout using the `Callout` component:
+标注框（Callout）用于高亮显示重要信息或提示。它们常用于警示、通知或提示信息。你可以使用 `Callout` 组件来创建标注：
 
 ```php
 use Filament\Schemas\Components\Callout;
@@ -23,9 +23,9 @@ Callout::make('New version available')
 
 <AutoScreenshot name="schemas/layout/callout/simple" alt="Callout" version="5.x" />
 
-## Using status variants
+## 使用状态变体
 
-Callouts have built-in status variants that automatically set the appropriate icon, icon color, and background color. You can use the `danger()`, `info()`, `success()`, or `warning()` methods:
+标注框（Callout）内置了状态变体，可自动设置相应的图标、图标颜色及背景颜色。你可以使用 `danger()`、`info()`、`success()` 或 `warning()` 方法：
 
 ```php
 use Filament\Schemas\Components\Callout;
@@ -59,9 +59,9 @@ Callout::make('Changes saved')
     ->extraAttributes(['role' => 'status']) // Use `alert` instead of `status` for urgent messages
 ```
 
-## Removing the background color
+## 移除背景色
 
-By default, status callouts have a colored background. You can remove the background color while keeping the status icon and icon color by using `color(null)`:
+默认情况下，状态标注带有背景色。你可以使用 `color(null)` 移除背景色，同时保留状态图标及其颜色：
 
 ```php
 use Filament\Schemas\Components\Callout;
@@ -76,9 +76,9 @@ Callout::make('Scheduled maintenance')
 
 <AutoScreenshot name="schemas/layout/callout/without-background" alt="Callout without background" version="5.x" />
 
-## Adding a custom icon
+## 添加自定义图标
 
-You can add a custom [icon](../styling/icons) to the callout using the `icon()` method:
+你可以使用 `icon()` 方法为标注框添加自定义[图标](../styling/icons)：
 
 ```php
 use Filament\Schemas\Components\Callout;
@@ -91,9 +91,9 @@ Callout::make('Pro tip')
 
 <UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `icon()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-### Changing the icon color
+### 更改图标颜色
 
-You can change the icon color using the `iconColor()` method:
+你可以使用 `iconColor()` 方法更改图标颜色：
 
 ```php
 use Filament\Schemas\Components\Callout;
@@ -109,9 +109,9 @@ Callout::make('Pro tip')
 
 <AutoScreenshot name="schemas/layout/callout/custom-icon" alt="Callout with custom icon" version="5.x" />
 
-### Changing the icon size
+### 更改图标大小
 
-By default, the icon size is "large". You can change it to "small" or "medium" using the `iconSize()` method:
+默认情况下，图标大小为“大”（large）。你可以使用 `iconSize()` 方法将其更改为“小”（small）或“中”（medium）：
 
 ```php
 use Filament\Schemas\Components\Callout;
@@ -127,9 +127,9 @@ Callout::make('Quick note')
 
 <AutoScreenshot name="schemas/layout/callout/icon-size" alt="Callout with small icon" version="5.x" />
 
-## Using a custom background color
+## 使用自定义背景颜色
 
-You can set a custom background color using the `color()` method:
+你可以使用 `color()` 方法设置自定义背景颜色：
 
 ```php
 use Filament\Schemas\Components\Callout;
@@ -144,9 +144,9 @@ Callout::make('Pro tip')
 
 <AutoScreenshot name="schemas/layout/callout/custom-color" alt="Callout with custom color" version="5.x" />
 
-## Adding actions to the callout footer
+## 向标注框页脚添加 Action
 
-You can add [actions](../actions) to the callout footer using the `actions()` method:
+你可以使用 `actions()` 方法向标注框页脚添加[操作](../actions)：
 
 ```php
 use Filament\Actions\Action;
@@ -168,9 +168,9 @@ Callout::make('Your trial ends in 3 days')
 
 <AutoScreenshot name="schemas/layout/callout/actions" alt="Callout with actions" version="5.x" />
 
-### Changing the footer actions alignment
+### 更改页脚操作的对齐方式
 
-By default, actions are aligned to the start. You can change the alignment using the `footerActionsAlignment()` method:
+默认情况下，Action 对齐到起始位置。你可以使用 `footerActionsAlignment()` 方法来更改对齐方式：
 
 ```php
 use Filament\Actions\Action;
@@ -187,15 +187,15 @@ Callout::make('Updates available')
     ->footerActionsAlignment(Alignment::End)
 ```
 
-The available alignment options are `Alignment::Start`, `Alignment::Center`, `Alignment::End`, and `Alignment::Between`.
+可用的对齐选项有：`Alignment::Start`、`Alignment::Center`、`Alignment::End` 和 `Alignment::Between`。
 
 <UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `footerActionsAlignment()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
 <AutoScreenshot name="schemas/layout/callout/actions-aligned-end" alt="Callout with actions aligned to the end" version="5.x" />
 
-## Adding custom footer content
+## 添加自定义页脚内容
 
-You can add custom content to the footer using the `footer()` method. This accepts an array of schema components:
+你可以使用 `footer()` 方法向页脚添加自定义内容。该方法接受一个由 Schema 组件组成的数组：
 
 ```php
 use Filament\Actions\Action;
@@ -218,9 +218,9 @@ Callout::make('Backup complete')
 
 <AutoScreenshot name="schemas/layout/callout/footer" alt="Callout with custom footer content" version="5.x" />
 
-## Adding custom control content
+## 添加自定义控件内容
 
-You can add custom content to the controls (top-right corner) using the `controls()` method. This accepts an array of schema components:
+你可以使用 `controls()` 方法向控件区域（右上角）添加自定义内容。该方法接收一个 Schema 组件数组：
 
 ```php
 use Filament\Actions\Action;
@@ -239,9 +239,9 @@ Callout::make('Backup complete')
 
 <UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `controls()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-## Adding control actions to the callout
+## 为标注框添加控制操作
 
-You can add control [actions](../actions) to the top-right corner of the callout using the `controlActions()` method. For example, you could add a dismiss button that hides the callout for the duration of the user's session:
+你可以使用 `controlActions()` 方法在标注框的右上角添加控制[操作](../actions)。例如，你可以添加一个“关闭”按钮，用于在当前用户会话期间隐藏该标注：
 
 ```php
 use Filament\Actions\Action;

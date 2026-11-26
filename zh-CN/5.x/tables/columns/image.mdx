@@ -1,4 +1,5 @@
 ---
+sidebar_position: 4
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/tables/docs/02-columns/04-image.md"
 title: Image column
@@ -7,9 +8,9 @@ import AutoScreenshot from "@components/AutoScreenshot.astro"
 import Aside from "@components/Aside.astro"
 import UtilityInjection from "@components/UtilityInjection.astro"
 
-## Introduction
+## 简介
 
-Tables can render images, based on the path in the state of the column:
+表格中也可以基于列状态中的路径渲染图片：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -17,15 +18,15 @@ use Filament\Tables\Columns\ImageColumn;
 ImageColumn::make('avatar')
 ```
 
-In this case, the `avatar` state could contain `users/avatars/4281246003439.jpg`, which is relative to the root directory of the storage disk. The storage disk is defined in the [configuration file](../../introduction/installation#publishing-configuration), `local` by default. You can also set the `FILESYSTEM_DISK` environment variable to change this.
+此例中，`avatar` 状态值为 `users/avatars/4281246003439.jpg`，这是相对于存储磁盘根目录的路径。存储磁盘在[配置文件](../../introduction/installation#发布配置)中定义，默认为 `local`。你可以设置 `FILESYSTEM_DISK` 环境变量来修改它。
 
-Alternatively, the state could contain an absolute URL to an image, such as `https://example.com/images/avatar.jpg`.
+此外，该状态值也可以是图片的绝对 URL 路径，如 `https://example.com/images/avatar.jpg`。
 
 <AutoScreenshot name="tables/columns/image/simple" alt="Image column" version="5.x" />
 
-## Setting the alt text
+## 设置 alt 文本
 
-You should set descriptive alt text on your images so that screen reader users understand what each image shows. Use the `alt()` method:
+你应该为图片设置描述性的 alt 文本，以便屏幕阅读器用户能够理解每张图片展示的内容。请使用 `alt()` 方法：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -34,17 +35,17 @@ ImageColumn::make('avatar')
     ->alt('User avatar')
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `alt()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters, including the `$state` of the current image.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`alt()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中，包括当前图片的状态 `$state`。</UtilityInjection>
 
-If you do not set any alt text, the image is rendered with an empty `alt` attribute, which marks it as decorative for assistive technology.
+如果你未设置任何 alt 文本，该图像将以空的 `alt` 属性进行渲染，这向辅助阅读表明该图像属于装饰性内容。
 
 <Aside variant="warning">
-    When an image [links to a URL](overview#opening-urls), its alt text becomes the accessible name of the link. Always set meaningful `alt()` text on linked images, otherwise screen reader users will encounter a link with no name.
+    当图像[链接到某个 URL](overview#打开-url) 时，其 `alt` 文本将成为该链接的可访问名称。请务必为链接图像设置具有实际意义的 `alt` 文本，否则使用屏幕阅读器的用户将遇到一个没有名称的链接。
 </Aside>
 
-## Managing the image disk
+## 管理图片存储磁盘
 
-The default storage disk is defined in the [configuration file](../../introduction/installation#publishing-configuration), `local` by default. You can also set the `FILESYSTEM_DISK` environment variable to change this. If you want to deviate from the default disk, you may pass a custom disk name to the `disk()` method:
+默认存储磁盘在[配置文件](../../introduction/installation#发布配置)中定义，默认为 `local`。你也可以通过设置 `FILESYSTEM_DISK` 环境变量来更改此设置。如果你希望使用非默认磁盘，可以向 `disk()` 方法传入自定义的磁盘名称：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -53,11 +54,11 @@ ImageColumn::make('header_image')
     ->disk('s3')
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `disk()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`disk()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
-## Public images
+## 公共图片
 
-By default, Filament will generate temporary URLs to images in the filesystem, unless the [disk](#managing-the-image-disk) is set to `public`. If your images are stored in a public disk, you can set the `visibility()` to `public`:
+默认情况下，Filament 会为文件系统中的图片生成临时 URL，除非[存储磁盘](#管理图片存储磁盘)被设置为 `public`。如果图片存储在公共磁盘中，你可以将 `visibility()` 设置为 `public`：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -66,11 +67,11 @@ ImageColumn::make('header_image')
     ->visibility('public')
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `visibility()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`visibility()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
-## Customizing the size
+## 自定义大小
 
-You may customize the image size by passing a `imageWidth()` and `imageHeight()`, or both with `imageSize()`:
+你可以将图片宽高传入 `imageWidth()` 和 `imageHeight()` 中，或者将二者同时传入给 `imageSize()`，来自定义图片大小：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -87,11 +88,11 @@ ImageColumn::make('avatar')
 
 <AutoScreenshot name="tables/columns/image/size" alt="Image column with custom size" version="5.x" />
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static values, the `imageWidth()`, `imageHeight()` and `imageSize()` methods also accept functions to dynamically calculate them. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`imageWidth()`、`imageHeight()` 和 `imageSize()`  方法也可以接受函数来动态计算它们的值。你可以将多个 utility 作为参数注入到函数中。</UtilityInjection>
 
-### Square images
+## 方形图片
 
-You may display the image using a 1:1 aspect ratio:
+你可以使用 1:1 比例尺展示图片：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -103,7 +104,7 @@ ImageColumn::make('avatar')
 
 <AutoScreenshot name="tables/columns/image/square" alt="Square image column" version="5.x" />
 
-Optionally, you may pass a boolean value to control if the image should be square or not:
+此外，你也可以传入一个布尔值，控制图片是否为方形：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -113,11 +114,11 @@ ImageColumn::make('avatar')
     ->square(FeatureFlag::active())
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `square()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`square()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
-## Circular images
+## 圆形图片
 
-You may make the image fully rounded, which is useful for rendering avatars:
+你可以将图片设为圆形，这对渲染头像相当有用：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -129,7 +130,7 @@ ImageColumn::make('avatar')
 
 <AutoScreenshot name="tables/columns/image/circular" alt="Circular image column" version="5.x" />
 
-Optionally, you may pass a boolean value to control if the image should be circular or not:
+此外，你也可以传入一个布尔值，控制图片是否为圆形：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -139,11 +140,11 @@ ImageColumn::make('avatar')
     ->circular(FeatureFlag::active())
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `circular()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`circular()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
-## Adding a default image URL
+## 添加默认图片 URL
 
-You can display a placeholder image if one doesn't exist yet, by passing a URL to the `defaultImageUrl()` method:
+将一个 URL 传入到 `defaultImageUrl()` 方法中，你可以在图片还不存在时，展示占位符图片：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -152,11 +153,11 @@ ImageColumn::make('header_image')
     ->defaultImageUrl(url('storage/posts/header-images/default.jpg'))
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `defaultImageUrl()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`defaultImageUrl()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
-## Stacking images
+## 堆叠图片
 
-You may display multiple images as a stack of overlapping images by using `stacked()`:
+使用 `stacked()`，你可以将多张图像以相互重叠的堆叠形式显示：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -169,7 +170,7 @@ ImageColumn::make('colleagues.avatar')
 
 <AutoScreenshot name="tables/columns/image/stacked" alt="Stacked image column" version="5.x" />
 
-Optionally, you may pass a boolean value to control if the images should be stacked or not:
+此外，你也可以传入一个布尔值，控制图片是否堆叠展示：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -180,11 +181,11 @@ ImageColumn::make('colleagues.avatar')
     ->stacked(FeatureFlag::active())
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `stacked()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`stacked()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
-### Customizing the stacked ring width
+### 自定义堆叠环的宽度
 
-The default ring width is `3`, but you may customize it to be from `0` to `8`:
+默认环宽为 `3`，但你可以将其自定义为 `0` 到 `8` 之间的值：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -198,11 +199,11 @@ ImageColumn::make('colleagues.avatar')
 
 <AutoScreenshot name="tables/columns/image/stacked-ring" alt="Image column with stacked ring width" version="5.x" />
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `ring()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`ring()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
-### Customizing the stacked overlap
+### 自定义堆叠数
 
-The default overlap is `4`, but you may customize it to be from `0` to `8`:
+默认的堆叠数为 `4`，不过你可以使用 `0` 到 `8` 之间的数对其进行自定义：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -216,11 +217,11 @@ ImageColumn::make('colleagues.avatar')
 
 <AutoScreenshot name="tables/columns/image/stacked-overlap" alt="Image column with stacked overlap" version="5.x" />
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `overlap()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`overlap()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
-## Setting a limit
+## 设置限制
 
-You may limit the maximum number of images you want to display by passing `limit()`:
+使用 `limit()`，你可以限制要显示的图片数量最大值：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -232,13 +233,13 @@ ImageColumn::make('colleagues.avatar')
     ->limit(3)
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `limit()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`limit()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
 <AutoScreenshot name="tables/columns/image/limited" alt="Limited image column" version="5.x" />
 
-### Showing the remaining images count
+### 显示剩余图片数
 
-When you set a limit you may also display the count of remaining images by passing `limitedRemainingText()`.
+当设置限制时，你也可以传递 `limitedRemainingText()` 显示剩余的图片数量：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -253,7 +254,7 @@ ImageColumn::make('colleagues.avatar')
 
 <AutoScreenshot name="tables/columns/image/limited-remaining-text" alt="Limited image column with remaining text" version="5.x" />
 
-Optionally, you may pass a boolean value to control if the remaining text should be displayed or not:
+此外，你也可以传入一个布尔值，控制是否显示剩余数：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -266,11 +267,11 @@ ImageColumn::make('colleagues.avatar')
     ->limitedRemainingText(FeatureFlag::active())
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `limitedRemainingText()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`limitedRemainingText()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
-#### Customizing the limited remaining text size
+#### 自定义剩余文本大小
 
-By default, the size of the remaining text is `TextSize::Small`. You can customize this to be `TextSize::ExtraSmall`, `TextSize::Medium` or `TextSize::Large` using the `size` parameter:
+默认情况下，剩余文本的大小是 `TextSize::Small`。你可以使用 `size` 参数将其自定义为 `TextSize::ExtraSmall`、`TextSize::Medium` 或 `TextSize::Large`： 
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -284,11 +285,11 @@ ImageColumn::make('colleagues.avatar')
     ->limitedRemainingText(size: TextSize::Large)
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `limitedRemainingText()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`limitedRemainingText()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
-## Prevent file existence checks
+## 禁用文件存在性检查
 
-When the schema is loaded, it will automatically detect whether the images exist to prevent errors for missing files. This is all done on the backend. When using remote storage with many images, this can be time-consuming. You can use the `checkFileExistence(false)` method to disable this feature:
+加载 Schema 时，系统会自动检测图像是否存在，以避免因文件缺失而引发错误。此过程完全在后端执行。当使用包含大量图像的远程存储时，该过程可能会耗时较长。你可以使用 `checkFileExistence(false)` 方法来禁用此功能：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -297,11 +298,11 @@ ImageColumn::make('attachment')
     ->checkFileExistence(false)
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `checkFileExistence()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`checkFileExistence()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
-## Wrapping multiple images
+## 图像换行
 
-Images can be set to wrap if they can't fit on one line, by setting `wrap()`:
+如果图像无法在同一行内排列，可以通过设置 `wrap()` 让它们换行：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -313,12 +314,12 @@ ImageColumn::make('colleagues.avatar')
 ```
 
 <Aside variant="tip">
-    The "width" for wrapping is affected by the column label, so you may need to use a shorter or hidden label to wrap more tightly.
+    换行时的“宽度”会受到列标签的影响，因此你可能需要使用较短或隐藏的标签，以实现更紧凑的换行效果。
 </Aside>
 
-## Adding extra HTML attributes to the image
+## 添加额外的 HTML 属性到图片中
 
-You can pass extra HTML attributes to the `<img>` element via the `extraImgAttributes()` method. The attributes should be represented by an array, where the key is the attribute name and the value is the attribute value:
+通过 `extraImgAttributes()` 方法，你可以传递额外的 HTML 属性给 `<img>` 元素。这些属性以数组的形式表示，数组的键为属性名，数组值是属性值：
 
 ```php
 use Filament\Tables\Columns\ImageColumn;
@@ -330,6 +331,6 @@ ImageColumn::make('logo')
     ])
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `extraImgAttributes()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`extraImgAttributes()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
-By default, calling `extraImgAttributes()` multiple times will overwrite the previous attributes. If you wish to merge the attributes instead, you can pass `merge: true` to the method.
+默认情况下，多次调用 `extraImgAttributes()` 将会覆盖之前的属性设置。如果你想要合并属性，可以传入 `merge:true` 给该方法。

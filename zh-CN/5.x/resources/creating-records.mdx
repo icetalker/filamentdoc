@@ -213,9 +213,9 @@ class CreateUser extends CreateRecord
 
 此外，如果你在模态框 Action 中新建记录，请查阅 [Action 文档](../actions/create#lifecycle-hooks)。
 
-### Defining lifecycle hooks in traits
+### 在 Trait 中定义生命周期钩子
 
-To define a lifecycle hook in a trait, suffix the hook name with the trait's name. This follows the `boot{TraitName}()` convention used by Eloquent and the `mount{TraitName}()` convention used by Livewire, allowing reusable traits to hook into the page lifecycle without colliding with hooks defined on the page itself:
+要在 trait 中定义生命周期钩子，请在钩子名称后加上 trait 的名称。这遵循了 Eloquent 使用的 `boot{TraitName}()` 规范和 Livewire 使用的 `mount{TraitName}()` 约定，允许可重用的 trait 挂钩页面生命周期，而不与页面本身定义的钩子冲突：
 
 ```php
 use Filament\Resources\Pages\CreateRecord;
@@ -240,7 +240,7 @@ class CreateUser extends CreateRecord
 }
 ```
 
-The page's own hook is called first, followed by each trait hook. Hooks from traits used by other traits are also called. Trait hooks are called automatically, so you should not also call them from the page's own hook.
+页面首先调用自己的钩子，然后是每个 trait 钩子。其他 trait 所使用的钩子也会调用。Trait 钩子是自动调用的，所以你不应该也从页面自己的钩子调用它们。
 
 ## 中止创建过程
 

@@ -43,7 +43,7 @@ Select::make('status')
     ->native(false)
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`native()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`native()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 <AutoScreenshot name="forms/fields/select/javascript" alt="JavaScript select" version="5.x" />
 
@@ -71,7 +71,7 @@ Select::make('author_id')
     ->searchable(FeatureFlag::active())
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`searchable()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`searchable()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 <AutoScreenshot name="forms/fields/select/searchable" alt="Searchable select" version="5.x" />
 
@@ -98,7 +98,7 @@ Select::make('author_id')
     ->getOptionLabelUsing(fn ($value): ?string => User::find($value)?->name),
 ```
 
-`getOptionLabelUsing()` is crucial, since it provides Filament with the label of the selected option, so it doesn't need to execute a full search to find it. If an option is not valid, it should return `null`.
+`getOptionLabelUsing()` 至关重要，因为它为 Filament 提供了所选选项的标签，因此不需要执行完整的搜索来找到它。如果选项无效，则应返回 `null`。
 
 <UtilityInjection set="formFields" version="5.x" extras="Option value;;mixed;;$value;;[<code>getOptionLabelUsing()</code> only] The option value to retrieve the label for.||Option values;;array<mixed>;;$values;;[<code>getOptionLabelsUsing()</code> only] The option values to retrieve the labels for.||Search;;?string;;$search;;[<code>getSearchResultsUsing()</code> only] The current search input value, if the field is searchable.">你可以将各种 Utility 作为参数注入到这些函数中。</UtilityInjection>
 
@@ -115,7 +115,7 @@ Select::make('author_id')
     ->loadingMessage('Loading authors...')
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`loadingMessage()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`loadingMessage()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 ### 设置无搜索结果的消息
 
@@ -130,11 +130,11 @@ Select::make('author_id')
     ->noSearchResultsMessage('No authors found.')
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`noSearchResultsMessage()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`noSearchResultsMessage()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
-### Setting a custom no options message
+### 设置自定义的“无选项”提示信息
 
-When you're using a select or multi-select with `preload()` or dynamic options via `options()` closure, you may want to display a custom message when no options are available. You can do this using the `noOptionsMessage()` method:
+当你在使用带有 `preload()` 或通过 `options()` 闭包提供动态选项的单选（select）或多选（multi-select）组件时，如果没有任何可用选项，你可能希望显示一条自定义提示信息。你可以使用 `noOptionsMessage()` 方法来实现这一点：
 
 ```php
 use Filament\Forms\Components\Select;
@@ -146,7 +146,7 @@ Select::make('author_id')
     ->noOptionsMessage('No authors available.')
 ```
 
-<UtilityInjection set="formFields" version="5.x">As well as allowing a static value, the `noOptionsMessage()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`noOptionsMessage()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 ### 设置自定义搜索提示
 
@@ -161,7 +161,7 @@ Select::make('author_id')
     ->searchPrompt('Search authors by their name or email address')
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`searchPrompt()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`searchPrompt()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 ### 设置自定义搜索消息
 
@@ -176,7 +176,7 @@ Select::make('author_id')
     ->searchingMessage('Searching authors...')
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`searchingMessage()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`searchingMessage()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 ### 调整搜索抖动
 
@@ -193,7 +193,7 @@ Select::make('author_id')
 
 请不要将抖动调整太低，因为这会导致由于从服务器检索选项的网络请求数量太高而使 Select 变得缓慢且响应较差。
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`searchDebounce()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`searchDebounce()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 ## 多选
 
@@ -227,7 +227,7 @@ Select::make('technologies')
     ])
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`multiple()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`multiple()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 <AutoScreenshot name="forms/fields/select/multiple" alt="Multi-select" version="5.x" />
 
@@ -269,13 +269,13 @@ Select::make('technologies')
         ->all()),
 ```
 
-`getOptionLabelsUsing()` is crucial, since it provides Filament with the labels of already-selected options, so it doesn't need to execute a full search to find them. It is also used to [validate](#valid-options-validation-in-rule) that the options that the user has selected are valid. If an option is not valid, it should not be present in the array returned by `getOptionLabelsUsing()`.
+`getOptionLabelsUsing()` 方法至关重要，因为它向 Filament 提供了已选中选项的标签，从而避免了执行全量搜索来查找这些选项。此外，它还用于[验证](#有效选项验证-in-规则)用户所选选项的有效性；如果某个选项无效，则不应包含在 `getOptionLabelsUsing()` 返回的数组中。.
 
 <UtilityInjection set="formFields" version="5.x" extras="Option values;;array<mixed>;;$values;;[<code>getOptionLabelsUsing()</code> only] The option values to retrieve the labels for.">`getOptionLabelsUsing()` 方法可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
-### Reordering selected options
+### 重新排序选定选项
 
-The `reorderable()` method allows you to reorder the selected options in a multi-select:
+`reorderable()` 方法允许你对多选组件中选定的选项进行重新排序：
 
 ```php
 use Filament\Forms\Components\Select;
@@ -291,9 +291,9 @@ Select::make('technologies')
     ])
 ```
 
-This is useful when the order of the selected options matters.
+当所选选项的顺序很重要时，这非常有用。
 
-<UtilityInjection set="formFields" version="5.x">As well as allowing a static value, the `reorderable()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`reorderable()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 ## 选项分组
 
@@ -388,7 +388,7 @@ Select::make('author_id')
     ->preload(FeatureFlag::active())
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`preload()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`preload()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 ### 排除当前记录
 
@@ -489,7 +489,7 @@ Select::make('author_id')
     ]),
 ```
 
-<UtilityInjection set="formFields" version="5.x" extras="Schema;;Filament\Schemas\Schema;;$schema;;The schema object for the form in the modal.">除了允许静态值外，`createOptionForm()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x" extras="Schema;;Filament\Schemas\Schema;;$schema;;The schema object for the form in the modal.">除了允许静态值外，`createOptionForm()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 <AutoScreenshot name="forms/fields/select/create-option" alt="Select with create option button" version="5.x" />
 
@@ -534,7 +534,7 @@ Select::make('author_id')
     ]),
 ```
 
-<UtilityInjection set="formFields" version="5.x" extras="Schema;;Filament\Schemas\Schema;;$schema;;The schema object for the form in the modal.">除了允许静态值外，`editOptionForm()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x" extras="Schema;;Filament\Schemas\Schema;;$schema;;The schema object for the form in the modal.">除了允许静态值外，`editOptionForm()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 <AutoScreenshot name="forms/fields/select/edit-option" alt="Select with edit option button" version="5.x" />
 
@@ -623,7 +623,7 @@ MorphToSelect::make('commentable')
     Select 字段中许多方法同样可以用在 `MorphToSelect` 中，比如 `searchable()`、`preload()`、`native()`、`allowHtml()` 和 `optionsLimit()`。
 </Aside>
 
-#### Customizing the morph select fields
+#### 自定义多态关联的 Select 字段
 
 You may further customize the "key" select field for a specific morph type using the `modifyKeySelectUsing()` method:
 
@@ -755,11 +755,11 @@ Select::make('technology')
     ->allowHtml(FeatureFlag::active())
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`allowHtml()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`allowHtml()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
-## Wrap or truncate option labels
+## 选项标签换行或截断
 
-When using the JavaScript select, labels that exceed the width of the select element will wrap onto multiple lines by default. Alternatively, you may choose to truncate overflowing labels.
+使用 JavaScript Select 组件时，超出 Select 元素宽度的标签默认会换行显示。你也可以选择截断溢出的标签。
 
 ```php
 use Filament\Forms\Components\Select;
@@ -770,7 +770,7 @@ Select::make('truncate')
 
 <AutoScreenshot name="forms/fields/select/truncate-labels" alt="Select with truncated option labels" version="5.x" />
 
-<UtilityInjection set="formFields" version="5.x">As well as allowing a static value, the `wrapOptionLabels()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`wrapOptionLabels()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 ## 禁用占位符选择
 
@@ -789,7 +789,7 @@ Select::make('status')
     ->selectablePlaceholder(false)
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`selectablePlaceholder()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`selectablePlaceholder()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 ## 禁用指定选项
 
@@ -824,7 +824,7 @@ Select::make('domain')
     ->suffix('.com')
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`prefix()` 和 `suffix()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`prefix()` 和 `suffix()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 <AutoScreenshot name="forms/fields/select/affix" alt="Select with affixes" version="5.x" />
 
@@ -840,7 +840,7 @@ Select::make('domain')
     ->suffixIcon(Heroicon::GlobeAlt)
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`prefixIcon()` 和 `suffixIcon()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`prefixIcon()` 和 `suffixIcon()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 <AutoScreenshot name="forms/fields/select/suffix-icon" alt="Select with suffix icon" version="5.x" />
 
@@ -857,7 +857,7 @@ Select::make('domain')
     ->suffixIconColor('success')
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`prefixIconColor()` 和 `suffixIconColor()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`prefixIconColor()` 和 `suffixIconColor()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 ## 限制选项数量
 
@@ -874,7 +874,7 @@ Select::make('author_id')
 
 请确保不要将上限提得太高，因为这可能会因为浏览器内存占用太高而导致 Select 变慢且无响应。
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`optionsLimit()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`optionsLimit()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 ## 布尔值选项
 
@@ -952,7 +952,7 @@ class CategoriesTable
 }
 ```
 
-该类必须又一个 `configure()` 方法，它接受并返回 `Table` 对象。其类名必须传递给  `ModalTableSelect` 组件的 `tableConfiguration()` 方法：
+该类必须又一个 `configure()` 方法，它接受并返回 `Table` 对象。其类名必须传递给 `ModalTableSelect` 组件的 `tableConfiguration()` 方法：
 
 ```php
 use Filament\Forms\Components\ModalTableSelect;
@@ -979,7 +979,7 @@ ModalTableSelect::make('categories')
 
 <UtilityInjection set="formFields" version="5.x">`tableConfiguration()` 方法可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
-### Customizing the modal table select actions
+### 自定义模态框表格的选择操作
 
 你可以使用 [Action](../actions) 对象配置方法自定义“选择”按钮和模态框。将函数传递给 `selectAction()` 方法允许你修改 `$action` 对象，例如，更改按钮标签和模态框标题：
 
@@ -1000,7 +1000,7 @@ ModalTableSelect::make('category_id')
 
 <UtilityInjection set="formFields" version="5.x" extras="Action;;Filament\Actions\Action;;$action;;The action object to customize.">`selectAction()` 方法可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
-### Customizing the option labels in the modal table select
+### 自定义模态框表格 Select 的选项标签
 
 `getOptionLabelFromRecordUsing()` 方法可用于自定义每个选定选项的标签。如果你想要显示更具描述性的标签或将两列连接在一起，这将非常有用：
 
@@ -1013,7 +1013,7 @@ ModalTableSelect::make('category_id')
     ->getOptionLabelFromRecordUsing(fn (Category $record): string => "{$record->name} ({$record->slug})")
 ```
 
-By default, `multiple()` options are listed in a "badge" design, and singular options are listed in plain text. The `badge()` method can be used to define whether the option label should appear inside a badge:
+默认情况下，`multiple()` 选项以“徽章”（badge）样式显示，而单个选项则以纯文本形式显示。可以使用 `badge()` 方法来指定选项标签是否应显示在徽章内：
 
 ```php
 use Filament\Forms\Components\ModalTableSelect;
@@ -1030,7 +1030,7 @@ ModalTableSelect::make('categories')
     ->badge(false)
 ```
 
-The `badgeColor()` method can be used to set the badge [color](../styling/colors):
+`badgeColor()` 方法可用于设置徽标的[颜色](../styling/colors)：
 
 ```php
 use Filament\Forms\Components\ModalTableSelect;
@@ -1042,11 +1042,11 @@ ModalTableSelect::make('categories')
     ->badgeColor('success')
 ```
 
-<UtilityInjection set="formFields" version="5.x">As well as allowing a static value, the `badgeColor()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`badgeColor()` 方法也接受函数作为参数动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
-### Passing additional arguments to the table in a modal select
+### 向模态选择框中的表格传递额外参数
 
-You can pass arguments from your form to the table configuration class using the `tableArguments()` method. For example, this can be used to modify the table's query based on previously filled form fields:
+你可以使用 `tableArguments()` 方法，将参数从表单传递给表格配置类。例如，这可用于根据之前填写的表单字段来修改表格的查询：
 
 ```php
 use Filament\Actions\Action;
@@ -1065,9 +1065,9 @@ ModalTableSelect::make('products')
     })
 ```
 
-<UtilityInjection set="formFields" version="5.x">The `tableArguments()` method can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">`tableArguments()` 方法可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
-In your table configuration class, you can access these arguments using the `$table->getArguments()` method:
+在表格配置类中，你可以使用 `$table->getArguments()` 方法访问这些参数：
 
 ```php
 use Filament\Forms\Components\TableSelect\Livewire\TableSelectLivewireComponent;
@@ -1105,9 +1105,9 @@ class ProductsTable
 ```
 
 <Aside variant="danger">
-    Filtering the table's query using `modifyQueryUsing()` or `tableArguments()` is **presentational** — it only affects which records are displayed in the table for selection. It is **not** a security boundary: a user who tampers with the submitted form state can select a record that was excluded from the visible table, and it will still pass validation and be saved.
+    使用 `modifyQueryUsing()` 或 `tableArguments()` 对表格查询进行过滤，其作用仅限于**展示层面**——它只影响表格中显示哪些记录供用户选择。这**不**构成安全边界：如果用户篡改了提交的表单状态，仍可以选择那些在表格中不可见的记录，且该记录依然能通过验证并被保存。
 
-    To restrict which records may actually be selected and saved, scope the field's relationship query instead, using the `modifyQueryUsing` argument of the [`relationship()` method](#customizing-the-relationship-query). Filament validates submitted values against that query, so records outside it are rejected:
+    若要限制实际可被选择和保存的记录，应改为对该字段的关联查询设置作用域（scope），即使用 [`relationship()` 方法](#自定义关联查询) 中的 `modifyQueryUsing` 参数。Filament 会根据该查询对提交的值进行验证，从而拒绝查询范围之外的记录：
 
     ```php
     use Filament\Forms\Components\ModalTableSelect;
@@ -1128,17 +1128,17 @@ class ProductsTable
 
 除了[验证](validation)页面中列出的所有可用规则，有一些可以专门用于 Select 的规则。
 
-### Valid options validation (`in()` rule)
+### 有效选项验证 (`in()` 规则)
 
-The [`in()`](validation#in) rule ensures that users cannot select an option that is not in the list of options. This is an important rule for data integrity purposes, so Filament applies it by default to all select fields.
+[`in()`](validation#in) 规则确保用户无法选择不在选项列表中的选项。这是出于数据完整性目的的重要规则，因此 Filament 默认将其应用于所有选择字段。
 
 <Aside variant="warning">
-    Selected option validation is crucial, so we strongly suggest that you [write automated tests](../testing/testing-schemas#testing-form-validation) for your forms to ensure that the validation works as expected.
+    选定选项的验证非常重要，因此强烈建议为你的表单[编写自动化测试](../testing/testing-schemas#测试表单验证)，以确保验证逻辑按预期工作。
 </Aside>
 
-Since there are many ways for a select field to populate its options, and in many cases the options are not all loaded into the select by default and require searching to retrieve them, Filament uses the presence of a valid "option label" to determine whether the selected value exists. It also checks if that option is [disabled](#disabling-specific-options) or not.
+由于“Select”字段填充选项的方式多种多样，且在许多情况下选项并非默认全部加载（而是需要通过搜索来获取），Filament 会通过是否存在有效的“选项标签”来判断所选值是否存在。此外，它还会检查该选项是否处于[禁用状态](#禁用特定选项)。
 
-If you are using a custom search query to retrieve options, you should ensure that the `getOptionLabelUsing()` method is defined, so that Filament can validate the selected value against the available options:
+如果你使用自定义搜索查询来获取选项，请务必定义 `getOptionLabelUsing()` 方法，以便 Filament 能够根据可用选项验证所选值：
 
 ```php
 use Filament\Forms\Components\Select;
@@ -1153,9 +1153,9 @@ Select::make('author_id')
     ->getOptionLabelUsing(fn (string $value): ?string => Author::find($value)?->name),
 ```
 
-The `getOptionLabelUsing()` method should return `null` if the option is not valid, to allow Filament to determine that the selected value is not in the list of options. If the option is valid, it should return the label of the option.
+如果选项无效，`getOptionLabelUsing()` 方法应返回 `null`，以便 Filament 能够判断所选值不在选项列表中；如果选项有效，则应返回该选项的标签。
 
-If you are using a `multiple()` select or multi-select, you should define `getOptionLabelsUsing()` instead of `getOptionLabelUsing()`. `$values` will be passed into the callback instead of `$value`, and you should return a `$key => $value` array of labels and their corresponding values:
+如果使用的是 `multiple()` 选择框（多选），则应定义 `getOptionLabelsUsing()` 而不是 `getOptionLabelUsing()`。此时，回调函数接收的参数将是 `$values`（而非 `$value`），并且你需要返回一个包含标签及其对应值的 `$key => $value` 格式的数组：
 
 ```php
 use Filament\Forms\Components\Select;
@@ -1174,7 +1174,7 @@ Select::make('technologies')
         ->all()),
 ```
 
-If you are using the `relationship()` method, the `getOptionLabelUsing()` or `getOptionLabelsUsing()` methods will be automatically defined for you, so you don't need to worry about them.
+如果你使用了 `relationship()` 方法，系统会自动为你定义 `getOptionLabelUsing()` 或 `getOptionLabelsUsing()` 方法，因此你无需为此操心。
 
 ### 选中的选项数验证
 
@@ -1195,7 +1195,7 @@ Select::make('technologies')
     ->maxItems(3)
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`minItems()` 和 `maxItems()` 方法也接受通过函数来动态计算。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`minItems()` 和 `maxItems()` 方法也接受通过函数来动态计算其值。你可以将各种 Utility 作为参数注入到函数中。</UtilityInjection>
 
 ## 自定义 Select Action 对象
 

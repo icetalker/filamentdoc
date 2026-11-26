@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/06-navigation/01-overview.md"
-title: Overview
+title: 概述
 ---
 import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
@@ -126,7 +126,7 @@ protected static string | UnitEnum | null $navigationGroup = 'Settings';
 
 ### 在其他项目之下分组导航项
 
-You may group navigation items as children of other items by setting the `$navigationParentItem` property. You may reference the parent item either by its page or resource class, or by its label:
+你可以通过设置 `$navigationParentItem` 属性，将导航项归类为其他导航项的子项。你可以根据页面类、资源类或标签名称来引用父级导航项：
 
 ```php
 use App\Filament\Resources\Notifications\NotificationResource;
@@ -137,7 +137,7 @@ protected static ?string $navigationParentItem = NotificationResource::class;
 protected static string | UnitEnum | null $navigationGroup = 'Settings';
 ```
 
-Alternatively, you may reference the parent by its label:
+或者，你也可以通过标签来引用父级：
 
 ```php
 use UnitEnum;
@@ -147,7 +147,7 @@ protected static ?string $navigationParentItem = 'Notifications';
 protected static string | UnitEnum | null $navigationGroup = 'Settings';
 ```
 
-You may also use the `getNavigationParentItem()` method to determine the parent dynamically:
+你也可以使用 `getNavigationParentItem()` 方法动态确定父级：
 
 ```php
 use App\Filament\Resources\Notifications\NotificationResource;
@@ -158,7 +158,7 @@ public static function getNavigationParentItem(): ?string
 }
 ```
 
-Alternatively, you may return the parent's label:
+或者，你也可以返回父级标签：
 
 ```php
 public static function getNavigationParentItem(): ?string
@@ -578,7 +578,7 @@ public function panel(Panel $panel): Panel
 
 <AutoScreenshot name="panels/navigation/disabled-navigation" alt="Disabled navigation sidebar" version="5.x" />
 
-Alternatively, you may pass a closure that returns a boolean to decide dynamically. Returning `false` hides the navigation, while returning `true` renders the default auto-discovered navigation items. This is useful for flows such as onboarding or setup wizards where the navigation should only appear once the user has reached a particular state:
+或者，你也可以传入一个返回布尔值的闭包，以便进行动态判断。返回 `false` 会隐藏导航，而返回 `true` 则会渲染默认自动发现的导航项。这在引导流程或设置向导等场景中非常有用，因为在这些场景下，导航通常只需在用户达到特定状态后才显示：
 
 ```php
 use Filament\Panel;
@@ -606,9 +606,9 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-### Replacing the sidebar and topbar Livewire components
+### 替换侧边栏和顶部栏的 Livewire 组件
 
-You may completely replace the Livewire components that are used to render the sidebar and topbar, passing your own Livewire component class name into the `sidebarLivewireComponent()` or `topbarLivewireComponent()` method:
+你可以完全替换用于渲染侧边栏和顶部栏的 Livewire 组件，只需将你自己的 Livewire 组件类名传入 `sidebarLivewireComponent()` 或 `topbarLivewireComponent()` 方法即可：
 
 ```php
 use App\Livewire\Sidebar;

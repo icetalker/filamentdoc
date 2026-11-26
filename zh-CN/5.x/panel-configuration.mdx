@@ -225,11 +225,11 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-### Enabling SPA prefetching
+### 启用 SPA 预读取
 
-SPA prefetching enhances the user experience by automatically prefetching pages when users hover over links, making navigation feel even more responsive. This feature utilizes [Livewire's `wire:navigate.hover` functionality](https://livewire.laravel.com/docs/navigate#prefetching-links).
+SPA 预读取在用户悬停到链接上时，自动预读取页面来提升用户体验，使得导航更具有响应式。该特性使用了 [Livewire 的 `wire:navigate.hover` 功能](https://livewire.laravel.com/docs/navigate#prefetching-links)。
 
-To enable SPA mode with prefetching, you can pass the `hasPrefetching: true` parameter to the `spa()` method:
+要使用启用 SPA 预读取功能，你可用传入 `hasPrefetching: true` 参数到 `spa()` 方法中：
 
 ```php
 use Filament\Panel;
@@ -242,14 +242,14 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-When prefetching is enabled, all links within your panel will automatically include `wire:navigate.hover`, which prefetches the page content when users hover over the link. This works seamlessly with [URL exceptions](#disabling-spa-navigation-for-specific-urls) - any URLs excluded from SPA mode will also be excluded from prefetching.
+启用预读取后，面板内的所有链接都将自动包含 `wire:navigate.hover`，当用户悬停到链接上时，会预读取页面内容。这与 [URL 异常](#禁用特定-url-spa-导航)无缝衔接 —— SPA 模式排除的任何链接也在预读取中排除掉。
 
 <Aside variant="info">
-    Prefetching only works when SPA mode is enabled. If you disable SPA mode, prefetching will also be disabled automatically.
+    预读取只在 SPA 模式启用的情况下有效。如果你禁用了 SPA 模式，预读取也会自动禁用。
 </Aside>
 
 <Aside variant="warning">
-    Prefetching heavy pages can lead to increased bandwidth usage and server load, especially if users hover over many links in quick succession. Use this feature judiciously, particularly if your app has pages with large amounts of data or complex queries.
+    预读取大页面可能会导致带宽和服务器负载的加重，尤其是在用户快速连续悬停在多个链接上时。请谨慎使用此功能，特别是当应用包含大量数据或复杂查询的页面时。
 </Aside>
 
 ## 修改未保存警报
@@ -267,7 +267,7 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-Action modals with a disabled schema, such as the read-only `ViewAction` modal, do not trigger the alert. You may also [disable the alert for another action that cannot contain unsaved changes](actions/modals#disabling-the-unsaved-changes-alert) using the `unsavedChangesAlert(false)` method.
+带有禁用 Schema 的 Action 模态框，比如只读 `ViewAction` 模态框，不会触发警报。你也可以使用 `unsavedChangesAlert(false)` 方法[禁用针对其他无法包含未保存更改的操作的警告](actions/modals#disabling-the-unsaved-changes-alert)。
 
 ## 启用数据库事务
 
@@ -498,9 +498,9 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-You may also choose to hide a notification for a specific HTTP status code, such as `403`, by passing that status code to the `hiddenErrorNotification()` method. A hidden status code will still be caught by filament, but no notification will be shown.
+你也可以将状态码传给 `hiddenErrorNotification()` 方法，选择隐藏特定 HTTP 状态码(比如 `403`)的通知。隐藏的状态码仍然可以被 Filament 捕获，但不会显示通知。
 
-Alternatively, you can use the `disabledErrorNotification()` method to fall back to Livewire's built-in error handling for that status code. This is useful if you want to hook into the Livewire error handling system to customize the error handling behavior for a specific status code but maintain Filament's error notification system for everything else.
+或者，你也可以使用 `disabledErrorNotification()` 方法，回退到 Livewire 针对该状态码的内置错误处理。如果你想接入 Livewire 的错误处理系统，为特定状态码自定义错误处理行为，同时为其他所有情况保持 Filament 的错误通知系统，这将非常有用。
 
 ```php
 use Filament\Panel;
@@ -595,9 +595,9 @@ class Dashboard extends BaseDashboard
 }
 ```
 
-You may also choose to hide a notification for a specific HTTP status code, such as `403`, by passing that status code to the `hiddenErrorNotification()` method. A hidden status code will still be caught by filament, but no notification will be shown.
+你也可以选择通过将特定 HTTP 状态码（如 `403`）传递给 `hiddenErrorNotification()` 方法来隐藏该状态码的通知。隐藏的状态码仍会被filament捕获，但不会显示任何通知。
 
-Alternatively, you can use the `disabledErrorNotification()` method to fall back to Livewire's built-in error handling for that status code. This is useful if you want to hook into the Livewire error handling system to customize the error handling behavior for a specific status code but maintain Filament's error notification system for everything else.
+或者，你也可以使用 `disabledErrorNotification()` 方法，回退到 Livewire 针对该状态码的内置错误处理。如果你想接入 Livewire 的错误处理系统来为特定状态码自定义错误处理行为，但在其他情况下保持 Filament 的错误通知系统，这将非常有用。
 
 ```php
 use Filament\Pages\Dashboard as BaseDashboard;

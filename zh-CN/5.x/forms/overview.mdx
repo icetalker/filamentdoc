@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/forms/docs/01-overview.md"
-title: Overview
+title: 概述
 ---
 import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
@@ -11,11 +11,11 @@ import UtilityInjection from "@components/UtilityInjection.astro"
 
 <AutoScreenshot name="forms/overview" alt="Account settings form example" version="5.x" />
 
-Filament's forms package allows you to easily build dynamic forms in your app. It's used within other Filament packages to render forms within [panel resources](../resources), [action modals](../actions/modals), [table filters](../tables/filters), and more. Learning how to build forms is essential to learning how to use these Filament packages.
+Filament 的表单包让你能够轻松地在应用中构建动态表单。它被其他 Filament 包广泛使用，用于在[面板资源](../resources)、[Action 模态框](../actions/modals)、[表格过滤器](../tables/filters)等组件中渲染表单。掌握表单构建是学习使用这些 Filament 包的基础。
 
-This guide will walk you through the basics of building forms with Filament's form package. If you're planning to add a new form to your own Livewire component, you should [do that first](../components/form) and then come back. If you're adding a form to a [panel resource](../resources), or another Filament package, you're ready to go!
+本指南将带你了解使用 Filament 表单包构建表单的基础知识。如果你打算在自己的 Livewire 组件中添加新表单，请先[完成该步骤](../components/form)，然后再回到这里。如果你是要向[面板资源](../resources)或其他 Filament 包添加表单，那么现在就可以开始了！
 
-## Form fields
+## 表单字段
 
 表单字段类在 `Filament\Form\Components` 命名空间之下。它们位于组件的 Schema 数组中。Filament 自带多种类型的字段，适用于编辑不同类型的数据：
 
@@ -310,7 +310,7 @@ Toggle::make('is_admin')
 虽然，传递给 `hiddenJs()` 的代码非常类似于 PHP，但它其实是 JavaScript。Filament 为 JavaScript 提供了 `$get()` 实用函数，使之行为与 PHP 的等效函数非常相似，而无需依赖于字段的 `live()`。
 
 <Aside variant="danger">
-    Any JavaScript string passed to the `hiddenJs()` method will be executed in the browser, so you should never add user input directly into the string, as it could lead to cross-site scripting (XSS) vulnerabilities. User input from `$state` or `$get()` should never be evaluated as JavaScript code, but is safe to use as a string value, like in the example above.
+    传递给 `hiddenJs()` 方法的任何 JavaScript 字符串都会在浏览器中执行，因此切勿将用户输入直接包含在该字符串中，否则可能导致跨站脚本（XSS）漏洞。来自 `$state` 或 `$get()` 的用户输入不应被当作 JavaScript 代码执行，但可以安全地用作字符串值（如上例所示）。
 </Aside>
 
 `visibleJs()` 方法的用法也类似于 `hiddenJs()`，它用以控制字段是否为可见：
@@ -332,7 +332,7 @@ Toggle::make('is_admin')
 ```
 
 <Aside variant="danger">
-    Any JavaScript string passed to the `visibleJs()` method will be executed in the browser, so you should never add user input directly into the string, as it could lead to cross-site scripting (XSS) vulnerabilities. User input from `$state` or `$get()` should never be evaluated as JavaScript code, but is safe to use as a string value, like in the example above.
+    传递给 `visibleJs()` 方法的任何 JavaScript 字符串都会在浏览器中执行，因此切勿将用户输入直接包含在该字符串中，否则可能导致跨站脚本（XSS）漏洞。来自 `$state` 或 `$get()` 的用户输入不应被当作 JavaScript 代码执行，但可以安全地用作字符串值（如上例所示）。
 </Aside>
 
 <Aside variant="info">
@@ -641,7 +641,7 @@ TextInput::make('name')
 <AutoScreenshot name="forms/fields/below-content/action" alt="Form field with action below content" version="5.x" />
 
 <Aside variant="tip">
-    If you need a simple action that runs JavaScript without making a network request, you can use the [`actionJs()` method](../actions/overview#running-javascript-when-an-action-is-clicked). This is useful for simple interactions like updating form field values using `$get()` and `$set()`. Actions using `actionJs()` cannot open modals.
+    如果你需要一个无需发起网络请求即可执行 JavaScript 的简单操作，可以使用 [`actionJs()` 方法](../actions/overview#点击-action-时运行-javascript)。这适用于诸如使用 `$get()` 和 `$set()` 更新表单字段值之类的简单交互。使用 `actionJs()` 的操作无法打开模态框。
 </Aside>
 
 你也可以将内容数组传递给这些方法，将内容组合插入这些插槽中：
@@ -1037,9 +1037,9 @@ function (Get $get) {
     除非表单字段是[响应式的](#响应式式基础)，当字段值改变时，Schema 不会刷新，而只会在用户下一次交互发起请求到服务器时才会刷新。如果你需要字段值响应式变更，请使用 `live()`。
 </Aside>
 
-#### Type-safe retrieval of another field's state
+#### 类型安全地获取另一个字段的状态
 
-You may use a "typed" method on the `Get` utility to retrieve the state of another field in a type-safe manner:
+你可以使用 `Get` 工具上的“类型化”方法，以类型安全的方式获取另一个字段的状态：
 
 ```php
 use Filament\Schemas\Components\Utilities\Get;
@@ -1055,7 +1055,7 @@ $get->filled('email'); // Returns the result of the `filled()` helper for the fi
 $get->blank('email'); // Returns the result of the `blank()` helper for the field.
 ```
 
-Each method assumes that the field's state can't be `null`. To force a nullable return type, pass the `isNullable: true` argument:
+每种方法都假定该字段的状态不能为 `null`。若要强制指定可为 `null` 的返回类型，请传入 `isNullable: true` 参数：
 
 ```php
 use Filament\Schemas\Components\Utilities\Get;
@@ -1390,7 +1390,7 @@ TextInput::make('email')
 ```
 
 <Aside variant="danger">
-    Any JavaScript string passed to the `afterStateUpdatedJs()` method will be executed in the browser, so you should never add user input directly into the string, as it could lead to cross-site scripting (XSS) vulnerabilities. User input from `$state` or `$get()` should never be evaluated as JavaScript code, but is safe to use as a string value, like in the example above.
+    任何传递给 `afterStateUpdatedJs()` 方法的 JavaScript 字符串都会在浏览器中执行，因此切勿将用户输入直接包含在该字符串中，否则可能导致跨站脚本（XSS）漏洞。来自 `$state` 或 `$get()` 的用户输入绝不应被当作 JavaScript 代码执行，但可以像上述示例那样安全地用作字符串值。
 </Aside>
 
 ## 响应式表单手册
@@ -1735,12 +1735,11 @@ Group::make()
 
 本例中，客户名非必须的，而邮箱地址只有在 `name` 字段填写后才是必须的。`condition` 函数用以检测 `name` 字段是否已填写，如果填写了，该客户将被创建或更新。否则，客户将不会被创建，如果已经存在，则会被删除。
 
+### 在组件隐藏时保存关联数据
 
-### Saving relationship data when the component is hidden
+默认情况下，如果使用了 `relationship()` 的布局组件在表单提交时处于隐藏状态，Filament 会完全跳过它——既不会创建或更新关联记录，也不会改动任何现有记录。这通常正是我们想要的行为，因为隐藏的组件没有需要保存的状态。
 
-By default, if a layout component using `relationship()` is hidden when the form is submitted, Filament skips it entirely — the related record is not created or updated, and any existing record is left untouched. This is usually what you want, since hidden components have no state to save.
-
-If you need Filament to save the relationship even when the component is hidden — for example, when its field values are populated by [defaults](#setting-the-default-value-of-a-field) — call `saveRelationshipsWhenHidden()`:
+如果你需要在组件隐藏时仍让 Filament 保存关联数据（例如，当字段值是通过[默认值](#设置字段默认值)填充时），请调用 `saveRelationshipsWhenHidden()`：
 
 ```php
 use Filament\Forms\Components\TextInput;
@@ -1757,7 +1756,7 @@ Group::make()
 ```
 
 <Aside variant="warning">
-    Combining `saveRelationshipsWhenHidden()` with a `condition` that returns `false` while the component is hidden will cause any existing related record to be deleted when the form is submitted. If you only want to skip saving when the component is hidden, omit `saveRelationshipsWhenHidden()` and rely on the default behavior instead.
+    如果将 `saveRelationshipsWhenHidden()` 与一个在组件隐藏时返回 `false` 的 `condition` 结合使用，那么在提交表单时，任何现有的关联记录都会被删除。如果你只想在组件隐藏时跳过保存操作，请不要使用 `saveRelationshipsWhenHidden()`，而是采用默认行为。
 </Aside>
 
 ## 全局设置

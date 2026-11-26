@@ -1,7 +1,8 @@
 ---
+sidebar_position: 8
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/schemas/docs/08-primes.md"
-title: Prime components
+title: Prime 组件
 ---
 import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
@@ -291,9 +292,9 @@ Icon::make(Heroicon::ExclamationCircle)
 
 <AutoScreenshot name="primes/icon/color" alt="Icon in the danger color" version="5.x" />
 
-### Customizing the icon size
+### 自定义图标大小
 
-The default icon size is `IconSize::Medium`, but you may customize the size to be either `IconSize::ExtraSmall`, `IconSize::Small`, `IconSize::Large`, `IconSize::ExtraLarge` or `IconSize::TwoExtraLarge`:
+默认图标大小为 `IconSize::Medium`，但你可以将其自定义为 `IconSize::ExtraSmall`、`IconSize::Small`、`IconSize::Large`、`IconSize::ExtraLarge` 或 `IconSize::TwoExtraLarge`：
 
 ```php
 use Filament\Schemas\Components\Icon;
@@ -304,7 +305,7 @@ Icon::make(Heroicon::Star)
     ->size(IconSize::Large)
 ```
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `size()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`size()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
 <AutoScreenshot name="primes/icon/sizes" alt="Icons rendered at every available size for comparison" version="5.x" />
 

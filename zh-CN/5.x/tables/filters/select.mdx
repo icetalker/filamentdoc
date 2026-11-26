@@ -1,15 +1,15 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/tables/docs/03-filters/02-select.md"
-title: Select filters
+title: Select 过滤器
 ---
 import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
 import UtilityInjection from "@components/UtilityInjection.astro"
 
-## Introduction
+## 简介
 
-Often, you will want to use a [select field](../../forms/select) instead of a checkbox. This is especially true when you want to filter a column based on a set of pre-defined options that the user can choose from. To do this, you can create a filter using the `SelectFilter` class:
+通常，你可能希望使用 [Selcet 字段](../../forms/select)而非复选框。你希望用户可以根据一组预定义选项过滤列字段时，尤其如此。为此，你可以使用 `SelectFilter` 类创建一个过滤器：
 
 ```php
 use Filament\Tables\Filters\SelectFilter;
@@ -22,21 +22,21 @@ SelectFilter::make('status')
     ])
 ```
 
-The `options()` that are passed to the filter are the same as those that are passed to the [select field](../../forms/select).
+传递给过滤器的 `options()` 与传递给 [Select 字段](../../forms/select) 的 `options()` 相同。
 
 <AutoScreenshot name="tables/filters/select" alt="Table with select filter" version="5.x" />
 
-<UtilityInjection set="tableFilters" version="5.x">As well as allowing a static value, the `options()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableFilters" version="5.x">除了允许静态值之外，`options()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
 <Aside variant="danger">
-    `options()` is a UI affordance, not an authorization boundary. The list constrains what the dropdown displays, but the submitted value is not checked against it before the filter runs. A user tampering with the Livewire request can submit any value to the filter's state — `apply()` will pass it straight into `whereIn`/`where` on the query.
+    `options()` 仅是一种 UI 交互设计，而非授权边界。虽然该列表限制了下拉菜单的显示内容，但在执行筛选逻辑之前，系统并不会校验提交的值是否在列表中。如果用户篡改 Livewire 请求，便可向过滤器状态提交任意值——`apply()` 方法会将该值直接传递给查询构建器中的 `whereIn` 或 `where` 子句。 
 
-    If you are using `options()` to hide certain values from a group of users (for example, hiding `archived` from non-admins), scope the table query itself instead — for example with [`modifyQueryUsing()`](../../resources/listing-records#customizing-the-eloquent-query) or a global scope on the resource — so the restricted rows are never reachable regardless of what the filter submits.
+    如果你使用 `options()` 是为了向特定用户群组隐藏某些值（例如，对非管理员用户隐藏 `archived` 状态的记录），请转而通过限制表格查询本身来实现——例如使用 [`modifyQueryUsing()`](../../resources/listing-records#自定义-eloquent-查询) 或在资源上定义全局查询范围限定。这样，无论过滤器提交什么值，受限的记录都将无法被访问。
 </Aside>
 
-## Customizing the column used by a select filter
+## 自定义 Select 过滤器使用的列
 
-Select filters do not require a custom `query()` method. The column name used to scope the query is the name of the filter. To customize this, you may use the `attribute()` method:
+Select 过滤器无需自定义 `query()` 方法。用于限定查询范围的列名即为过滤器的名称。若要自定义该列名，可以使用 `attribute()` 方法：
 
 ```php
 use Filament\Tables\Filters\SelectFilter;
@@ -50,11 +50,11 @@ SelectFilter::make('status')
     ->attribute('status_id')
 ```
 
-<UtilityInjection set="tableFilters" version="5.x">As well as allowing a static value, the `attribute()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableFilters" version="5.x">除了允许静态值之外，`attribute()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
-## Multi-select filters
+## 多选 Select 过滤器
 
-These allow the user to [select multiple options](../../forms/select#multi-select) to apply the filter to their table. For example, a status filter may present the user with a few status options to pick from and filter the table using. When the user selects multiple options, the table will be filtered to show records that match any of the selected options. You can enable this behavior using the `multiple()` method:
+这将允许用户[选择多个选项](../../forms/select#多选)，将该过滤器应用到表格。比如，状态过滤器可能向用户展示一些状态选项供用户选取并供表格过滤使用。当用户选择多个选项时，表格会过滤显示匹配所选选项的记录。你可以使用 `multiple()` 方法启用该行为：
 
 ```php
 use Filament\Tables\Filters\SelectFilter;
@@ -70,9 +70,9 @@ SelectFilter::make('status')
 
 <AutoScreenshot name="tables/filters/multi-select" alt="Table with a multi-select filter" version="5.x" />
 
-## Relationship select filters
+## 关联 Select 过滤器
 
-Select filters are also able to automatically populate themselves based on a relationship. For example, if your table has a `author` relationship with a `name` column, you may use `relationship()` to filter the records belonging to an author:
+Select 过滤器也能够基于关联自动填充。比如，如果表有一个 `author` 关联，它有一个 `name` 字段，你可以使用 `relationship()` 过滤属于某个作者(author)的记录
 
 ```php
 use Filament\Tables\Filters\SelectFilter;
@@ -81,9 +81,9 @@ SelectFilter::make('author')
     ->relationship('author', 'name')
 ```
 
-### Preloading the select filter relationship options
+### 预加载 Select 过滤器关联选项
 
-If you'd like to populate the searchable options from the database when the page is loaded, instead of when the user searches, you can use the `preload()` method:
+如果你想在页面加载时填充可搜索选项，而不是在用户搜索时加载，你可以使用 `preload()` 方法：
 
 ```php
 use Filament\Tables\Filters\SelectFilter;
@@ -94,9 +94,9 @@ SelectFilter::make('author')
     ->preload()
 ```
 
-### Filtering empty relationships
+### 过滤空关联
 
-By default, upon selecting an option, all records that have an empty relationship will be excluded from the results. If you want to introduce an additional "None" option for the user to select, which will include all records that do not have a relationship, you can use the `hasEmptyOption()` argument of the `relationship()` method:
+默认情况下，选择某个选项后，所有关联为空的记录都会从结果中排除。如果你希望提供一个额外的“无”（None）选项供用户选择（选中该选项将包含所有无关联的记录），可以使用 `relationship()` 方法的 `hasEmptyOption()` 参数：
 
 ```php
 use Filament\Tables\Filters\SelectFilter;
@@ -105,7 +105,7 @@ SelectFilter::make('author')
     ->relationship('author', 'name', hasEmptyOption: true)
 ```
 
-You can rename the "None" option using the `emptyRelationshipOptionLabel()` method:
+你可以使用 `emptyRelationshipOptionLabel()` 方法重命名 "None" 选项：
 
 ```php
 use Filament\Tables\Filters\SelectFilter;
@@ -115,9 +115,9 @@ SelectFilter::make('author')
     ->emptyRelationshipOptionLabel('No author')
 ```
 
-### Customizing the select filter relationship query
+### 自定义 Select 过滤器的关联查询
 
-You may customize the database query that retrieves options using the third parameter of the `relationship()` method:
+使用 `relationship()` 方法的第三个参数，你可以自定义用于检索选项的数据库查询：
 
 ```php
 use Filament\Tables\Filters\SelectFilter;
@@ -127,9 +127,9 @@ SelectFilter::make('author')
     ->relationship('author', 'name', fn (Builder $query) => $query->withTrashed())
 ```
 
-### Searching select filter options
+### 搜索 Select 过滤器的选项
 
-You may enable a search input to allow easier access to many options, using the `searchable()` method:
+使用 `searchable()` 方法，你可以启用搜索输入框，以便更轻松地访问众多选项：
 
 ```php
 use Filament\Tables\Filters\SelectFilter;
@@ -139,9 +139,9 @@ SelectFilter::make('author')
     ->searchable()
 ```
 
-## Disable placeholder selection
+## 禁用占位符选择
 
-You can remove the placeholder (null option), which disables the filter so all options are applied, using the `selectablePlaceholder()` method:
+使用 `selectablePlaceholder()` 方法，你可以移除占位符(空值选项)，从而禁用过滤器，使所有选项均生效：
 
 ```php
 use Filament\Tables\Filters\SelectFilter;
@@ -156,9 +156,9 @@ SelectFilter::make('status')
     ->selectablePlaceholder(false)
 ```
 
-## Applying select filters by default
+## 默认应用 Select 过滤器
 
-You may set a select filter to be enabled by default, using the `default()` method. If using a single select filter, the `default()` method accepts a single option value. If using a `multiple()` select filter, the `default()` method accepts an array of option values:
+使用 `default()` 方法，你可以将 Select 过滤器设置为默认启用。如果使用单选 Select 过滤器，`default()` 方法接受一个单一选项值。如果使用 `multiple()` 多选 Select 过滤器，`default()` 方法接受一个选项值数组：
 
 ```php
 use Filament\Tables\Filters\SelectFilter;
@@ -181,5 +181,4 @@ SelectFilter::make('status')
     ->default(['draft', 'reviewing'])
 ```
 
-<UtilityInjection set="tableFilters" version="5.x">As well as allowing a static value, the `default()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
-
+<UtilityInjection set="tableFilters" version="5.x">除了允许静态值之外，`default()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>

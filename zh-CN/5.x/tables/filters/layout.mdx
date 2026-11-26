@@ -1,13 +1,13 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/tables/docs/03-filters/06-layout.md"
-title: Filter layout
+title: 过滤器布局
 ---
 import AutoScreenshot from "@components/AutoScreenshot.astro"
 
-## Positioning filters into grid columns
+## 将过滤器定位到网格列中
 
-To change the number of columns that filters may occupy, you may use the `filtersFormColumns()` method:
+要修改过滤器占用的列数，你可以使用 `filtersFormColumns()` 方法
 
 ```php
 use Filament\Tables\Table;
@@ -24,9 +24,9 @@ public function table(Table $table): Table
 
 <AutoScreenshot name="tables/filters/grid-columns" alt="Table with filters in grid columns" version="5.x" />
 
-## Controlling the width of the filters dropdown
+## 控制过滤器下拉菜单的宽度
 
-To customize the dropdown width, you may use the `filtersFormWidth()` method, and specify a width - `ExtraSmall`, `Small`, `Medium`, `Large`, `ExtraLarge`, `TwoExtraLarge`, `ThreeExtraLarge`, `FourExtraLarge`, `FiveExtraLarge`, `SixExtraLarge` or `SevenExtraLarge`. By default, the width is `ExtraSmall`:
+要自定义下拉菜单的宽度，你可以使用 `filtersFormWidth()` 方法，并指定一个宽度 - `ExtraSmall`、`Small`、`Medium`、`Large`、`ExtraLarge`、`TwoExtraLarge`、`ThreeExtraLarge`、`FourExtraLarge`、`FiveExtraLarge`、`SixExtraLarge` 或者 `SevenExtraLarge`。默认宽度是 `ExtraSmall`：
 
 ```php
 use Filament\Support\Enums\Width;
@@ -42,9 +42,9 @@ public function table(Table $table): Table
 }
 ```
 
-## Controlling the maximum height of the filters dropdown
+## 控制过滤器下拉菜单的最大高度
 
-To add a maximum height to the filters' dropdown content, so that they scroll, you may use the `filtersFormMaxHeight()` method, passing a [CSS length](https://developer.mozilla.org/en-US/docs/Web/CSS/length):
+使用 `filtersFormMaxHeight()` 方法，并传入一个 [CSS 长度](https://developer.mozilla.org/en-US/docs/Web/CSS/length)，可以为过滤器下拉菜单内容添加最大高度，使之在内容溢出时滚动：
 
 ```php
 use Filament\Tables\Table;
@@ -59,9 +59,9 @@ public function table(Table $table): Table
 }
 ```
 
-## Displaying filters in a modal
+## 在模态框中显示过滤器
 
-To render the filters in a modal instead of in a dropdown, you may use:
+要在模态框中显示过滤器，替换原来的下拉方式，你可以：
 
 ```php
 use Filament\Tables\Enums\FiltersLayout;
@@ -78,11 +78,11 @@ public function table(Table $table): Table
 
 <AutoScreenshot name="tables/filters/modal" alt="Table with filters in a modal" version="5.x" />
 
-You may use the [trigger action API](overview#customizing-the-filters-trigger-action) to [customize the modal](../../actions/modals), including [using a `slideOver()`](../../actions/modals#using-a-slide-over-instead-of-a-modal).
+你可以使用[触发 Action API](overview#自定义过滤器触发-action) 来[自定义模态框](../actions/modals)，也可以[使用 `slideOver()`](../actions/modals#使用-slideover-替代模态框)。
 
-## Displaying filters above the table content
+## 在表格内容上方显示过滤器
 
-To render the filters above the table content instead of in a dropdown, you may use:
+要在表格内容上方渲染过滤器，而非使用下拉菜单，你可以这样使用：
 
 ```php
 use Filament\Tables\Enums\FiltersLayout;
@@ -99,9 +99,9 @@ public function table(Table $table): Table
 
 <AutoScreenshot name="tables/filters/above-content" alt="Table with filters above content" version="5.x" />
 
-### Allowing filters above the table content to be collapsed
+### 允许表格内容上方的过滤器折叠
 
-To allow the filters above the table content to be collapsed, you may use:
+要使表格内容上方的过滤器折叠，你可以这样使用：
 
 ```php
 use Filament\Tables\Enums\FiltersLayout;
@@ -117,9 +117,9 @@ public function table(Table $table): Table
 
 <AutoScreenshot name="tables/filters/above-content-collapsible" alt="Table with collapsible filters above content" version="5.x" />
 
-## Displaying filters below the table content
+## 在表格内容下方显示过滤器
 
-To render the filters below the table content instead of in a dropdown, you may use:
+要在表格内容下方渲染过滤器，而非使用下拉菜单渲染，你可以这样使用：
 
 ```php
 use Filament\Tables\Enums\FiltersLayout;
@@ -136,9 +136,9 @@ public function table(Table $table): Table
 
 <AutoScreenshot name="tables/filters/below-content" alt="Table with filters below content" version="5.x" />
 
-## Displaying filters to the left or right of the table content
+## 在表格内容左侧或右侧显示过滤器
 
-To render the filters to the left (before) or right (after) of the table content instead of in a dropdown, you may use:
+若要将过滤器渲染在表格内容的左侧（前方）或右侧（后方），而不是放在下拉菜单中，可以使用：
 
 ```php
 use Filament\Tables\Enums\FiltersLayout;
@@ -157,9 +157,9 @@ public function table(Table $table): Table
 
 <AutoScreenshot name="tables/filters/after-content" alt="Table with filters after content" version="5.x" />
 
-### Allowing filters to be collapsible when displayed to the left or right of the table content
+### 允许过滤器在显示于表格内容左侧或右侧时可折叠
 
-To allow the filters to be collapsible when displayed to the left or right of the table content, you may use:
+若要允许过滤器在显示于表格内容左侧或右侧时可折叠，你可以使用：
 
 ```php
 use Filament\Tables\Enums\FiltersLayout;
@@ -174,9 +174,9 @@ public function table(Table $table): Table
 }
 ```
 
-## Hiding the filter indicators
+## 隐藏过滤器指示器
 
-To hide the active filters indicators above the table, you may use `hiddenFilterIndicators()`:
+可以使用 `hiddenFilterIndicators()` 将表格上方的激活过滤器指示器隐藏：
 
 ```php
 use Filament\Tables\Table;
@@ -191,9 +191,9 @@ public function table(Table $table): Table
 }
 ```
 
-## Customizing the filter form schema
+## 自定义过滤器表单 Schema
 
-You may customize the [form schema](../../schemas/layouts) of the entire filter form at once, in order to rearrange filters into your desired layout, and use any of the [layout components](../../schemas/layouts) available to forms. To do this, use the `filterFormSchema()` method, passing a closure function that receives the array of defined `$filters` that you can insert:
+你可以一次性自定义整个过滤器的 [表单 Schema](../../forms/layout)，以便将过滤器重新组织到所需的布局中，并使用表单可用的任何[布局组件](.././schemas/layout)。为此，请使用 `filterFormSchema()` 方法，传递一个闭包函数，该函数接收可插入的已定义 `$filters` 数组：
 
 ```php
 use Filament\Schemas\Components\Section;
@@ -223,13 +223,13 @@ public function table(Table $table): Table
 }
 ```
 
-In this example, we have put two of the filters inside a [section](../../schemas/sections) component, and used the `columns()` method to specify that the section should have two columns. We have also used the `columnSpanFull()` method to specify that the section should span the full width of the filter form, which is also 2 columns wide. We have inserted each filter into the form schema by using the filter's name as the key in the `$filters` array.
+本例中，我们在 [Section](../../schemas/sections) 组件内放置了两个过滤器，并且使用 `columns()` 方法指定该 Section 有两列。同时，我们使用 `columnSpanFull()` 方法指定该 Section 占用过滤器表单的全宽，即 2 列宽。在 `$filters` 数组中使用过滤器名称作为键名，我们将每个过滤器插入到表单 Schema 中。
 
 <AutoScreenshot name="tables/filters/custom-form-schema" alt="Table with custom filter form schema" version="5.x" />
 
-## Displaying the reset action in the footer
+## 在 Footer 显示重置操作
 
-By default, the reset action appears in the header of the filters form. You may move it to the footer, next to the apply action, using the `filtersResetActionPosition()` method:
+默认情况下，重置操作显示在过滤器表单的页眉（Header）处。你可以使用 `filtersResetActionPosition()` 方法将其移动到页脚，放置在“应用”操作旁边：
 
 ```php
 use Filament\Tables\Enums\FiltersResetActionPosition;

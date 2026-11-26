@@ -1,13 +1,15 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/tables/docs/03-filters/03-ternary.md"
-title: Ternary filters
+title: 三元过滤器
 ---
 import AutoScreenshot from "@components/AutoScreenshot.astro"
 
 ## Introduction
 
-Ternary filters allow you to easily create a select filter which has three states - usually true, false and blank. To filter a column named `is_featured` to be `true` or `false`, you may use the ternary filter:
+## 简介
+
+三元过滤器(TernaryFilter)允许你创建一个拥有三个状态(通常为 true、false 及空值)的 [Select 过滤器]。要将名为 `is_admin` 的字段使用 `true` 或 `false` 进行过滤，你可以使用三元过滤器：
 
 ```php
 use Filament\Tables\Filters\TernaryFilter;
@@ -17,9 +19,9 @@ TernaryFilter::make('is_featured')
 
 <AutoScreenshot name="tables/filters/ternary" alt="Ternary filter" version="5.x" />
 
-## Using a ternary filter with a nullable column
+## 对可为空（nullable）的列使用三元过滤器
 
-Another common pattern is to use a nullable column. For example, when filtering verified and unverified users using the `email_verified_at` column, unverified users have a null timestamp in this column. To apply that logic, you may use the `nullable()` method:
+另一种常见模式是使用可为空（nullable）的列。例如，当使用 `email_verified_at` 列筛选已验证和未验证用户时，未验证用户在该列中的时间戳为 `null`。若要应用此逻辑，可以使用 `nullable()` 方法：
 
 ```php
 use Filament\Tables\Filters\TernaryFilter;
@@ -28,9 +30,9 @@ TernaryFilter::make('email_verified_at')
     ->nullable()
 ```
 
-## Customizing the column used by a ternary filter
+## 自定义三元过滤器使用的列字段
 
-The column name used to scope the query is the name of the filter. To customize this, you may use the `attribute()` method:
+用于设置查询范围的字段名是过滤器的名称。要自定义字段名，你可以使用 `attribute()` 方法：
 
 ```php
 use Filament\Tables\Filters\TernaryFilter;
@@ -40,9 +42,9 @@ TernaryFilter::make('verified')
     ->attribute('status_id')
 ```
 
-## Customizing the ternary filter option labels
+## 自定义三元过滤器选项标签
 
-You may customize the labels used for each state of the ternary filter. The true option label can be customized using the `trueLabel()` method. The false option label can be customized using the `falseLabel()` method. The blank (default) option label can be customized using the `placeholder()` method:
+你可以自定义三元过滤器每个状态对应的标签。true 选项的标签可以使用 `trueLabel()` 方法自定义。false 选项可以使用 `falseLabel()` 方法自定义。空值(默认)选项的标签可以使用 `placeholder()` 方法自定义：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -56,9 +58,9 @@ TernaryFilter::make('email_verified_at')
     ->falseLabel('Not verified users')
 ```
 
-## Customizing how a ternary filter modifies the query
+## 自定义三元过滤器修改查询的方式
 
-You may customize how the query changes for each state of the ternary filter, use the `queries()` method:
+使用 `queries()` 方法，你可以自定义三元过滤器在每个状态下如何修改查询：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -76,9 +78,9 @@ TernaryFilter::make('email_verified_at')
     )
 ```
 
-## Filtering soft-deletable records
+## 过滤可软删除的记录
 
-The `TrashedFilter` can be used to filter soft-deleted records. It is a type of ternary filter that is built-in to Filament. You can use it like so:
+`TrashedFilter` 用于过滤可软删除的记录。它是一种 Filament 内置的三元过滤器。你可以这样使用：
 
 ```php
 use Filament\Tables\Filters\TrashedFilter;

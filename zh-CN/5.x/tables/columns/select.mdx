@@ -7,11 +7,11 @@ import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
 import UtilityInjection from "@components/UtilityInjection.astro"
 
-## Introduction
+## 简介
 
-The select column allows you to render a select field inside the table, which can be used to update that database record without needing to open a new page or a modal.
+下拉列表列(SelectColumn)允许你在表格内渲染下拉列表(Select)，可用于在不打开新页面或模态框的情况下更新数据库记录：
 
-You must pass options to the column:
+你必须将选项传入到列中：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -26,9 +26,9 @@ SelectColumn::make('status')
 
 <AutoScreenshot name="tables/columns/select/simple" alt="Select column" version="5.x" />
 
-## Enabling the JavaScript select
+## 启用 JavaScript 下拉列表
 
-By default, Filament uses the native HTML5 select. You may enable a more customizable JavaScript select using the `native(false)` method:
+默认情况下，Filament 使用原生 HTML5 Select 下拉列表。你可以使用 `native(false)` 方法启用更可定制的 JavaScript Select：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -46,9 +46,9 @@ SelectColumn::make('status')
 
 <AutoScreenshot name="tables/columns/select/javascript" alt="Table with JavaScript select column" version="5.x" />
 
-## Searching options
+## 搜索选项
 
-You may enable a search input to allow easier access to many options, using the `searchableOptions()` method:
+使用 `searchableOptions()` 方法，你可以启用搜索输入框，以便更轻松地访问众多选项：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -59,7 +59,7 @@ SelectColumn::make('author_id')
     ->searchableOptions()
 ```
 
-Optionally, you may pass a boolean value to control if the input should be searchable or not:
+此外，你也可以传入一个布尔值，控制输入是否可搜索：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -72,15 +72,15 @@ SelectColumn::make('author_id')
 
 <UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `searchableOptions()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-### Returning custom search results
+### 返回自定义搜索结果
 
-If you have lots of options and want to populate them based on a database search or other external data source, you can use the `getOptionsSearchResultsUsing()` and `getOptionLabelUsing()` methods instead of `options()`.
+如果你有大量选项，并希望根据数据库搜索或其他外部数据源来填充这些选项，可以使用 `getOptionsSearchResultsUsing()` 和 `getOptionLabelUsing()` 方法，而不是 `options()` 方法。
 
-The `getOptionsSearchResultsUsing()` method accepts a callback that returns search results in `$key => $value` format. The current user's search is available as `$search`, and you should use that to filter your results.
+`getOptionsSearchResultsUsing()` 方法接受一个回调函数，该函数需返回 `$key => $value` 格式的搜索结果。当前用户的搜索内容可通过 `$search` 变量获取，你应该利用它来筛选结果。
 
-The `getOptionLabelUsing()` method accepts a callback that transforms the selected option `$value` into a label. This is used when the form is first loaded when the user has not made a search yet. Otherwise, the label used to display the currently selected option would not be available.
+`getOptionLabelUsing()` 方法接受一个回调函数，用于将选定选项的 `$value` 转换为对应的标签。当表单首次加载且用户尚未进行搜索时，会用到此方法；否则，将无法显示当前选中选项的标签。
 
-Both `getOptionsSearchResultsUsing()` and `getOptionLabelUsing()` must be used on the select if you want to provide custom search results:
+若要提供自定义搜索结果，必须同时在选择框（select）上使用 `getOptionsSearchResultsUsing()` 和 `getOptionLabelUsing()` 方法：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -95,13 +95,13 @@ SelectColumn::make('author_id')
     ->getOptionLabelUsing(fn ($value): ?string => User::find($value)?->name),
 ```
 
-`getOptionLabelUsing()` is crucial, since it provides Filament with the label of the selected option, so it doesn't need to execute a full search to find it. If an option is not valid, it should return `null`.
+`getOptionLabelUsing()` 至关重要，因为它为 Filament 提供了所选选项的标签，从而避免了执行完整搜索来查找该选项。如果选项无效，则应返回 `null`。
 
 <UtilityInjection set="tableColumns" version="5.x" extras="Option value;;mixed;;$value;;The option value to retrieve the label for.||Search;;?string;;$search;;[<code>getOptionsSearchResultsUsing()</code> only] The current search input value, if the field is searchable.">You can inject various utilities into these functions as parameters.</UtilityInjection>
 
-### Setting a custom loading message
+### 设置自定义加载提示信息
 
-When you're using a searchable select or multi-select, you may want to display a custom message while the options are loading. You can do this using the `optionsLoadingMessage()` method:
+在使用可搜索的单选或多选组件时，你可能希望在加载选项期间显示自定义提示信息。你可以使用 `optionsLoadingMessage()` 方法来实现这一点：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -114,9 +114,9 @@ SelectColumn::make('author_id')
 
 <UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `optionsLoadingMessage()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-### Setting a custom no search results message
+### 设置自定义的“无搜索结果”提示信息
 
-When you're using a searchable select or multi-select, you may want to display a custom message when no search results are found. You can do this using the `noOptionsSearchResultsMessage()` method:
+在使用可搜索的单选或多选组件时，如果未找到搜索结果，你可能希望显示一条自定义提示信息。你可以使用 `noOptionsSearchResultsMessage()` 方法来实现这一点：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -129,9 +129,9 @@ SelectColumn::make('author_id')
 
 <UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `noOptionsSearchResultsMessage()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-### Setting a custom search prompt
+### 设置自定义搜索提示语
 
-When you're using a searchable select or multi-select, you may want to display a custom message when the user has not yet entered a search term. You can do this using the `optionsSearchPrompt()` method:
+在使用可搜索的单选或多选组件时，你可能希望在用户尚未输入搜索关键词时显示一条自定义提示信息。你可以通过 `optionsSearchPrompt()` 方法来实现这一点：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -144,9 +144,9 @@ SelectColumn::make('author_id')
 
 <UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `optionsSearchPrompt()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-### Setting a custom searching message
+### 设置自定义搜索消息
 
-When you're using a searchable select or multi-select, you may want to display a custom message while the search results are being loaded. You can do this using the `optionsSearchingMessage()` method:
+当使用可搜索单选或多选时，你可能希望在加载搜索结果时显示自定义消息。你可以使用 `optionsSearchingMessage()` 方法来执行此操作：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -159,9 +159,9 @@ SelectColumn::make('author_id')
 
 <UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `optionsSearchingMessage()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-### Tweaking the search debounce
+### 调整搜索防抖设置
 
-By default, Filament will wait 1000 milliseconds (1 second) before searching for options when the user types in a searchable select or multi-select. It will also wait 1000 milliseconds between searches, if the user is continuously typing into the search input. You can change this using the `optionsSearchDebounce()` method:
+默认情况下，当用户在支持搜索的单选或多选组件中输入内容时，Filament 会在执行搜索前等待 1000 毫秒（1 秒）。如果用户持续在搜索框中输入，两次搜索之间也会有 1000 毫秒的等待间隔。你可以使用 `optionsSearchDebounce()` 方法来修改这一设置：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -172,13 +172,13 @@ SelectColumn::make('author_id')
     ->optionsSearchDebounce(500)
 ```
 
-Ensure that you are not lowering the debounce too much, as this may cause the select to become slow and unresponsive due to a high number of network requests to retrieve options from server.
+请确保不要将防抖（debounce）时间设置得过短，否则可能会因频繁向服务器发送请求以获取选项，导致选择组件运行缓慢且无响应。
 
 <UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `optionsSearchDebounce()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-## Integrating with an Eloquent relationship
+## 结合 Eloquent 关联使用
 
-You may employ the `optionsRelationship()` method of the `SelectColumn` to configure a `BelongsTo` relationship to automatically retrieve options from. The `titleAttribute` is the name of a column that will be used to generate a label for each option:
+你可以使用 `SelectColumn` 的 `optionsRelationship()` 方法来配置一个 `BelongsTo` 关联，从而自动获取选项。`titleAttribute` 指定了用于生成每个选项标签的字段名称：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -187,9 +187,9 @@ SelectColumn::make('author_id')
     ->optionsRelationship(name: 'author', titleAttribute: 'name')
 ```
 
-### Searching relationship options across multiple columns
+### 跨多列搜索关联选项
 
-By default, if the select is also searchable, Filament will return search results for the relationship based on the title column of the relationship. If you'd like to search across multiple columns, you can pass an array of columns to the `searchableOptions()` method:
+默认情况下，如果选择框（Select）支持搜索，Filament 会根据关联数据的标题字段返回搜索结果。如果你希望跨多列进行搜索，可以将包含列名的数组传递给 `searchableOptions()` 方法：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -199,9 +199,9 @@ SelectColumn::make('author_id')
     ->searchableOptions(['name', 'email'])
 ```
 
-### Preloading relationship options
+### 预加载关联选项
 
-If you'd like to populate the searchable options from the database when the page is loaded, instead of when the user searches, you can use the `preloadOptions()` method:
+如果你希望在页面加载时（而非用户进行搜索时）从数据库填充可搜索选项，可以使用 `preloadOptions()` 方法：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -225,11 +225,11 @@ SelectColumn::make('author_id')
 
 <UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `preloadOptions()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-### Excluding the current record
+### 排除当前记录
 
-When working with recursive relationships, you will likely want to remove the current record from the set of results.
+在处理递归关联时，你通常希望将当前记录从结果集中排除。
 
-This can be easily be done using the `ignoreRecord` argument:
+使用 `ignoreRecord` 参数可以轻松实现这一点：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -238,9 +238,9 @@ SelectColumn::make('parent_id')
     ->optionsRelationship(name: 'parent', titleAttribute: 'name', ignoreRecord: true)
 ```
 
-### Customizing the relationship query
+### 自定义关联查询
 
-You may customize the database query that retrieves options using the third parameter of the `optionsRelationship()` method:
+你可以使用 `optionsRelationship()` 方法的第三个参数，来自定义用于检索选项的数据库查询：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -256,9 +256,9 @@ SelectColumn::make('author_id')
 
 <UtilityInjection set="tableColumns" version="5.x" extras="Query;;Illuminate\Database\Eloquent\Builder;;$query;;The Eloquent query builder to modify.||Search;;?string;;$search;;The current search input value, if the field is searchable.">The `modifyQueryUsing` argument can inject various utilities into the function as parameters.</UtilityInjection>
 
-### Customizing the relationship option labels
+### 自定义关联选项标签
 
-If you'd like to customize the label of each option, maybe to be more descriptive, or to concatenate a first and last name, you could use a virtual column in your database migration:
+如果你想自定义每个选项的标签，也许是为了更具描述性，或者连接名字和姓氏，你可以在数据库迁移中使用虚拟字段：
 
 ```php
 $table->string('full_name')->virtualAs('concat(first_name, \' \', last_name)');
@@ -271,7 +271,7 @@ SelectColumn::make('author_id')
     ->optionsRelationship(name: 'author', titleAttribute: 'full_name')
 ```
 
-Alternatively, you can use the `getOptionLabelFromRecordUsing()` method to transform an option's Eloquent model into a label:
+或者，你可以使用 `getOptionLabelFromRecordUsing()` 方法将选项对应的 Eloquent 模型转换为标签：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -307,9 +307,9 @@ SelectColumn::make('author_id')
 
 <UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `rememberOptions()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-## Allowing HTML in the option labels
+## 允许在选项标签中使用 HTML
 
-By default, Filament will escape any HTML in the option labels. If you'd like to allow HTML, you can use the `allowOptionsHtml()` method:
+默认情况下，Filament 会对选项标签中的 HTML 进行转义。如果你希望允许使用 HTML，可以使用 `allowOptionsHtml()` 方法：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -329,7 +329,7 @@ SelectColumn::make('technology')
     Be aware that you will need to ensure that the HTML is safe to render, otherwise your application will be vulnerable to XSS attacks.
 </Aside>
 
-Optionally, you may pass a boolean value to control if the input should allow HTML or not:
+或者，你可以传递一个布尔值来控制输入是否允许 HTML：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -347,9 +347,9 @@ SelectColumn::make('technology')
 
 <UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `allowOptionsHtml()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-## Wrap or truncate option labels
+## 选项标签换行或截断
 
-When using the JavaScript select, labels that exceed the width of the select element will wrap onto multiple lines by default. Alternatively, you may choose to truncate overflowing labels.
+使用 JavaScript Select 组件时，超出 Select 元素宽度的标签默认会换行显示。你也可以选择截断溢出的标签。
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -360,9 +360,9 @@ SelectColumn::make('truncate')
 
 <UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `wrapOptionLabels()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-## Disable placeholder selection
+## 禁用占位符选中
 
-You can prevent the placeholder (null option) from being selected using the `selectablePlaceholder(false)` method:
+你可以使用 `selectablePlaceholder(false)` 方法禁止选中占位符（空选项）：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -378,9 +378,9 @@ SelectColumn::make('status')
 
 <UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `selectablePlaceholder()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-## Disabling specific options
+## 禁用特定选项
 
-You can disable specific options using the `disableOptionWhen()` method. It accepts a closure, in which you can check if the option with a specific `$value` should be disabled:
+你 `disableOptionWhen()` 方法禁用特定选项。该方法接收一个闭包，你可以在其中判断具有特定 `$value` 的选项是否应被禁用：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -397,9 +397,9 @@ SelectColumn::make('status')
 
 <UtilityInjection set="tableColumns" version="5.x" extras="Option value;;mixed;;$value;;The value of the option to disable.||Option label;;string | Illuminate\Contracts\Support\Htmlable;;$label;;The label of the option to disable.">You can inject various utilities into the function as parameters.</UtilityInjection>
 
-## Limiting the number of options
+## 限制选项数量
 
-You can limit the number of options that are displayed in a searchable select or multi-select using the `optionsLimit()` method. The default is 50:
+你可以使用 `optionsLimit()` 方法来限制可搜索下拉选择框或多选框中显示的选项数量。默认值为 50：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -410,13 +410,13 @@ SelectColumn::make('author_id')
     ->optionsLimit(20)
 ```
 
-Ensure that you are not raising the limit too high, as this may cause the select to become slow and unresponsive due to high in-browser memory usage.
+请确保不要将限制值设置得过高，否则可能会因浏览器内存占用过高而导致选择控件变慢或无响应。
 
 <UtilityInjection set="tableColumns" version="5.x">As well as allowing a static value, the `optionsLimit()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-## Validation
+## 验证
 
-You can validate the input by passing any [Laravel validation rules](https://laravel.com/docs/validation#available-validation-rules) in an array:
+你可以通过以数组方式传入任意 [Laravel 验证规则](https://laravel.com/docs/validation#available-validation-rules)来验证输入：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -429,14 +429,13 @@ SelectColumn::make('status')
     ])
     ->rules(['required'])
 ```
+### 有效选项验证（`in` 规则）
 
-### Valid options validation (`in` rule)
+`in` 规则确保用户无法选择不在选项列表中的值。这对保证数据完整性至关重要，因此 Filament 默认将此规则应用于所有 Select 字段。
 
-The `in` rule ensures that users cannot select an option that is not in the list of options. This is an important rule for data integrity purposes, so Filament applies it by default to all select fields.
+由于 Select 字段填充选项的方式多种多样，且许多情况下选项并非默认全部加载（往往需要通过搜索来获取），Filament 会通过检查是否存在有效的“选项标签”来判断所选值是否有效。同时，它还会检查该选项是否处于[禁用状态](#禁用特定选项)。
 
-Since there are many ways for a select field to populate its options, and in many cases the options are not all loaded into the select by default and require searching to retrieve them, Filament uses the presence of a valid "option label" to determine whether the selected value exists. It also checks if that option is [disabled](#disabling-specific-options) or not.
-
-If you are using a custom search query to retrieve options, you should ensure that the `getOptionLabelUsing()` method is defined, so that Filament can validate the selected value against the available options:
+如果你使用自定义搜索查询来获取选项，请务必定义 `getOptionLabelUsing()` 方法，以便 Filament 能够根据可用选项验证所选值：
 
 ```php
 use Filament\Tables\Columns\SelectColumn;
@@ -451,13 +450,13 @@ SelectColumn::make('author_id')
     ->getOptionLabelUsing(fn (string $value): ?string => Author::find($value)?->name),
 ```
 
-The `getOptionLabelUsing()` method should return `null` if the option is not valid, to allow Filament to determine that the selected value is not in the list of options. If the option is valid, it should return the label of the option.
+如果选项无效，`getOptionLabelUsing()` 方法应返回 `null`，以便 Filament 能够判断所选值不在选项列表中；如果选项有效，则应返回该选项的标签。
 
-If you are using the `optionsRelationship()` method, the `getOptionLabelUsing()` method will be automatically defined for you, so you don't need to worry about it.
+如果你使用了 `optionsRelationship()` 方法，系统会自动为你定义 `getOptionLabelUsing()` 方法，因此你无需为此操心。
 
-## Lifecycle hooks
+## 生命周期钩子
 
-Hooks may be used to execute code at various points within the select's lifecycle:
+你可以使用钩子在 Select 组件生命周期的不同阶段执行代码：
 
 ```php
 SelectColumn::make()
@@ -468,9 +467,8 @@ SelectColumn::make()
         // Runs after the state is saved to the database.
     })
 ```
+## 安全性
 
-## Security
+### 授权
 
-### Authorization
-
-The select column does not automatically check Laravel Model Policies before saving changes. When a user updates a value via the select column, Filament checks whether the column is `disabled()` but does not run any `update` policy gate check. This means that if a user can see a record in the table and the column is not disabled, they can update that column's value regardless of any `update` policy you have defined. If you need to restrict who can edit this column, you should use the `disabled()` method to conditionally prevent editing based on your own authorization logic, for example `disabled(fn ($record) => $record->user_id !== auth()->id())`. Alternatively, consider using a full edit page or modal action where Filament's resource authorization is enforced.
+Select（下拉选择）列在保存更改前，不会自动检查 Laravel 模型策略。当用户通过 Select 列更新值时，Filament 仅会检查该列是否处于 `disabled()`（禁用）状态，而不会执行任何 `update` 策略检查。这意味着，只要用户能在表格中看到某条记录且该列未被禁用，他们就能更新该列的值，无论你定义了何种 `update` 策略。如果你需要限制谁能编辑此列，应使用 `disabled()` 方法，根据自定义的授权逻辑有条件地禁止编辑；例如：`disabled(fn ($record) => $record->user_id !== auth()->id())`。或者，也可以考虑使用完整的编辑页面或模态框操作，在这些场景下 Filament 的资源授权机制会生效。

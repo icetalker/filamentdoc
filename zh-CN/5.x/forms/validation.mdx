@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/forms/docs/23-validation.md"
-title: Validation
+title: 验证
 ---
 import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
@@ -643,7 +643,7 @@ TextInput::make('name')
     ->validationAttribute('full name')
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值，`validationAttribute()` 方法也接受函数以动态计算。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值，`validationAttribute()` 方法也接受函数以动态计算其值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
 ## 验证消息
 

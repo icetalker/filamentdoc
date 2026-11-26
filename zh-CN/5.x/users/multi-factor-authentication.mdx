@@ -65,7 +65,7 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
 ```
 
 <Aside variant="tip">
-    Filament provides a default implementation for speed and simplicity, but you could implement the required methods yourself and customize the column name or store the secret in a completely separate table.
+    为了兼顾速度与简洁，Filament 提供了默认实现；不过，你也可以自行实现所需的方法，从而自定义列名，或者将密钥存储在完全独立的表中。
 </Aside>
 
 最后，你应该在面板中激活应用身份认证功能。为此，请在[配置](../panel-configuration)中使用 `multiFactorAuthentication()` 方法，并传入一个 `AppAuthentication` 实例：
@@ -85,7 +85,7 @@ public function panel(Panel $panel): Panel
 ```
 
 <Aside variant="warning">
-    To prevent the same app authentication code from being accepted more than once, use a default cache store that supports atomic locks, such as the database or Redis cache driver. All application servers must use the same cache backend. With other cache configurations, concurrent requests may accept the same code more than once.
+    为防止同一个应用验证码被多次接受，请使用支持原子锁的默认缓存存储（例如数据库或 Redis 缓存驱动）。所有应用服务器必须使用相同的缓存后端。若采用其他缓存配置，并发请求可能会导致同一个验证码被多次接受。
 </Aside>
 
 ### 设置应用恢复码
@@ -257,7 +257,7 @@ class User extends Authenticatable implements FilamentUser, HasEmailAuthenticati
 ```
 
 <Aside variant="tip">
-    Filament provides a default implementation for speed and simplicity, but you could implement the required methods yourself and customize the column name or store the value in a completely separate table.
+    为了兼顾速度与简洁，Filament 提供了默认实现；不过，你也可以自行实现所需的方法，从而自定义列名，或者将值存储在完全独立的表中。
 </Aside>
 
 最后，你需要在面板中激活邮箱认证功能。为此，请在[配置](../panel-configuration)中使用 `multiFactorAuthentication()` 方法，并传入一个 `EmailAuthentication` 实例：
@@ -315,7 +315,7 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-启用后，入宫用户还没有启用多因素认证，j将会在登录后被提示设置多因素认证。
+启用后，如果用户还没有启用多因素认证，j将会在登录后被提示设置多因素认证。
 
 ## 关于多因素认证的安全提示
 
@@ -323,11 +323,11 @@ public function panel(Panel $panel): Panel
 
 不过，如果你的 Laravel 应用的其他部分也在认证用户，请记住：如果他们已经在其他地方进行过认证，不会再受多因素认证限制，除非[多因素认证是必需的](#要求多因素认证)并且他们还未进行过设置。
 
-## Creating a custom multi-factor authentication provider
+## 创建自定义多因素认证（MFA）提供者
 
-You can add another MFA method by creating an object that implements the `MultiFactorAuthenticationProvider` interface. The provider tells Filament how to identify the method, determine whether it is enabled for a user, manage it, and validate its login challenge.
+你可以通过创建一个实现 `MultiFactorAuthenticationProvider` 接口的对象来添加另一种 MFA 方式。该提供程者责告知 Filament 如何识别该方式、判断其是否已为用户启用、对其进行管理以及验证登录时的认证挑战。
 
-The following sections use an SMS authentication provider as an example. The provider delegates code generation, storage, delivery, and verification to an `SmsAuthenticationService` in your app. This keeps the provider focused on integrating your authentication method with Filament:
+以下章节将以短信认证提供者为例进行说明。该提供者将验证码的生成、存储、发送和验证工作委托给应用中的 `SmsAuthenticationService` 处理，从而确保提供者专注于将该认证方式与 Filament 进行集成：
 
 ```php
 <?php
@@ -352,11 +352,11 @@ class SmsAuthentication implements MultiFactorAuthenticationProvider
 }
 ```
 
-The service should generate codes using a cryptographically secure random source, store only a hash of each code, scope codes to the user they were issued for, expire and consume codes, and rate-limit both delivery and verification attempts. It may deliver codes using any [SMS notification channel supported by Laravel](https://laravel.com/docs/notifications#sms-notifications).
+该服务应使用加密安全的随机数源生成代码，仅存储代码的哈希值，将代码的作用域限定为特定的用户，处理代码的过期与使用逻辑，并对代码发送及验证尝试进行速率限制。该服务可通过 [Laravel 支持的任意短信通知渠道](https://laravel.com/docs/notifications#sms-notifications)发送代码。
 
-### Identifying the provider
+### 识别服务提供者
 
-The `getId()` method must return a stable identifier that is unique among the panel's MFA providers. Filament uses it to identify the provider and scope its form state. The `getLoginFormLabel()` method returns the option shown when a user has more than one MFA method enabled:
+`getId()` 方法必须返回一个在面板各 MFA 提供者中唯一的固定标识符。Filament 使用该标识符来识别提供者并限定其表单状态的作用域。`getLoginFormLabel()` 方法用于返回当用户启用了多种 MFA 方式时所显示的选项标签：
 
 ```php
 // ...
@@ -374,9 +374,9 @@ public function getLoginFormLabel(): string
 // ...
 ```
 
-### Checking whether the provider is enabled
+### 检查提供者是否已启用
 
-The `isEnabled()` method determines whether a user should be challenged by the provider. For example, you could store a `has_sms_authentication` boolean and a `phone_number` on the `User` model:
+`isEnabled()` 方法用于确定用户是否应由该提供进行者验证（即是否需要触发相应的验证挑战）。例如，你可以在 `User` 模型中存储一个布尔值 `has_sms_authentication` 和一个 `phone_number`：
 
 ```php
 use App\Models\User;
@@ -396,11 +396,11 @@ public function isEnabled(Authenticatable $user): bool
 // ...
 ```
 
-The user passed to `isEnabled()` is not authenticated yet when Filament is preparing a login challenge, so you should always use the method's `$user` argument instead of the currently authenticated user.
+当 Filament 准备登录验证挑战时，传入 `isEnabled()` 的用户尚未完成身份验证，因此务必使用该方法的 `$user` 参数，而不是当前已认证的用户。
 
-### Rendering the management schema
+### 渲染管理 Schema
 
-The `getManagementSchemaComponents()` method returns the [schema components](../schemas) and [actions](../actions) used to manage the provider. Filament renders them on the user's profile page and, when MFA is required, on the required MFA setup page:
+`getManagementSchemaComponents()` 方法返回用于管理该提供者的 [Schema 组件](../schemas)和[操作](../actions)。Filament 会在用户个人资料页面上渲染这些内容；若需要 MFA，也会在相应的 MFA 设置页面上进行渲染：
 
 ```php
 use App\Filament\Auth\MultiFactor\Actions\DisableSmsAuthenticationAction;
@@ -422,11 +422,11 @@ public function getManagementSchemaComponents(): array
 // ...
 ```
 
-In this example, the setup and disable actions should send an SMS code, display a `OneTimeCodeInput`, verify the code using the service, and then persist the new enabled state. Keeping these workflows in separate action classes prevents the provider from becoming difficult to read. If your integration manages enrollment elsewhere, the management schema could instead contain an action that links to that page.
+本例中，启用（setup）和禁用（disable）操作应执行以下步骤：发送短信验证码、显示 `OneTimeCodeInput` 组件、通过服务验证验证码，最后持久化新的启用状态。将这些工作流逻辑封装在独立的 Action 类中，可以避免 Provider 类变得难以阅读。如果你的集成方案在其他位置管理注册流程，则管理 Schema 可以改为包含一个指向该页面的 Action。
 
-### Rendering the challenge form
+### 渲染验证表单（Challenge Form）
 
-The `getChallengeFormComponents()` method returns the fields shown after the user's password has been verified. Filament completes authentication only when the components pass validation, so the SMS code field uses the service to reject an invalid challenge:
+`getChallengeFormComponents()` 方法返回用户密码验证通过后显示的表单字段。Filament 仅在这些组件通过验证后才会完成身份验证，因此短信验证码字段会利用服务来拒绝无效的验证输入：
 
 ```php
 use Closure;
@@ -455,11 +455,11 @@ public function getChallengeFormComponents(Authenticatable $user): array
 // ...
 ```
 
-The verification operation should consume a valid code so that it cannot be used successfully again.
+验证操作应消耗有效的验证码，以确保其无法被再次成功使用。
 
-### Running logic before the challenge
+### 验证挑战之前的执行逻辑
 
-SMS providers need to send a code before displaying the challenge. To run logic at that point, also implement the `HasBeforeChallengeHook` interface and add the `beforeChallenge()` method:
+短信服务提供者需要在显示验证挑战之前发送验证码。若要在该阶段执行逻辑，请实现 `HasBeforeChallengeHook` 接口并添加 `beforeChallenge()` 方法：
 
 ```php
 use Filament\Auth\MultiFactor\Contracts\HasBeforeChallengeHook;

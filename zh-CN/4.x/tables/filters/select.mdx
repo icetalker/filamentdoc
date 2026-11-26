@@ -9,7 +9,7 @@ import UtilityInjection from "@components/UtilityInjection.astro"
 
 ## 简介
 
-通常，你可能希望使用 [Selcet 字段](../../forms/fields/select)而非复选框。你希望用户可以根据一组预定义选项过滤列字段时，尤其如此。为此，你可以使用 `SelectFilter` 类创建一个过滤器：
+通常，你可能希望使用 [Selcet 字段](../../forms/select)而非复选框。你希望用户可以根据一组预定义选项过滤列字段时，尤其如此。为此，你可以使用 `SelectFilter` 类创建一个过滤器：
 
 ```php
 use Filament\Tables\Filters\SelectFilter;
@@ -22,7 +22,7 @@ SelectFilter::make('status')
     ])
 ```
 
-通过 `options()` 传递给过滤器的选项，与传递给 [Select 字段](../../forms/fields/select)的方式一致：
+通过 `options()` 传递给过滤器的选项，与传递给 [Select 字段](../../forms/select)的方式一致：
 
 <UtilityInjection set="tableFilters" version="4.x">除了允许静态值之外，`options()` 方法也可以接受函数来动态计算其值。你可以将多个 utility 作为参数注入到函数中。</UtilityInjection>
 

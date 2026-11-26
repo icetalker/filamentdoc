@@ -27,9 +27,9 @@ public function table(Table $table): Table
 
 <AutoScreenshot name="tables/grouping" alt="Table with grouping" version="5.x" />
 
-### Setting the default grouping direction
+### 设置默认分组排序方向
 
-By default, groups are ordered in ascending order. To use descending order by default, pass the `direction` argument to the `defaultGroup()` method:
+默认情况下，分组按升序排列。若要默认使用降序排列，请向 `defaultGroup()` 方法传入 `direction` 参数：
 
 ```php
 use Filament\Tables\Table;
@@ -224,11 +224,11 @@ public function table(Table $table): Table
 
 <AutoScreenshot name="tables/grouping-collapsible" alt="Table with collapsible groups" version="5.x" />
 
-### Collapsing groups by default
+### 默认折叠分组
 
-By default, groups with the `collapsible()` method are expanded when the table loads.
+默认情况下，使用了 `collapsible()` 方法的分组在表格加载时处于展开状态。
 
-If you want all groups to be collapsed by default when the table loads, use `$table->collapsedGroupsByDefault()`:
+如果希望表格加载时所有分组默认处于折叠状态，请使用 `$table->collapsedGroupsByDefault()`：
 
 ```php
 use Filament\Tables\Grouping\Group;
@@ -398,9 +398,9 @@ public function table(Table $table): Table
 }
 ```
 
-## Persisting the grouping in the user's session
+## 在用户会话中持久化分组
 
-To persist the grouping in the user's session, use the `persistGroupInSession()` method:
+若要在用户会话中持久化分组，请使用 `persistGroupInSession()` 方法：
 
 ```php
 use Filament\Tables\Table;

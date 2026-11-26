@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/10-testing/04-testing-schemas.md"
-title: Testing schemas
+title: 测试 Schema
 ---
 import Aside from "@components/Aside.astro"
 
@@ -364,7 +364,7 @@ $undoRepeaterFake();
 
 ### Testing repeater actions
 
-In order to test that repeater actions are working as expected, you can utilize the `callFormComponentAction()` method to call your repeater actions and then [perform additional assertions](../testing#actions).
+In order to test that repeater actions are working as expected, you can utilize the `callFormComponentAction()` method to call your repeater actions and then [perform additional assertions](../testing#testing-actions).
 
 To interact with an action on a particular repeater item, you need to pass in the `item` argument with the key of that repeater item. If your repeater is reading from a relationship, you should prefix the ID (key) of the related record with `record-` to form the key of the repeater item:
 

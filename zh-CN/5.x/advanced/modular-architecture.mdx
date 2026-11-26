@@ -1,46 +1,46 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/09-advanced/05-modular-architecture.md"
-title: Modular architecture (DDD)
+title: 模块化架构(DDD)
 ---
 import Aside from "@components/Aside.astro"
 
-## Introduction
+## 简介
 
-When building large-scale applications with Filament, you may want to organize your code using Domain-Driven Design (DDD) principles, splitting your application into self-contained modules. This guide explains how to integrate Filament with modular architecture packages like [InterNACHI/Modular](https://github.com/InterNACHI/modular).
+使用 Filament 构建大型应用时，你可能希望使用领域驱动设计（DDD）原则组织代码，将应用拆分为自包含的模块。本指南解释了如何将 Filament 与 [InterNACHI/Modular](https://github.com/InterNACHI/modular) 等模块化架构包集成。
 
-## The modular approach
+## 模块化方式
 
-In a modular architecture, each domain of your application is structured as a separate Composer package, typically located in an `app-modules/` directory. Each module contains its own:
+在模块化架构中，应用的每个域都被构造为一个单独的 Composer 包，通常位于 `app-modules/` 目录中。每个模块都包含自己的：
 
-- Models and business logic
-- Filament resources, pages, and widgets
-- Service provider
-- Routes, views, and configurations
-- Tests
+- 模型和业务逻辑
+- Filament 资源、页面及 Widget
+- 服务提供者
+- 路由、视图和配置
+- 测试
 
-This approach offers several benefits:
+该方式有多项优势：
 
-- Clear separation of concerns between domains
-- Easier team collaboration (different teams can own different modules)
-- Better testability and maintainability
-- Ability to reuse modules across projects
+- 领域之间关注点清晰分离
+- 更易于团队协作（不同团队可负责不同模块）
+- 更好的可测试性和可维护性
+- 能够在不同项目间复用模块
 
-## Setting up InterNACHI/Modular
+## 设置 InterNACHI/Modular
 
-First, install the modular package:
+首先，安装模块化包：
 
 ```bash
 composer require internachi/modular
 ```
 
-Create a new module:
+然后创建新模块：
 
 ```bash
 php artisan make:module alerts
 ```
 
-This scaffolds a module structure:
+这会搭建出一个模块结构：
 
 ```
 .
@@ -56,9 +56,9 @@ This scaffolds a module structure:
 |   |   +-- tests
 ```
 
-### Configuring the module's composer.json
+### 配置模块的 composer.json
 
-Each module should require `filament/filament` and define its service provider:
+每个模块都应导入 `filament/filament` 并定义其服务提供者：
 
 ```json
 {
@@ -82,9 +82,9 @@ Each module should require `filament/filament` and define its service provider:
 }
 ```
 
-## Creating a Filament plugin for your module
+## 为你的模块创建 Filament 插件
 
-Each module should define its own Filament plugin that registers its resources, pages, and widgets:
+每个模块应该定义它自己的 Filamen 插件，该插件注册模块的资源、页面和 Widget：
 
 ```php
 namespace Modules\Alerts;
@@ -128,13 +128,13 @@ class AlertsPlugin implements Plugin
 }
 ```
 
-## Registering plugins conditionally for specific panels
+## 针对特定面板有条件地注册插件
 
-When you have multiple panels (e.g., `admin`, `app`, `portal`), you'll often want certain modules to only register their plugins for specific panels. Use `Panel::configureUsing()` in your module's service provider to conditionally register plugins.
+当拥有多个面板（例如 `admin`、`app`、`portal`）时，通常希望某些模块仅针对特定面板注册其插件。此时，可以在模块的服务提供者（Service Provider）中使用 `Panel::configureUsing()` 来有条件地注册插件。
 
-### Basic conditional registration
+### 基础条件注册
 
-To register a plugin for all panels except one:
+若要为除某个面板以外的所有面板注册插件：
 
 ```php
 namespace Modules\Alerts\Providers;
@@ -158,9 +158,9 @@ class AlertsServiceProvider extends ServiceProvider
 }
 ```
 
-### Using a match statement for multiple panels
+### 针对多个面板使用 match 语句
 
-When you need to register a plugin for specific panels or configure it differently per panel, use a `match` statement that calls `$panel->plugin()` directly:
+当需要为特定面板注册插件，或针对不同面板进行不同配置时，请使用直接调用 `$panel->plugin()` 的 `match` 语句：
 
 ```php
 namespace Modules\Alerts\Providers;
@@ -188,12 +188,11 @@ class AlertsServiceProvider extends ServiceProvider
 }
 ```
 
-This approach lets you configure each plugin instance differently based on the panel, while panels not matched in the statement simply don't receive the plugin.
+这种方法允许你根据面板的不同来配置各个插件实例，而未在语句中匹配到的面板则不会加载该插件。
 
-## Module directory structure
+## 模块目录结构
 
-A well-organized module with Filament integration might look like this:
-
+一个结构合理且集成了 Filament 的模块，其目录结构可能如下所示：
 ```
 .
 +-- app-modules
@@ -230,9 +229,9 @@ A well-organized module with Filament integration might look like this:
 |   |   +-- tests
 ```
 
-## Sharing resources between panels
+## 在面板间共享资源
 
-Sometimes you may want a resource to appear in multiple panels with different configurations. You can achieve this by using resource discovery with panel-specific customizations:
+有时，你可能希望同一个资源以不同的配置显示在多个面板中。你可以通过结合使用资源发现功能与针对特定面板的自定义设置来实现这一点：
 
 ```php
 namespace Modules\Users;
@@ -281,7 +280,7 @@ class UsersPlugin implements Plugin
 }
 ```
 
-Then register with different capabilities:
+然后，使用不同的功能进行注册：
 
 ```php
 Panel::configureUsing(function (Panel $panel): void {
@@ -298,12 +297,12 @@ Panel::configureUsing(function (Panel $panel): void {
 ```
 
 <Aside variant="info">
-    The `Panel::configureUsing()` approach is powerful because it allows modules to configure themselves without requiring changes to your panel provider files. When you add or remove a module, its Filament integration is automatically handled.
+    这种 `Panel::configureUsing()` 方式非常强大，因为它允许模块自行配置，而无需修改你的面板服务提供者文件。当你添加或移除模块时，系统会自动处理其与 Filament 的集成。
 </Aside>
 
-## Registering Livewire components from modules
+## 在模块中注册 Livewire 组件
 
-If your module contains custom Livewire components used by Filament (such as custom pages or widgets), you can register them in the plugin's `boot()` method:
+如果你的模块包含 Filament 使用的自定义 Livewire 组件（例如自定义页面或 Widget），你可以在插件的 `boot()` 方法中注册它们：
 
 ```php
 use Livewire\Livewire;

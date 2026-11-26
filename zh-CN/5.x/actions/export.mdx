@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/actions/docs/12-export.md"
-title: Export action
+title: 导出操作
 ---
 import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
@@ -18,7 +18,7 @@ php artisan vendor:publish --tag=filament-actions-migrations
 php artisan migrate
 ```
 
-If you'd like to receive export notifications in a panel, you can enable them in the [panel configuration](../notifications/database-notifications#enabling-database-notifications-in-a-panel).
+如果你想要在面板中接收导出通知，你可以在[面板配置](../notifications/database-notifications#在面板中启用通知)中启用。
 
 <Aside variant="info">
     如果你使用的是 PostgreSQL，请确保通知迁移中的 `data` 字段使用 `json()`: `$table->json('data')`。
@@ -134,7 +134,7 @@ ExportColumn::make('description')
     ->enabledByDefault(false)
 ```
 
-You can use the `enableVisibleTableColumnsByDefault()` method on the `ExportAction` to enable only the columns that are currently visible in the table by default. Columns that use `enabledByDefault(false)` will also be disabled by default:
+你可以使用 `ExportAction` 上的 `enableVisibleTableColumnsByDefault()` 方法，从而默认仅启用表格中当前可见的列。使用了 `enabledByDefault(false)` 的列也将默认处于禁用状态：
 
 ```php
 use App\Filament\Exports\ProductExporter;
@@ -145,9 +145,9 @@ ExportAction::make()
     ->enableVisibleTableColumnsByDefault()
 ```
 
-### Hiding an export column
+### 隐藏导出列
 
-You may hide a column entirely by using the `hidden()` or `visible()` method. A hidden column is not shown in the column selection form, and is never written to the exported file:
+你可以使用 `hidden()` 或 `visible()` 方法完全隐藏某一列。被隐藏的列既不会显示在列选择表单中，也不会被写入导出的文件：
 
 ```php
 use Filament\Actions\Exports\ExportColumn;
@@ -159,7 +159,7 @@ ExportColumn::make('sku')
     ->visible()
 ```
 
-To hide a column conditionally, you may pass a boolean value to either method:
+要根据条件隐藏列，你可以向任一方法传入一个布尔值：
 
 ```php
 use Filament\Actions\Exports\ExportColumn;
@@ -172,14 +172,14 @@ ExportColumn::make('cost_price')
 ```
 
 <Aside variant="info">
-    Unlike table columns, export columns are resolved without a record, so a `hidden()` or `visible()` closure cannot depend on row data. Use it for schema-level conditions such as the authenticated user, feature flags, or configuration.
+    与表格列不同，导出列的解析过程不涉及具体记录，因此 `hidden()` 或 `visible()` 闭包无法依赖行数据。请将其用于架构层面的条件判断，例如已认证用户、功能开关或配置项。 
 
-    To keep a column selectable but unchecked by default instead of hiding it entirely, use [`enabledByDefault(false)`](#configuring-the-default-column-selection).
+    若希望保留列的可选状态，但默认不勾选（而非将其完全隐藏），请使用 [`enabledByDefault(false)`](#configuring-the-default-column-selection)。
 </Aside>
 
-### Configuring the column selection form layout
+### 配置列选择表单的布局
 
-By default, the column selection form uses a single column layout. You can change this using the `columnMappingColumns()` method, passing the number of columns you would like to use for the layout on large screens:
+默认情况下，列选择表单采用单列布局。你可以使用 `columnMappingColumns()` 方法并传入希望在大屏幕上使用的列数，更改此设置：
 
 ```php
 use App\Filament\Exports\ProductExporter;
@@ -190,7 +190,7 @@ ExportAction::make()
     ->columnMappingColumns(3)
 ```
 
-This will display the column selection checkboxes and label inputs in a 3-column layout, making better use of available space when you have many exportable columns. Note that while there will be three columns in the layout on large screens, the layout will still be responsive and there will be fewer columns displayed on smaller screens.
+这将以三列布局显示列选择复选框和标签输入框，从而在存在大量可导出列时更有效地利用可用空间。请注意，尽管在大屏幕上会渲染三列布局，但该布局仍具备响应式特性，在较小屏幕上显示的列数会相应减少。
 
 ### 禁用列选择
 
@@ -412,9 +412,9 @@ public function getFormats(): array
 }
 ```
 
-### Customizing how export files are downloaded
+### 自定义导出文件的下载方式
 
-By default, each export format uses its own downloader to return a streamed response. You may customize the downloader for an exporter by overriding the `getDownloader()` method:
+默认情况下，每种导出格式都使用其专属的下载器来返回流式响应。你可以通过重写 `getDownloader()` 方法，为导出器自定义下载器：
 
 ```php
 use App\Filament\Exports\Downloaders\CustomCsvDownloader;
@@ -433,11 +433,11 @@ public static function getDownloader(ExportFormatInterface $format): Downloader
 }
 ```
 
-A downloader is an invokable class that accepts the `Export` model and returns a Symfony `Response`. This response may stream a download, return a file, or redirect the user to a temporary URL on a remote filesystem.
+下载器是一个可调用的类，它接受 `Export` 模型并返回 Symfony `Response`。此响应可以流式传输下载、返回文件或将用户重定向到远程文件系统上的临时 URL。
 
-Filament's built-in download route only resolves the `ExportFormat::Csv` and `ExportFormat::Xlsx` formats. If you use a custom `ExportFormatInterface` implementation, its `getDownloadNotificationAction()` method must link to a route that handles the custom format.
+Filament 的内置下载路径仅解析 `ExportFormat::Csv` 和 `ExportFormat::Xlsx` 格式。如果你使用自定义 `ExportFormatInterface` 实现，其 `getDownloadNotificationAction()` 方法必须链接到处理自定义格式的路由。
 
-If your custom downloader only changes how the generated content is delivered, you may use `CsvExportContentGenerator` to iterate over the generated CSV chunks, or `XlsxExportContentGenerator` to write the generated rows to an OpenSpout `Writer`. Filament resolves both classes from the container so that you can reuse the built-in content generation without duplicating it. You must open the `Writer` before passing it to `XlsxExportContentGenerator` and close it afterwards. `XlsxExportContentGenerator` mirrors Filament's on-demand XLSX download and does not apply the writer options, styles, custom row creation, or writer lifecycle hooks that are used when the queued XLSX file is generated.
+如果你的自定义下载器仅更改生成的内容的交付方式，你可以使用 `CsvExportContentGenerator` 迭代生成的 CSV 块，或使用`XlsxExportContentGenerator` 将生成的行写入 OpenSpout `Writer`。 Filament 从容器中解析这两个类，以便你可以重用内置内容生成而无需重复它。必须在将 `Writer` 传递给 `XlsxExportContentGenerator` 之前打开 `Writer`，然后将其关闭。 `XlsxExportContentGenerator` 镜像 Filament 的按需 XLSX 下载，并且在队列 XLSX 文件生成时不应用所使用的编写器选项、样式、自定义行创建或编写器生命周期挂钩。
 
 ## 修改导出查询
 
@@ -813,7 +813,7 @@ public function configureXlsxWriterAfterOpen(Writer $writer): Writer
 ```
 
 <Aside variant="warning">
-    Any rows you add here appear above the header row, shifting the exported table down. If you also use `configureXlsxWriterBeforeClose()` to freeze rows, remember to account for the extra rows in `setFreezeRow()`.
+    在此处添加的任何行都会出现在表头行上方，从而将导出的表格向下推移。如果你还使用了 `configureXlsxWriterBeforeClose()` 来冻结行，请务必在 `setFreezeRow()` 中将这些额外行考虑在内。
 </Aside>
 
 如果你想在其关闭前自定义 XLSX writer，你可以在导出器类上重写 `configureXlsxWriterBeforeClosing()`。该方法接收 `Writer` 实例作为参数，你可以在其关闭之前修改它。
@@ -836,9 +836,9 @@ public function configureXlsxWriterBeforeClose(Writer $writer): Writer
 }
 ```
 
-## Customizing the completion notification
+## 自定义完成通知
 
-When an export finishes, Filament sends a notification to the user who started it. You can customize the title and body of that notification by overriding `getCompletedNotificationTitle()` and `getCompletedNotificationBody()` on your exporter:
+当导出任务完成后，Filament 会向发起该任务的用户发送通知。你可以通过重写导出器上的 `getCompletedNotificationTitle()` 和 `getCompletedNotificationBody()` 方法，来自定义该通知的标题和正文：
 
 ```php
 use Filament\Actions\Exports\Models\Export;
@@ -854,7 +854,7 @@ public static function getCompletedNotificationBody(Export $export): string
 }
 ```
 
-For anything beyond the title and body — for example, changing the notification color, adding extra actions, or replacing the icon — override `modifyCompletedNotification()`. You can either mutate the `Notification` passed in and return it, or build and return a completely new one:
+若需调整标题和正文以外的内容（比如更改通知颜色、添加额外操作或替换图标），请重写 `modifyCompletedNotification()` 方法。你可以直接修改传入的 `Notification` 对象并将其返回，也可以构建并返回一个全新的 `Notification` 对象：
 
 ```php
 use Filament\Actions\Action;
@@ -877,7 +877,7 @@ public static function modifyCompletedNotification(Notification $notification, E
 }
 ```
 
-The `Export` model exposes the column mapping and options the user selected via `$export->getColumnMap()` and `$export->getOptions()`, so you can tailor the notification based on what the user exported.
+`Export` 模型通过 `$export->getColumnMap()` 和 `$export->getOptions()` 暴露了用户选择的列映射与选项，因此你可以根据用户的导出内容来定制通知。
 
 ## 自定义导出任务
 
@@ -1020,13 +1020,13 @@ public function view(User $user, Export $export): bool
 }
 ```
 
-## Security
+## 安全
 
-### Per-record authorization
+### 按记录授权
 
-The export system does not perform per-record authorization checks. When an export is triggered, all records matching the table query (or the model's full dataset, if used outside a table) are included in the export without consulting your application's [Laravel policies](https://laravel.com/docs/authorization#creating-policies). This means that if a user is allowed to trigger an export, they may receive records they would not normally be authorized to view through your application's UI.
+导出系统不会执行按记录授权检查。当导出操作触发时，所有符合表格查询条件的记录（若在表格之外使用，则为模型完整数据集）都会被包含在导出结果中，而不会咨询应用的 [Laravel 策略 (Policies)](https://laravel.com/docs/authorization#creating-policies)。这意味着，如果用户有权触发导出操作，他们可能会获取到那些通常无法通过应用界面查看的记录。
 
-If you need to restrict which records are exported, you should scope the query using the [`modifyQueryUsing()` method](#modifying-the-eloquent-query):
+如果需要限制导出的记录范围，应使用 [`modifyQueryUsing()` 方法](#modifying-the-eloquent-query) 来限定查询范围：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1036,17 +1036,17 @@ ExportAction::make()
     ->modifyQueryUsing(fn (Builder $query) => $query->whereBelongsTo(auth()->user()))
 ```
 
-You could also apply [global scopes](https://laravel.com/docs/eloquent#global-scopes) to your model to ensure that only authorized records are ever queried.
+你也可以在模型上应用[全局查询范围限定](https://laravel.com/docs/eloquent#global-scopes)，以确保查询时仅返回已授权的记录。
 
 <Aside variant="danger">
-    If your application has per-record visibility rules, you should scope the export query to ensure users only receive records they are authorized to view.
+    如果你的的应用程序包含针对单条记录的可见性规则，则应限定导出查询的范围，以确保用户仅获取其有权查看的记录。
 </Aside>
 
-### CSV formula injection
+### CSV 公式注入
 
-Filament's export system writes data to CSV and XLSX files exactly as it is stored in the database, without any transformation. This means that if your database contains values beginning with characters like `=`, `+`, `-`, or `@`, they will appear unchanged in the exported file. When opened in spreadsheet software such as Microsoft Excel or Google Sheets, these values may be interpreted as formulas, which could pose a security risk if your data includes untrusted or user-submitted content. You should ensure that your users are aware of this risk, or sanitize the data before export using the [`formatStateUsing()` method](export#formatting-the-value-of-an-export-column) on each column, for example by prefixing values with a single quote (`'`) to prevent formula interpretation.
+Filament 的导出系统会将数据原样（即数据库中的存储形式）写入 CSV 和 XLSX 文件，而不进行任何转换。这意味着，如果数据库中包含以 `=`、`+`、`-` 或 `@` 等字符开头的值，这些值在导出文件中也会保持原样。当使用 Microsoft Excel 或 Google Sheets 等电子表格软件打开这些文件时，这些值可能会被识别为公式；如果数据中包含不可信或由用户提交的内容，这可能会带来安全风险。你应确保用户了解这一风险，或者在导出前利用各列的 `formatStateUsing()` 方法对数据进行处理（例如在值前面加上单引号 `'`），以防止其被识别为公式。
 
-Alternatively, you may opt in to Filament's built-in protection. When enabled on a column, any value that begins with a formula-triggering character (`=`, `+`, `-`, `@`, a tab, or a carriage return) is automatically prefixed with a single quote (`'`) so that spreadsheet software treats it as plain text. Enable it using the `preventFormulaInjection()` method on the column:
+或者，你也可以选择启用 Filament 内置的防护功能。一旦在某列上启用了该功能，任何以公式触发字符（`=`、`+`、`-`、`@`、制表符或回车符）开头的值都会自动加上单引号前缀（`'`），从而确保电子表格软件将其视为纯文本。你可以通过在该列上调用 `preventFormulaInjection()` 方法来启用此功能：
 
 ```php
 use Filament\Actions\Exports\ExportColumn;
@@ -1055,7 +1055,7 @@ ExportColumn::make('description')
     ->preventFormulaInjection()
 ```
 
-If you would like to enable this protection for every export column across your application, you can use the `configureUsing()` method inside the `boot()` method of a service provider. Since this is applied to all columns, you can opt an individual column back out by passing `false` to `preventFormulaInjection()`:
+如果你希望为应用中的所有导出列启用此保护功能，可以使用服务提供者的 `boot()` 方法中的 `configureUsing()` 方法。由于该设置适用于所有列，你也可以通过向 `preventFormulaInjection()` 传入 `false` 来针对特定列禁用此功能：
 
 ```php
 use Filament\Actions\Exports\ExportColumn;
@@ -1070,5 +1070,5 @@ ExportColumn::make('temperature')
 ```
 
 <Aside variant="warning">
-    This protection is **opt in** and disabled by default, because prefixing a single quote alters legitimate data. For example, values such as `-5` or a phone number like `+44 1234 567890` are valid formula triggers and would be rewritten to `'-5` and `'+44 1234 567890`. Only enable it when you are exporting untrusted or user-submitted content, and make sure the transformation is acceptable for the columns you enable it on.
+    此保护机制默认处于禁用状态，且需**手动启用**，因为在数据前添加单引号会改变原本有效的数据。例如，`-5` 或电话号码 `+44 1234 567890` 等值会被视为触发公式的字符，从而被改写为 `'-5` 和 `'+44 1234 567890`。请仅在导出不可信内容或用户提交的内容时启用此功能，并确保这种转换对于所选列是适用的。
 </Aside>

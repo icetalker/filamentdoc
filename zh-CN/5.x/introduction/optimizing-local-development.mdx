@@ -1,39 +1,39 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/01-introduction/04-optimizing-local-development.md"
-title: Optimizing local development
+title: 优化本地开发
 ---
 import Aside from "@components/Aside.astro"
 
-This section includes optional tips to optimize performance when running your Filament app locally.
+本节包含一些可选的优化技巧，帮助你在本地运行 Filament 应用时提升性能。
 
-If you're looking for production-specific optimizations, check out [Deploying to production](../deployment).
+如果你正在寻找针对生产环境的优化，请参阅[部署到生产环境](../deployment)。
 
-## Enabling OPcache
+## 启用 OPcache
 
-[OPcache](https://www.php.net/manual/en/book.opcache.php) improves PHP performance by storing precompiled script bytecode in shared memory, thereby removing the need for PHP to load and parse scripts on each request. This can significantly speed up your local development environment, especially for larger applications.
+[OPcache](https://www.php.net/manual/en/book.opcache.php) 通过将预编译的脚本字节码存储在共享内存中来提升 PHP 性能，从而无需 PHP 在每次请求时加载和解析脚本。这可以显著加快本地开发环境的速度，尤其对于大型应用程序而言。
 
-### Checking OPcache status
+### 检查 OPcache 状态
 
-To check if [OPcache](https://www.php.net/manual/en/book.opcache.php) is enabled, run:
+要检查是否启用了 [OPcache](https://www.php.net/manual/en/book.opcache.php)，请运行：
 
 ```bash
 php -r "echo 'opcache.enable => ' . ini_get('opcache.enable') . PHP_EOL;"
 ```
 
-You should see `opcache.enable => 1`. If not, enable it by adding the following line to your `php.ini`:
+可以看到 `opcache.enable => 1`。如果尚未启用，请将以下行添加到 `php.ini` 文件中：
 
 ```ini
 opcache.enable=1 # Enable OPcache
 ```
 
 <Aside variant="tip">
-    To locate your `php.ini` file, run: `php --ini`
+    要定位你的 `php.ini` 文件位置，请运行：`php --ini`
 </Aside>
 
-### Configuring OPcache settings
+### 配置 OPcache 设置
 
-If you're experiencing slow response times or suspect that OPcache is running out of space, you can adjust these parameters in your `php.ini` file:
+如果你遇到响应速度慢或怀疑 OPcache 空间不足的问题，可以在 `php.ini` 文件中调整以下参数：
 
 ```ini
 opcache.memory_consumption=128
@@ -41,79 +41,80 @@ opcache.max_accelerated_files=10000
 ```
 
 <Aside variant="tip">
-    To locate your `php.ini` file, run: `php --ini`
+    要定位你的 `php.ini` 文件位置，请运行：`php --ini`
 </Aside>
 
-- `opcache.memory_consumption`: defines how much memory (in megabytes) OPcache can use to store precompiled PHP code. You can try setting this to `128` and adjust based on your project's needs.
-- `opcache.max_accelerated_files`: sets the maximum number of PHP files that OPcache can cache. You can try `10000` as a starting point and increase if your application includes a large number of files.
+- `opcache.memory_consumption`：定义 OPcache 可用于存储预编译 PHP 代码的内存大小（以 MB 为单位）。你可以尝试将其设置为 `128`，并根据项目需求进行调整。
+- `opcache.max_accelerated_files`：设置 OPcache 可以缓存的最大 PHP 文件数。你可以尝试将其设置为 `10000` 作为初始值，如果你的应用程序包含大量文件，则可以增加此值。
 
-These settings are optional but useful if you're troubleshooting performance or working on a large Laravel app.
+这些设置是可选的，但如果你正在排查性能问题或开发大型 Laravel 应用，则非常有用。
 
-## Exclude your project folder from antivirus scanning
+## 将项目文件夹从防病毒扫描中排除
 
-Issues with the performance of Filament, particularly on Windows, often involve [Microsoft Defender](https://www.microsoft.com/en-us/microsoft-365/microsoft-defender-for-individuals).
+Filament 的性能问题，尤其是在 Windows 系统上，通常与 [Microsoft Defender](https://www.microsoft.com/en-us/microsoft-365/microsoft-defender-for-individuals) 有关。
 
-Security software, such as realtime file scanners or antivirus tools, can slow down your development environment by scanning files every time they're accessed. This can affect PHP execution, view rendering, and performance in general.
+安全软件，例如实时文件扫描器或防病毒工具，会在每次访问文件时进行扫描，从而降低开发环境的速度。这会影响 PHP 执行、视图渲染以及整体性能。
 
-If you're noticing slowness, consider excluding your local project folder from realtime scanning.
+如果你发现速度变慢，请考虑将本地项目文件夹从实时扫描中排除。
 
-Tools like [Microsoft Defender](https://www.microsoft.com/en-us/microsoft-365/microsoft-defender-for-individuals), or similar antivirus solutions, can be configured to skip specific directories. Check your antivirus or security software documentation for instructions on how to exclude specific folders from realtime scanning.
+像 Microsoft Defender 这样的工具，或者类似的防病毒解决方案，都可以配置为跳过特定目录。请查阅你的防病毒软件或安全软件文档，了解如何将特定文件夹从实时扫描中排除。
 
 <Aside variant="warning">
-    Only exclude folders from scanning if you fully trust the project and understand the risks.
+    只有当你完全信任该项目并了解风险的情况下，才将文件夹排除在扫描范围之外。
 </Aside>
 
-## Disabling debugging tools
+## 禁用调试工具
 
-Debugging tools can be very useful for local development, but they can significantly slow down your application when you aren't actively using them. Temporarily disabling these tools when you need maximum performance can make a noticeable difference in your development experience.
+调试工具对于本地开发非常有用，但如果你不经常使用它们，它们会显著降低应用的运行速度。在需要最佳性能时暂时禁用这些工具，可以显著提升开发体验。
 
-### Disabling view debugging in Laravel Herd
+### 在 Laravel Herd 中禁用视图调试
 
-[Laravel Herd](https://herd.laravel.com/) includes a view debugging tool for [macOS](https://herd.laravel.com/docs/macos/debugging/dumps#views) and [Windows](https://herd.laravel.com/docs/windows/debugging/dumps#views). It shows which views were rendered and what data was passed to them during a request.
+[Laravel Herd](https://herd.laravel.com/) 包含一个适用于 [macOS](https://herd.laravel.com/docs/macos/debugging/dumps#views)  和 [Windows](https://herd.laravel.com/docs/windows/debugging/dumps#views) 的视图调试工具。它可以显示请求期间渲染了哪些视图以及传递给这些视图的数据。
 
-While helpful for debugging, this feature can significantly slow down your app. If you're not actively using it, it's best to turn it off.
+虽然此功能有助于调试，但它会显著降低应用的运行速度。如果你不经常使用它，最好将其关闭。
 
-To disable view debugging in Herd:
+要在 Herd 中禁用视图调试：
 
-- Open Herd > Dumps.
-- Click Settings.
-- Uncheck the "Views" option.
+- 打开 Herd > Dumps。
+- 点击“设置”。
+- 取消选中“视图”选项。
 
-### Disabling Debugbar
+### 禁用 Debugbar
 
-While useful for debugging, [Laravel Debugbar](https://github.com/barryvdh/laravel-debugbar) can slow down your application, especially on complex pages, because it collects and renders a large amount of data on each request.
+虽然 Laravel Debugbar 有助于调试，但它会拖慢应用的速度，尤其是在处理复杂页面时，因为它会在每次请求时收集并渲染大量数据。
 
-If you're noticing slowness, try disabling it by adding the following line to your `.env` file:
+如果你发现速度变慢，请尝试在 `.env` 文件中添加以下代码来禁用它：
 
 ```dotenv
 DEBUGBAR_ENABLED=false
 ```
 
-If you still need Debugbar for development, consider disabling specific collectors you're not using.
-Refer to the [Debugbar documentation](https://github.com/barryvdh/laravel-debugbar?tab=readme-ov-file#debugbar-for-laravel) for details.
+如果你仍然需要在开发中使用 Debugbar，请考虑禁用你不使用的特定收集器(collector)。
 
-### Disabling Xdebug
+有关详细信息，请参阅 [Debugbar 文档](https://github.com/barryvdh/laravel-debugbar?tab=readme-ov-file#debugbar-for-laravel)。
 
-[Xdebug](https://xdebug.org) is a powerful tool for debugging, but it can significantly slow down performance. If you notice performance issues, check if `Xdebug` is installed and consider disabling it.
+### 禁用 Xdebug
 
-If `Xdebug` is installed but not disabled, it will still be enabled by default. If you have it installed, make sure it is explicitly disabled in your `php.ini` file:
+[Xdebug](https://xdebug.org) 是一个强大的调试工具，但它会显著降低性能。如果发现性能问题，请检查是否已安装 Xdebug，并考虑将其禁用。
+
+如果已安装 Xdebug 但未禁用，则默认情况下仍会启用它。如果已安装，请确保在 `php.ini` 文件中显式禁用它。
 
 ```ini
 xdebug.mode=off # Disable Xdebug
 ```
 
 <Aside variant="tip">
-    To locate your `php.ini` file, run: `php --ini`
+    要定位你的 `php.ini` 文件位置，请运行：`php --ini`
 </Aside>
 
-## Caching Blade icons
+## 缓存 Blade 图标
 
-Caching [Blade icons](https://blade-ui-kit.com/blade-icons) can help improve performance during local development, especially in views that render many icons.
+缓存 [Blade 图标](https://blade-ui-kit.com/blade-icons)有助于提升本地开发时的性能，尤其是在渲染大量图标的视图中。
 
-To enable caching, run:
+要启用缓存，请运行：
 
 ```bash
 php artisan icons:cache
 ```
 
-Make sure that when you install new Blade icon packages, you run the command again to discover the new icons.
+安装新的 Blade 图标包后，请确保再次运行该命令以发现新图标。

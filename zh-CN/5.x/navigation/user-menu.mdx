@@ -32,9 +32,9 @@ public function panel(Panel $panel): Panel
 
 <AutoScreenshot name="panels/navigation/user-menu" alt="User menu with custom menu item" version="3.x" />
 
-## Grouping user menu items
+## 对用户菜单项进行分组
 
-By default, all user menu items are rendered in a single list. If you want to separate them into distinct groups, you can pass an array of arrays to the `userMenuItems()` method. Each array is rendered as its own group, separated by a divider:
+默认情况下，所有用户菜单项都显示在同一个列表中。如果你希望将它们分为不同的组，可以向 `userMenuItems()` 方法传入一个包含多个数组的数组。每个数组都会被渲染为一个独立的分组，组与组之间由分隔线隔开：
 
 ```php
 use App\Filament\Pages\Billing;
@@ -67,7 +67,7 @@ public function panel(Panel $panel): Panel
 <AutoScreenshot name="panels/navigation/user-menu-grouping" alt="User menu items split into separate groups" version="5.x" />
 
 <Aside variant="info">
-    The `logout` item is added to the last group by default. To place it yourself, register it explicitly in any group using the `logout` array key. Since its default `sort()` puts it at the end of its group, adjust the sort if you want it elsewhere within the group:
+    `logout` 项默认会被添加到最后一组中。若需自行指定位置，可使用 `logout` 数组键将其显式注册到任意分组内。由于默认的 `sort()` 逻辑会将其置于分组末尾，若希望将其放置在分组内的其他位置，请调整排序设置：
 
     ```php
     ->userMenuItems([
@@ -79,11 +79,11 @@ public function panel(Panel $panel): Panel
     ```
 </Aside>
 
-## Moving the user menu to the sidebar
+## 将用户菜单移至侧边栏
 
-By default, the user menu is positioned in the topbar. If the topbar is disabled, it is added to the sidebar.
+默认情况下，用户菜单位于顶部栏中。如果禁用了顶部栏，它会被移至侧边栏。
 
-You can choose to always move it to the sidebar by passing a `position` argument to the `userMenu()` method in the [configuration](../panel-configuration):
+你可以通过在[配置](../panel-configuration)中的 `userMenu()` 方法里传入 `position` 参数，选择始终将其移至侧边栏：
 
 ```php
 use Filament\Enums\UserMenuPosition;

@@ -11,7 +11,7 @@ import UtilityInjection from "@components/UtilityInjection.astro"
 
 过滤器允许你在数据上定义特定的约束条件，并允许用户设置查询范围，以查找他们需要的信息。你可以将其放在 `$table->filters()` 中。
 
-过滤器可以适用静态 `make()` 方法创建，并传递其唯一名称。你应该传入一个回调函数给 `query()`，以设置过滤器的查询范围：
+过滤器可以使用`make()` 静态方法创建，并传递其唯一名称。你应该传入一个回调函数给 `query()`，以设置过滤器的查询范围：
 
 ```php
 use Filament\Tables\Filters\Filter;
@@ -55,7 +55,6 @@ Filter::make('is_featured')
 
 <UtilityInjection set="tableFilters" version="4.x">除了允许静态值之外，`label()` 方法也接受函数动态计算其值。你可以将个各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
-
 如果你希望使用[本地化翻译字符串功能](https://laravel.com/docs/localization#retrieving-translation-strings)，使用此方法自定义标签非常有用：
 
 ```php
@@ -67,13 +66,13 @@ Filter::make('is_featured')
 
 ## 自定义过滤器 Schema
 
-默认情况下，使用 `Filter` 类创建过滤器将会渲染一个[复选框(Checkbox)表单组件](../../forms/fields/checkbox)。点击复选框时，`query()` 函数会被应用到表格查询中，设置表格中查询记录的范围。如果取消复选框勾选，`query()` 函数会从表格查询中移除。
+默认情况下，使用 `Filter` 类创建过滤器将会渲染一个[复选框(Checkbox)表单组件](../../forms/checkbox)。点击复选框时，`query()` 函数会被应用到表格查询中，设置表格中查询记录的范围。如果取消复选框勾选，`query()` 函数会从表格查询中移除。
 
-过滤器完全是基于 Filament 表单字段创建的。它们可以渲染表单字段的任何组合，使得用户可以与之交互过滤表格。
+过滤器完全是基于 Filament 表单字段创建的。它们可以渲染任意组合的表单字段，使得用户可以与之交互过滤表格。
 
 ### 使用切换按钮替代复选框
 
-管理用于过滤器的表单字段的最简单示例是，使用 `toogle()` 方法，将[复选框(checkbox)]替换成[切换按钮(toogle)](../../forms/fields/toggle)
+管理用于过滤器的表单字段的最简单示例是，使用 `toogle()` 方法，将[复选框(checkbox)]替换成[切换按钮(toogle)](../../forms/toggle)：
 
 ```php
 use Filament\Tables\Filters\Filter;

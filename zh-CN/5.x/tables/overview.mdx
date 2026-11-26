@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/tables/docs/01-overview.md"
-title: Overview
+title: 概述
 ---
 import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
@@ -240,9 +240,9 @@ public function table(Table $table): Table
     请确保[分页选项](#自定义分页选项)中包含默认分页选项。
 </Aside>
 
-### Disabling records per page persistence in the user's session
+### 禁用用户 Session 中的每页记录数持久化
 
-By default, the selected number of records per page is persisted in the user's session. To disable this behavior, use the `persistRecordsPerPageInSession()` method:
+默认情况下，每页显示的记录数会保存在用户的会话（session）中。若要禁用此行为，请使用 `persistRecordsPerPageInSession()` 方法：
 
 ```php
 use Filament\Tables\Table;
@@ -413,7 +413,7 @@ public function table(Table $table): Table
 }
 ```
 
-You can pass a `direction` parameter as `desc` to reorder the records in descending order instead of ascending:
+你可以将 `direction` 参数设置为 `desc`，以便按降序而非升序重新排列记录：
 
 ```php
 use Filament\Tables\Table;
@@ -460,9 +460,9 @@ public function table(Table $table): Table
 
 <AutoScreenshot name="tables/reordering/custom-trigger-action" alt="Table with reorderable rows and a custom trigger action" version="5.x" />
 
-### Running code before and after reordering
+### 重新排序之前及之后运行代码
 
-You may run code before or after a record is reordered using the `beforeReordering()` and `afterReordering()` methods. Both methods accept a function that receives the new `$order` array of record keys:
+你可以使用 `beforeReordering()` 和 `afterReordering()` 方法，在记录重新排序之前或之后执行代码。这两个方法都接受一个函数，该函数接收包含记录键（key）的新 `$order` 数组：
 
 ```php
 use Filament\Tables\Table;
@@ -587,12 +587,12 @@ public function table(Table $table): Table
 {
     return $table
         ->searchable();
-}
+} 
 ```
 
-## Persisting the table state in the user's session
+## 在用户 Session 中持久化表格 state
 
-Filament can remember a table's [filters](filters#persisting-filters-in-the-users-session), [search](columns#persisting-the-search-in-the-users-session), [sort](columns#persisting-the-sort-in-the-users-session), [grouping](grouping#persisting-the-grouping-in-the-users-session), [column manager](columns#disabling-column-persistence-in-the-users-session), and [records per page](#disabling-records-per-page-persistence-in-the-users-session) state in the user's session, so it is restored when they return to the table. Each feature has its own method, but you can toggle all of them at once using the `persistInSession()` method:
+Filament 能够在用户 Session 中记住表格的[过滤器](filters#在用户-session-中持久化过滤器)、[搜索](columns#在用户-session-中持久化搜索)、[排序](columns#在用户-session-中持久化排序)，[分组](grouping#在用户-session-中持久化分组)、[列管理器](columns#在用户-session-中禁用列持久化)及[每页记录数](#禁用用户-session-中的每页记录数持久化)状态，以便用户返回该表格时能恢复这些设置。虽然每项功能都有各自的配置方法，但你也可以使用 `persistInSession()` 方法一次性启用所有这些功能的持久化：
 
 ```php
 use Filament\Tables\Table;
@@ -607,7 +607,7 @@ public function table(Table $table): Table
 }
 ```
 
-Passing `false` disables every kind of session persistence, including the column manager, which is persisted by default:
+传递 `false` 禁用各种 Session 持久化，包括列管理器，其默认已持久化：
 
 ```php
 use Filament\Tables\Table;

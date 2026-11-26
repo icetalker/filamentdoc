@@ -74,11 +74,12 @@ public function table(Table $table): Table
         ], layout: FiltersLayout::Modal);
 }
 ```
+
 你可以使用[触发 Action API](overview#自定义过滤器触发-action) 来[自定义模态框](../actions/modals)，也可以[使用 `slideOver()`](../actions/modals#使用-slideover-替代模态框)。
 
 ## 在表格内容上方显示过滤器
 
-要在表格内容渲染上方过滤器，而非使用下拉菜单，你可以这样使用：
+要在表格内容上方渲染过滤器，而非使用下拉菜单，你可以这样使用：
 
 ```php
 use Filament\Tables\Enums\FiltersLayout;
@@ -113,7 +114,7 @@ public function table(Table $table): Table
 
 ## 在表格内容下方显示过滤器
 
-要在表格内容下方渲染过滤器，而非使用下拉菜单中渲染，你可以这样使用：
+要在表格内容下方渲染过滤器，而非使用下拉菜单渲染，你可以这样使用：
 
 ```php
 use Filament\Tables\Enums\FiltersLayout;

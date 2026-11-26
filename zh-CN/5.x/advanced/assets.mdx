@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/09-advanced/02-assets.md"
-title: Registering assets
+title: 注册资源(Asset)
 ---
 import Aside from "@components/Aside.astro"
 
@@ -371,11 +371,11 @@ FilamentAsset::register([
 ]);
 ```
 
-### Using Vite-compiled JavaScript files
+### 使用 Vite 编译的 JavaScript 文件
 
-The `php artisan filament:assets` command copies files as-is into the `/public` directory without bundling or resolving dependencies. This means that if your JavaScript file uses `import` statements to pull in npm packages, the browser will not be able to resolve them. To use JavaScript files that require bundling, you should compile them with [Vite](https://vitejs.dev) first, and then register the compiled output as a URL-based asset.
+`php artistant filament:assets` 命令将文件原样复制到 `/public` 目录中，而不绑定或解析依赖关系。这意味着，如果你的 JavaScript 文件使用 `import` 语句来拉取 npm 包，浏览器将无法解析它们。要使用需要绑定的 JavaScript 文件，你应该先使用 [Vite](https://vitejs.dev) 编译它们，然后再将编译后的输出注册为基于 URL 的资源。
 
-First, add your JavaScript file as an entry point in your `vite.config.js`:
+首先，在 `vite.config.js` 中添加 JavaScript 文件作为入口点：
 
 ```js
 import { defineConfig } from 'vite'
@@ -394,13 +394,13 @@ export default defineConfig({
 })
 ```
 
-Then, compile the assets using Vite:
+然后，使用 Vite 编译资源：
 
 ```bash
 npm run build
 ```
 
-Finally, register the compiled asset using `Vite::asset()` to resolve the versioned URL:
+最后，使用 `Vite::asset()` 注册已编译的资源，以解析版本化的 URL：
 
 ```php
 use Filament\Support\Assets\Js;
@@ -412,15 +412,15 @@ FilamentAsset::register([
 ]);
 ```
 
-This approach also works for TypeScript files or any other JavaScript that needs a build step. Since `Vite::asset()` returns a URL, the asset will not be copied by `php artisan filament:assets` — it is served directly from Vite's build output.
+这种方法也适用于 TypeScript 文件或任何其他需要编译步骤的 JavaScript。由于 `Vite::asset()` 返回一个 URL，因此 `php artist filament:assets` 不会复制该资源 —— 它直接从 Vite 的编译输出中提供服务。
 
 <Aside variant="info">
-    If you need to bundle JavaScript for an [asynchronous Alpine.js component](#asynchronous-alpinejs-components), consider using esbuild instead, as documented in that section.
+    如果你需要为[异步 Alpine.js 组件](#异步-alpinejs-组件)绑定 JavaScript，请考虑使用 Esbuild，如该章节文档所述。
 </Aside>
 
-## Ignoring published assets in version control
+## 忽视版本化控制中发布的资源
 
-The files that the `php artisan filament:assets` command copies into the `/public` directory for Filament's own packages are generated, so there is no need to commit them to version control. When you run `php artisan filament:install`, Filament adds the following rules to your app's `.gitignore` file, if they are not already there:
+`php artisan filament::assets` 命令复制到 `public` 目录的文件，没有提交到版本控制中。当你运行 `php artisan filament:install` 命令时，如果以下规则不在，Filament 会将以下规则添加到应用的 `.gitignore` 文件中：
 
 ```
 /public/css/filament
@@ -428,10 +428,10 @@ The files that the `php artisan filament:assets` command copies into the `/publi
 /public/js/filament
 ```
 
-If you have customized the `assets_path` in the `config/filament.php` file, the rules use that path instead, for example `/public/filament/css/filament`.
+如果你的 `config/filament.php` 文件中自定义了 `assets_path`，该规则将替换使用此路径，比如 `/public/filament/css/filament`。
 
-Assets registered by your app or third-party plugins may be published outside these `filament` directories. You should add their generated paths to `.gitignore` separately if needed.
+你的应用或者第三方插件注册的资源可能会被发布到 `filament` 目录之外。如有需要，你应该单独将它们生成的路径加入到 `.gitignore` 中。
 
-The `/public/css/filament` rule also ignores any custom themes that you compile directly into that directory instead of through Vite. You should compile those themes as part of your deployment process, since the `filament:assets` command does not build them.
+`/public/css/filament` 规则也忽略了直接编译到该目录（而非通过 Vite 编译）的任何自定义主题。你应该将这些主题作为部署过程的一部分进行编译，因为 `filament:assets` 命令不会编译它们。
 
-Since Filament's published package assets are not committed, you should run `php artisan filament:assets` when you deploy your app. The `php artisan filament:install` command adds `@php artisan filament:upgrade` to the `post-autoload-dump` scripts in your app's `composer.json` file, which runs the `filament:assets` command for you each time Composer dumps the autoloader.
+由于 Filament 已发布的包资源没有提交，因此在部署应用程序时，你应该运行 `php artisan filament:assets`。`php artisan filament:install` 命令将 `@php artisan filament:upgrade` 添加到应用程序 `composer.json` 文件中的 `post-autoload-dump` 脚本中，每次 Compoer 转储自动加载器时，该文件都会为你运行 `filament:assets` 命令。

@@ -90,6 +90,6 @@ public function productSchema(Schema $schema): Schema
     如果你在 Schema 中使用其他 [Filament 组件](overview#包组件)，请确保同时安装并集成对应的包。
 </Aside>
 
-## Security considerations for file uploads
+## 文件上传的安全注意事项
 
-The `InteractsWithSchemas` trait exposes Livewire's file upload RPC methods on every component that uses it — whether or not the component's schema contains an upload field. If your Livewire component is reachable to users you do not want uploading arbitrary files, add the `RestrictsFileUploadsToSchemaComponents` trait. See [Restricting Livewire file uploads to schema components](../advanced/security#restricting-livewire-file-uploads-to-schema-components) for details.
+`InteractsWithSchemas` trait 会向所有使用它的组件暴露 Livewire 的文件上传 RPC 方法——无论该组件的 schema 中是否包含上传字段。如果你的 Livewire 组件可被不应上传任意文件的用户访问，请添加 `RestrictsFileUploadsToSchemaComponents` trait。详情请参阅 [将 Livewire 文件上传限制为仅限 schema 组件](../advanced/security#将-livewire-文件上传限制为仅限-schema-组件)。

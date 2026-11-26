@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/forms/docs/10-rich-editor.md"
-title: Rich editor
+title: 富文本编辑器
 ---
 import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
@@ -19,17 +19,17 @@ RichEditor::make('content')
 
 <AutoScreenshot name="forms/fields/rich-editor/simple" alt="Rich editor" version="5.x" />
 
-## Configuring Livewire's maximum nesting depth
+## 配置 Livewire 最大嵌套深度
 
-The rich editor synchronizes its TipTap document with Livewire as nested data. Livewire limits nested property paths to 10 levels by default, which may not be enough for structures such as lists and tables. If you encounter a `Livewire\Exceptions\MaxNestingDepthExceededException` and your application does not already have a `config/livewire.php` file, publish Livewire's configuration file:
+富文本编辑器将其 TipTap 文档作为嵌套数据与 Livewire 同步。Livewire 默认将嵌套属性路径限制为 10 层，对于列表和表格等结构，这可能不够用。如果遇到 `Livewire\Exceptions\MaxNestingDepthExceededException` 异常，且你的应用中尚无 `config/livewire.php` 文件，请发布 Livewire 的配置文件：
 
 ```bash
 php artisan livewire:publish --config
 ```
 
-The command overwrites an existing `config/livewire.php` file, so skip it if you have already published the configuration.
+该命令会覆盖现有的 `config/livewire.php` 文件，因此如果你已经发布了该配置文件，请跳过此步骤。
 
-Then, increase the existing `max_nesting_depth` setting in `config/livewire.php`. For example, a depth of 32 allows room for deeply nested rich content:
+接下来，调大 `config/livewire.php` 中现有的 `max_nesting_depth` 设置。例如，将深度设置为 32 可以容纳深度嵌套的富文本内容：
 
 ```php
 'payload' => [
@@ -38,7 +38,7 @@ Then, increase the existing `max_nesting_depth` setting in `config/livewire.php`
 ],
 ```
 
-Only change the `max_nesting_depth` value in the existing `payload` array, so that you preserve Livewire's other version-specific payload settings.
+仅修改现有 `payload` 数组中的 `max_nesting_depth` 值，以保留 Livewire 其他特定于版本的 payload 设置。
 
 ## 将内容存储为 JSON
 
@@ -99,9 +99,9 @@ RichEditor::make('content')
 Toolbar 中可以引入的其他组件：
 
 - `h1` - 将 "h1" 标签应用到文本中。
-- `h4` - Applies the "h4" tag to the text.
-- `h5` - Applies the "h5" tag to the text.
-- `h6` - Applies the "h6" tag to the text.
+- `h4` - 将 "h4" 标签应用到文本中。
+- `h5` - 将 "h5" 标签应用到文本中。
+- `h6` - 将 "h6" 标签应用到文本中。
 - `alignJustify` - 对齐文本。
 - `clearFormatting` - Clears all formatting from the selected text.
 - `details` - Inserts a `<details>` tag, which allows users to create collapsible sections in their content.
@@ -129,13 +129,13 @@ Toolbar 中可以引入的其他组件：
 
 <UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`toolbarButtons()` 方法也接收函数来计算它的值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
-### Customizing floating toolbars
+### 自定义浮动工具栏
 
-If your toolbar is too full, you can use a floating toolbar to show certain tools in a toolbar below the cursor, only when the user is inside a specific node type. This allows you to keep the main toolbar clean while still providing access to additional tools when needed.
+如果工具栏内容过于拥挤，可以使用浮动工具栏——即仅当光标位于特定类型的节点内时，在光标下方显示的工具栏。这样既能保持主工具栏整洁，又能确保在需要时可以使用其他工具。
 
-You can customize the floating toolbars that appear when your cursor is placed inside a specific node by using the `floatingToolbars()` method.
+你可以使用 `floatingToolbars()` 方法，自定义光标置于特定节点内时显示的浮动工具栏。
 
-In the example below, a floating toolbar appears when the cursor is inside a paragraph node. It shows bold, italic, and similar buttons. When the cursor is in a heading node, it displays heading-related buttons, and when inside a table, it shows table-specific controls.
+在下方的示例中，当光标位于段落节点内时，会显示一个包含加粗、斜体等按钮的浮动工具栏；当光标位于标题节点内时，显示与标题相关的按钮；而当光标位于表格内时，则显示针对表格的控制选项。
 
 ```php
 use Filament\Forms\Components\RichEditor;
@@ -160,9 +160,9 @@ RichEditor::make('content')
 
 <AutoScreenshot name="forms/fields/rich-editor/floating-toolbar" alt="Rich editor with floating toolbar below selected text" version="5.x" />
 
-### Grouping toolbar buttons into dropdowns
+### 将工具栏按钮组合为下拉菜单
 
-You may group related toolbar buttons into a dropdown menu using `ToolbarButtonGroup`. The first argument is a label used for the dropdown's tooltip and accessibility, and the second argument is an array of button names to include in the dropdown:
+你可以使用 `ToolbarButtonGroup` 将相关的工具栏按钮组合成一个下拉菜单。第一个参数是用于下拉菜单工具提示（tooltip）和无障碍的标签，第二个参数是包含在下拉菜单中的按钮名称数组：
 
 ```php
 use Filament\Forms\Components\RichEditor;
@@ -178,9 +178,9 @@ RichEditor::make('content')
     ])
 ```
 
-By default, the first button's icon is used as the dropdown trigger, and it updates reactively to reflect the currently active button. Clicking on the trigger reveals the grouped buttons.
+默认情况下，第一个按钮的图标被用作下拉触发器，并会根据当前激活的按钮动态更新。点击该触发器即可显示分组的按钮。
 
-You can set a fixed icon for the dropdown trigger using the `icon()` method. When a custom icon is set, the trigger icon remains static and does not change based on the active button:
+你可以使用 `icon()` 方法为下拉触发器设置固定图标。一旦设置了自定义图标，触发器图标将保持固定，不会随激活按钮的变化而改变：
 
 ```php
 use Filament\Forms\Components\RichEditor;
@@ -198,9 +198,9 @@ RichEditor::make('content')
 
 <AutoScreenshot name="forms/fields/rich-editor/toolbar-button-group-open" alt="Rich editor with an open toolbar button group dropdown" version="5.x" />
 
-### Using textual dropdown toolbar buttons
+### 使用文本化的工具栏下拉按钮
 
-By default, dropdown toolbar buttons display icons only. If you'd like to show text labels alongside icons in the dropdown items, you can use the `textualButtons()` method on a `ToolbarButtonGroup`:
+默认情况下，工具栏下拉按钮仅显示图标。如果你希望在下拉选项中同时显示图标和文本标签，可以在 `ToolbarButtonGroup` 上使用 `textualButtons()` 方法：
 
 ```php
 use Filament\Forms\Components\RichEditor;
@@ -218,11 +218,11 @@ RichEditor::make('content')
 
 <AutoScreenshot name="forms/fields/rich-editor/textual-toolbar-button-group-open" alt="Rich editor with an open textual toolbar button group dropdown" version="5.x" />
 
-In this example, the `Paragraph` dropdown items display their icon alongside a text label (e.g., "Paragraph", "Heading 1"). The `Alignment` dropdown remains icon-only.
+本例中，`Paragraph` 下拉菜单的选项同时显示图标和文本标签(e.g., "Paragraph", "Heading 1")，而 `Alignment` 下拉菜单则仍然仅显示图标。
 
-## Setting the height
+## 设置高度
 
-You may control the editor's height by defining the `minHeight()` and `maxHeight()` methods, which accept any CSS length value:
+你可以通过定义 `minHeight()` 和 `maxHeight()` 方法来控制编辑器的高度，这些方法接受任何 CSS 长度值：
 
 ```php
 use Filament\Forms\Components\RichEditor;
@@ -232,15 +232,15 @@ RichEditor::make('content')
     ->maxHeight('24rem')
 ```
 
-The editor has a minimum height of `10rem` by default. Once the content exceeds `maxHeight()`, the editor stops growing and becomes scrollable. Each method may be used on its own — `minHeight()` sets a starting height while still allowing the editor to grow, and `maxHeight()` caps how tall it may become. Pass `null` to `minHeight()` to use the editor's intrinsic `3rem` minimum height, or to `maxHeight()` to remove the cap. These constraints also apply when the editor is disabled.
+编辑器默认的最小高度为 `10rem`。当内容高度超过 `maxHeight()` 设定的值时，编辑器将停止自动增高并变为可滚动状态。这两个方法既可以单独使用，也可以组合使用：`minHeight()` 用于设定初始高度（同时允许编辑器继续增高），而 `maxHeight()` 则用于限制编辑器的最大高度。向 `minHeight()` 传入 `null` 可恢复编辑器默认的 `3rem` 最小高度，向 `maxHeight()` 传入 `null` 则可取消最大高度限制。即使在编辑器处于禁用状态时，这些限制依然有效。
 
 <UtilityInjection set="formFields" version="5.x">As well as allowing static values, the `minHeight()` and `maxHeight()` methods also accept functions to dynamically calculate them. You can inject various utilities into the functions as parameters.</UtilityInjection>
 
-## Customizing text colors
+## 自定义文本颜色
 
-The rich editor includes a text color tool for styling inline text. By default, it uses the [Tailwind CSS color palette](https://tailwindcss.com/docs/colors). In light mode, the 600 shades are applied to text, and in dark mode, the 400 shades are used.
+富文本编辑器包含一个用于设置行内文本样式的颜色工具。默认情况下，它使用 [Tailwind CSS 调色板](https://tailwindcss.com/docs/colors)。在浅色模式下，文本使用 600 阶色值；在深色模式下，则使用 400 阶色值。
 
-You can customize which colors are available in the picker using the `textColors()` method:
+你可以使用 `textColors()` 方法自定义颜色选择器中可用的颜色：
 
 ```php
 use Filament\Forms\Components\RichEditor;
@@ -255,7 +255,7 @@ RichEditor::make('content')
 
 <AutoScreenshot name="forms/fields/rich-editor/text-colors" alt="Rich editor text color picker modal" version="5.x" />
 
-If you would like to define different colors for light and dark mode, you can use the a `TextColor` object to define the color:
+如果你希望为浅色模式和深色模式定义不同的颜色，可以使用 `TextColor` 对象来定义颜色：
 
 ```php
 use Filament\Forms\Components\RichEditor;
@@ -268,7 +268,7 @@ RichEditor::make('content')
     ])
 ```
 
-If you would like to add new colors onto the existing Tailwind palette, you can merge your colors into the `TextColor::getDefaults()` array:
+如果你希望在现有的 Tailwind 調色板中添加新颜色，可以将你的颜色合并到 `TextColor::getDefaults()` 数组中：
 
 ```php
 use Filament\Forms\Components\RichEditor;
@@ -282,11 +282,11 @@ RichEditor::make('content')
     ])
 ```
 
-When you use a `TextColor` object, the key of the array becomes the stored `data-color` attribute on the `<span>` tag, allowing you to reference the color in your CSS if needed. When you use the color as the array values, the actual color value (e.g., a HEX string) is stored as the `data-color` attribute.
+使用 `TextColor` 对象时，数组的键（key）会作为 `<span>` 标签上的 `data-color` 属性进行存储，从而允许你在 CSS 中引用该颜色。若将颜色直接作为数组的值（value），则实际的颜色值（例如 HEX 字符串）会被存储为 `data-color` 属性。
 
-You can also pass `textColors()` to the [content renderer](#rendering-rich-content) and [rich content attribute](#registering-rich-content-attributes) so that server-side rendering matches your editor configuration.
+你还可以将 `textColors()` 传递给[内容渲染器](#渲染富文本内容)和[富文本内容属性](#注册富文本内容属性)，以确保服务端渲染与编辑器配置保持一致。
 
-You can also allow users to pick custom colors that aren't in the predefined list by using the `customTextColors()` method:
+此外，你还可以使用 `customTextColors()` 方法，允许用户选择预定义列表之外的自定义颜色：
 
 ```php
 use Filament\Forms\Components\RichEditor;
@@ -298,7 +298,7 @@ RichEditor::make('content')
     ->customTextColors()
 ```
 
-You do not need to use `customTextColors()` on the [content renderer](#rendering-rich-content), as it will automatically render any custom colors that are used in the content.
+您无需在[富文本内容渲染器](#渲染富文本内容)上使用 `customTextColors()`，因为它会自动渲染内容中使用的任何自定义颜色。
 
 ## 渲染富文本内容
 
@@ -355,7 +355,7 @@ RichContentRenderer::make($record->content)
     ->toHtml()
 ```
 
-If you are using [custom text colors](#customizing-text-colors), you can pass an array of colors to the renderer to ensure that the colors are rendered correctly:
+如果你使用了[自定义文本颜色](#自定义文本颜色)，可以向渲染器传入一个颜色数组，以确保颜色能被正确渲染：
 
 ```php
 use Filament\Forms\Components\RichEditor\RichContentRenderer;
@@ -368,11 +368,11 @@ RichContentRenderer::make($record->content)
     ->toHtml();
 ```
 
-### Styling the rendered content
+### 设置渲染内容的样式
 
-The rich editor HTML uses a combination of HTML elements, CSS classes, and inline styles to style the content, depending on the features used in the editor. If you render the content in a Filament table column or infolist entry with `prose()`, Filament will automatically apply the necessary styles for you. If you are outputting the content in your own Blade view, you may need to add some additional styles to ensure that the content is styled correctly.
+富文本编辑器生成的 HTML 会结合 HTML 元素、CSS 类名和行内样式来渲染内容，具体取决于编辑器中使用的功能。如果你在 Filament 表格列或信息列表条目中使用 `prose()` 来渲染内容，Filament 会自动应用必要的样式。如果你是在自定义的 Blade 视图中输出内容，则可能需要添加一些额外的样式，以确保内容渲染正确。
 
-One way of styling the content is to use [Tailwind CSS Typography](https://tailwindcss.com/docs/typography-plugin). This plugin provides a set of pre-defined styles for common HTML elements, such as headings, paragraphs, lists, and tables. You can apply these styles to a container element using the `prose` class:
+设置内容样式的一种方法是使用 [Tailwind CSS Typography](https://tailwindcss.com/docs/typography-plugin) 插件。该插件为常见的 HTML 元素（如标题、段落、列表和表格）提供了一套预定义的样式。你可以通过在容器元素上应用 `prose` 类名来使用这些样式：
 
 ```blade
 <div class="prose dark:prose-invert">
@@ -380,7 +380,7 @@ One way of styling the content is to use [Tailwind CSS Typography](https://tailw
 </div>
 ```
 
-However, some features, such as the grid layout and text colors, require additional styles that are not included in the Tailwind CSS Typography plugin. Filament also includes its own `fi-prose` CSS class that adds these additional styles. Any app that loads Filament's `vendor/filament/support/resources/css/index.css` CSS will have access to this class. The styling is different to the `prose` class, but fits with Filament's design system better:
+不过，诸如网格布局和文本颜色等特性，需要 Tailwind CSS Typography 插件未包含的额外样式。Filament 提供了自带的 `fi-prose` CSS 类来应用这些额外样式；任何加载了 Filament 的 `vendor/filament/support/resources/css/index.css` 文件的应用均可使用该类。虽然其样式与 `prose` 类有所不同，但与 Filament 的设计系统更为契合：
 
 ```blade
 <div class="fi-prose">
@@ -401,7 +401,7 @@ However, some features, such as the grid layout and text colors, require additio
 如果你[将内容存储为 JSON](#将内容存储为-json)而非 HTML，或者你的内容需要处理以注入[私有图像 URL](#在编辑器中使用私有图像)或类似行为，你可以使用[内容渲染器](#渲染富文本内容)以输出 HTML。这将为你自动净化 HTML，因此你无需为此担心。
 
 <Aside variant="danger">
-    Filament's built-in HTML sanitizer permits inline `style` attributes in order to support rich text formatting features such as font colors, text highlighting, and image sizing. This means that CSS properties like `background: url(...)` or `position: fixed` will not be stripped from sanitized HTML. If your content comes from untrusted users, you should consider restricting the default configuration. See the [security documentation](../advanced/security#customizing-the-sanitizer) for details on how to customize the sanitizer.
+    Filament 内置的 HTML 净化器允许使用行内 `style` 属性，以支持字体颜色、文本高亮和图像尺寸调整等富文本格式功能。这意味着诸如 `background: url(...)` 或 `position: fixed` 之类的 CSS 属性不会在 HTML 清洗过程中被移除。如果你的内容来自不可信用户，建议考虑限制默认配置。有关如何自定义清洗器的详细信息，请参阅[安全文档](../advanced/security#自定义净化器)。
 </Aside>
 
 ## 上传图片到编辑器
@@ -438,11 +438,11 @@ RichContentRenderer::make($record->content)
     ->toHtml()
 ```
 
-### Securing file attachment IDs
+### 保护文件附件 ID
 
-The `data-id` attribute on an image node is an identifier for a file on the configured disk. When the content is rendered, Filament generates a URL for it — a signed temporary URL if the visibility is `private`. Like any other Livewire form field value, the content and its `data-id` attributes are controlled by the client: a request can be intercepted to change a `data-id` to any other identifier on the same disk. If the disk also stores files belonging to other users or records, an attacker could otherwise cause the rendered content to reference (and serve a signed URL for) someone else's file.
+图像节点上的 `data-id` 属性是配置存储磁盘上某个文件的标识符。当内容进行渲染时，Filament 会为其生成一个 URL——如果可见性设置为 `private`（私有），则生成签名的临时 URL。与其他任何 Livewire 表单字段值一样，该内容及其 `data-id` 属性均由客户端控制：攻击者可以拦截请求，将 `data-id` 修改为同一磁盘上的其他任意标识符。如果该磁盘同时也存储了属于其他用户或记录的文件，攻击者便可能导致渲染后的内容引用（并获取签名 URL）他人的文件。
 
-Filament allows this by default because legitimate features depend on it — for example, an action that inserts an image from a pre-existing library, or a "copy from another record" button. If none of your editors rely on such a flow, call `preventFileAttachmentPathTampering()` on the field to enable a built-in check:
+Filament 默认允许这种行为，因为某些合法功能依赖于它——例如，从现有库中插入图像的操作，或“从其他记录复制”的按钮。如果你的编辑器功能不依赖此类流程，可以在该字段上调用 ​​`preventFileAttachmentPathTampering()` 以启用内置检查：
 
 ```php
 use Filament\Forms\Components\RichEditor;
@@ -451,9 +451,9 @@ RichEditor::make('content')
     ->preventFileAttachmentPathTampering()
 ```
 
-Filament parses the record's original content (via `$record->getOriginal()` for the attribute matching the field name) and allows only the `data-id` values already present. Any other existing `data-id` causes the field to fail validation, so the record is never saved with a tampered value. Newly uploaded images always pass through.
+Filament 会解析记录的原始内容（针对与字段名匹配的属性，通过 `$record->getOriginal()` 获取），并仅允许使用已存在的 `data-id` 值。任何其他 `data-id` 都会导致字段验证失败，从而确保记录不会保存被篡改过的值；而新上传的图片则始终会被允许通过。
 
-The default file attachment provider performs no per-record scoping — any `data-id` that resolves to a file on the configured disk is accepted unless you enable `preventFileAttachmentPathTampering()` (or isolate uploads at the disk/directory level). If instead you are using the [`spatie/laravel-medialibrary` plugin](https://filamentphp.com/plugins/filament-spatie-media-library#using-media-library-for-rich-editor-file-attachments) as the file attachment provider, this protection is already implicit — it looks up each `data-id` against the record's own media collection via `$media->has($file)`, so a `data-id` for another record's media is rejected automatically.
+默认的文件附件提供者不会执行针对单条记录的范围限制——只要 `data-id` 对应于配置存储磁盘上的某个文件，它就会被接受，除非你启用了 `preventFileAttachmentPathTampering()`（或者在磁盘/目录级别隔离了上传内容）。如果你改用 [`spatie/laravel-medialibrary` 插件](https://filamentphp.com/plugins/filament-spatie-media-library#using-media-library-for-rich-editor-file-attachments)作为文件附件提供者，则该保护机制已内置其中：它会通过 `$media->has($file)` 针对记录自身的媒体集合来校验每个 `data-id`，因此属于其他记录媒体的 `data-id` 会被自动拒绝。
 
 <Aside variant="warning">
     `preventFileAttachmentPathTampering()` needs a record on the form. Without one — for example, on a create page — every existing `data-id` fails validation unless the [`allowFilePathUsing`](#allowing-additional-data-id-values-with-a-callback) callback approves it. New uploads are unaffected.
@@ -498,7 +498,7 @@ RichEditor::make('content')
     ])
 ```
 
-### Validating uploaded images
+### 验证上传图片
 
 You may use the `fileAttachmentsAcceptedFileTypes()` method to control a list of accepted mime types for uploaded images. By default, `image/png`, `image/jpeg`, `image/gif`, and `image/webp` are accepted:
 
@@ -518,9 +518,9 @@ RichEditor::make('content')
     ->fileAttachmentsMaxSize(5120) // 5 MB
 ```
 
-### Allowing users to resize images
+### 允许用户调整图片大小
 
-By default, images in the editor cannot be resized by the user. You may enable image resizing using the `resizableImages()` method:
+默认情况下，编辑器中的图片无法由用户调整大小。你可以使用 `resizableImages()` 方法启用图片大小调整功能：
 
 ```php
 use Filament\Forms\Components\RichEditor;
@@ -529,7 +529,7 @@ RichEditor::make('content')
     ->resizableImages()
 ```
 
-When enabled, users can resize images by clicking on them and dragging the resize handles. The aspect ratio is always preserved when resizing.
+启用此功能后，用户可以通过点击图片并拖动调整大小的控制柄来改变图片尺寸。在调整大小时，图片始终保持纵横比不变。
 
 <UtilityInjection set="formFields" version="5.x">As well as allowing a static value, the `resizableImages()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
@@ -549,7 +549,7 @@ RichEditor::make('content')
 
 <AutoScreenshot name="forms/fields/rich-editor/custom-blocks" alt="Rich editor with custom blocks panel open" version="5.x" />
 
-To create a custom block, you can use the following command:
+要创建自定义 Block，请使用如下命令：
 
 ```bash
 php artisan make:filament-rich-content-custom-block HeroBlock
@@ -697,9 +697,9 @@ RichContentRenderer::make($record->content)
     ->toHtml()
 ```
 
-### Grouping custom blocks
+### 自定义 Block 分组
 
-You can organize custom blocks into groups using string keys in the `customBlocks()` array. Blocks passed directly (without a string key) are ungrouped and appear first in the panel:
+你可以使用 `customBlocks()` 数组中的字符串键将自定义 Block 进行分组。直接传入（不带字符串键）的 Block 将不进行分组，并显示在面板的最上方：
 
 ```php
 use Filament\Forms\Components\RichEditor;
@@ -994,7 +994,7 @@ RichContentRenderer::make($record->content)
 
 ## 注册富文本内容属性
 
-富文本编辑器配置中有一些元素同时适用于编辑器和渲染器。例如，如果你使用了[私有图片](#在编辑器中使用私有图像)、[自定义 Block](#使用自定义-block)、[合并标签](#使用合并标签)、[mentions](#using-mentions)或[插件](#扩展富文本编辑器)，则需要确保在两个地方使用相同的配置。为此，Filament 提供了一种注册富文本内容属性的方法，这些属性可以在编辑器和渲染器中使用。If a plugin implements `HasFileAttachmentProvider`, the file attachment provider is automatically resolved from the plugin, so you do not need to call `fileAttachmentProvider()` on the attribute or on the renderer.
+富文本编辑器配置中有一些元素同时适用于编辑器和渲染器。例如，如果你使用了[私有图片](#在编辑器中使用私有图像)、[自定义 Block](#使用自定义-block)、[合并标签](#使用合并标签)、[mentions](#using-mentions)或[插件](#扩展富文本编辑器)，则需要确保在两个地方使用相同的配置。为此，Filament 提供了一种注册富文本内容属性的方法，这些属性可以在编辑器和渲染器中使用。如果插件实现了 `HasFileAttachmentProvider`，系统会自动从该插件解析出文件附件提供者，因此你无需在属性或渲染器上调用 `fileAttachmentProvider()`。
 
 要在 Eloquent 模型上注册富文本内容属性，你应该使用 `InteractsWithRichContent` trait 并实现 `HasRichContent` 接口。这样你就可以在 `setUpRichContent()` 方法中注册这些属性：
 

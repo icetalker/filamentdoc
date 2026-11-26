@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/infolists/docs/01-overview.md"
-title: Overview
+title: 概述
 ---
 import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
@@ -11,11 +11,11 @@ import UtilityInjection from "@components/UtilityInjection.astro"
 
 <AutoScreenshot name="infolists/overview" alt="Product infolist example" version="5.x" />
 
-Filament's infolists package lets you display a read-only list of data for a specific entity. It's integrated into other Filament packages, such as inside [panel resources](../resources), [relation managers](../resources/managing-relationships), and [action modals](../actions). Understanding how to use the infolist builder will save you time when building custom Livewire applications or working with other Filament features.
+Filament 的 `infolists` 包允许你让特定实体展示只读数据列表。它已集成到 Filament 的其他组件包中，比如，[面板资源](../resources)、[关联管理器](../resources/managing-relationships) 和 [操作模态框](../actions)。掌握 Infolist 构建器的使用方法，将有助于你在构建自定义 Livewire 应用或使用其他 Filament 功能时提高效率。
 
-This guide covers the fundamentals of building infolists with Filament. If you want to add an infolist to your own Livewire component, [start here](../components/infolist) before continuing. If you're adding an infolist to a [panel resource](../resources), or using another Filament package, you're ready to begin!
+本指南涵盖了使用 Filament 构建 Infolist 的基础知识。如果你希望在自己的 Livewire 组件中添加 Infolist，请先参阅 [此处](../components/infolist) 的内容。如果你是要向 [面板资源 ](../resources) 添加 Infolist，或者正在使用其他 Filament 包，那么现在就可以开始了！
 
-## Defining entries
+## 定义 Entry
 
 Entry 类可以在 `Filament\Infolists\Components` 命名空间中找到。它们位于组件的 Schema 数组中。Filament 包含许多内置的 Entry：
 

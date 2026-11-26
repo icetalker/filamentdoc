@@ -64,7 +64,7 @@ Filament 生成的大部分文件都是 PHP 类。Filament 使用 [`nette/php-ge
 
 要启用修改文件生成方式的能力，你需要识别正确的类生成器(详见上述列表)。
 
-要对其进行替换，请创建一个新类，使之继承你想替换的类生成器。比如，如果你想替换  `ResourceClassGenerator`，请生成新类如下：
+要对其进行替换，请创建一个新类，使之继承你想替换的类生成器。比如，如果你想替换 `ResourceClassGenerator`，请生成新类如下：
 
 ```php
 namespace App\Filament\Commands\FileGenerators\Resources;
@@ -133,7 +133,7 @@ protected function configureNavigationIconProperty(Property $property): void
 
 ## 向类中添加新属性或方法
 
-要添加新属性或方法到类中，你可以在  `addPropertiesToClass()` 或 `addMethodsToClass()` 中实现。要继承已有的属性，而不是替换，请确保调用在方法的起始位置调用 `parent::addPropertiesToClass()` 或者 `parent::addMethodsToClass()`。比如，下例展示了如何添加新属性到资源类中：
+要添加新属性或方法到类中，你可以在 `addPropertiesToClass()` 或 `addMethodsToClass()` 中实现。要继承已有的属性，而不是替换，请确保调用在方法的起始位置调用 `parent::addPropertiesToClass()` 或者 `parent::addMethodsToClass()`。比如，下例展示了如何添加新属性到资源类中：
 
 ```php
 use Nette\PhpGenerator\ClassType;

@@ -1,4 +1,5 @@
 ---
+sidebar_position: 6
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/forms/docs/06-checkbox-list.md"
 title: Checkbox list
@@ -334,9 +335,9 @@ CheckboxList::make('authors')
 
 <UtilityInjection set="formFields" version="5.x" extras="Eloquent record;;Illuminate\Database\Eloquent\Model;;$record;;The Eloquent record to get the option label for.">`getOptionLabelFromRecordUsing()` 方法可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
-### Customizing the relationship option descriptions
+### 自定义关联选项的描述
 
-If you'd like to customize the description of each option, you can use the `getOptionDescriptionFromRecordUsing()` method to transform an option's Eloquent model into a description:
+如果你希望自定义每个选项的描述，可以使用 `getOptionDescriptionFromRecordUsing()` 方法，将选项对应的 Eloquent 模型转换为描述：
 
 ```php
 use Filament\Forms\Components\CheckboxList;
@@ -350,7 +351,7 @@ CheckboxList::make('authors')
     ->getOptionDescriptionFromRecordUsing(fn (Model $record) => $record->notes)
 ```
 
-<UtilityInjection set="formFields" version="5.x" extras="Eloquent record;;Illuminate\Database\Eloquent\Model;;$record;;The Eloquent record to get the option description for.">The `getOptionDescriptionFromRecordUsing()` method can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x" extras="Eloquent record;;Illuminate\Database\Eloquent\Model;;$record;;The Eloquent record to get the option description for.">`getOptionDescriptionFromRecordUsing()` 方法可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
 ### 将中间表数据保存到关联
 

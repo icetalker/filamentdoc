@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/13-deployment.md"
-title: Deploying to production
+title: 部署到生产环境
 ---
 import Aside from "@components/Aside.astro"
 
@@ -9,7 +9,7 @@ import Aside from "@components/Aside.astro"
 
 将一个使用 Filament 的 Laravel 应用部署到生产环境与部署其他 Laravel 应用相似。不过，对于 Filament 面板，还有一些额外的步骤来确保性能及安全上的优化
 
-For tips focused on local development performance, see [Optimizing local development](introduction/optimizing-local-development).
+对于本地开发性能小技巧，请查看[优化本地开发](introduction/optimizing-local-development)。
 
 ## 确保用户有权限访问面板
 
@@ -49,17 +49,17 @@ php artisan filament:optimize-clear
 
 #### 缓存 Blade 图标
 
-如果你未使用 [`filament:optimize` 命令](#生产环境中优化-filament)，你可能希望在本地环境中和部署脚本中运行 `php artisan icons:cache`。这是因为 Filament 使用了 [Blade Icons](https://blade-ui-kit.com/blade-icons) 包，缓存可以大大提升性能。
+如果你未使用 [`filament:optimize` 命令](#生产环境中优化-filament)，你可能希望在本地环境中和部署脚本中运行 `php artisan icons:cache`。这是因为 Filament 使用了 [Blade 图标](https://blade-ui-kit.com/blade-icons) 包，缓存可以大大提升性能。
 
 ### 服务器启用 OPcache
 
-To check if [OPcache](https://www.php.net/manual/en/book.opcache.php) is enabled, run:
+要检测 [OPcache](https://www.php.net/manual/en/book.opcache.php) 是否启用，请运行：
 
 ```bash
 php -r "echo 'opcache.enable => ' . ini_get('opcache.enable') . PHP_EOL;"
 ```
 
-You should see `opcache.enable => 1`. If not, enable it by adding the following line to your `php.ini`:
+你可以看到 `opcache.enable => 1`。如果没有，请将下面内容添加到 `php.ini` 中：
 
 ```ini
 opcache.enable=1 # Enable OPcache

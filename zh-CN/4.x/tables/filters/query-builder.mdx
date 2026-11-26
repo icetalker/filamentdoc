@@ -352,7 +352,7 @@ TextConstraint::make('author')
 
 ## 重写默认操作符
 
-每个约束都有一组默认的操作符，你可以使用 `opearator()` 方法对其进行自定义：
+每个约束都有一组默认的操作符，你可以使用 `opearators()` 方法对其进行自定义：
 
 ```php
 use Filament\Tables\Filters\QueryBuilder\Constraints\Operators\IsFilledOperator;
@@ -451,7 +451,7 @@ Operator::make('subscribed')
     )),
 ```
 
-本例中，操作符能够基于认证用户是否订阅该记录来过滤记录。订阅在表格的 `subscriptions` 关联中重新排序。
+本例中，操作符能够基于认证用户是否订阅该记录来过滤记录。订阅在表格的 `subscriptions` 关联中记录。
 
 `baseQuery()` 方法用于定义过滤记录的查询。当选中 "Subscribed" 选项时，`$isInverse` 参数为 `false`，而选中 `Not subscribed` 选项时，则为 `true`。该函数应用于表格的基础查询，其中可以使用 `whereHas()`。如果函数不需要应用到表格的基础查询，比如使用简单的 `where()` 或 `whereIn()`，你可以使用 `query()` 方法取代，它的好处是能够在嵌套的 "OR" 分组中使用。
 

@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/notifications/docs/02-database-notifications.md"
-title: Database notifications
+title: 数据库通知
 ---
 import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
@@ -81,11 +81,11 @@ public function toDatabase(User $notifiable): array
 }
 ```
 
-## Moving the database notifications trigger to the panel sidebar
+## 将数据库通知触发器移至面板侧边栏
 
-By default, the database notifications trigger is positioned in the topbar. If the topbar is disabled, it is added to the sidebar.
+默认情况下，数据库通知触发器位于顶部栏中。如果禁用了顶部栏，它会被移至侧边栏。
 
-You can choose to always move it to the sidebar by passing a `position` argument to the `databaseNotifications()` method in the [configuration](../panel-configuration):
+你可以通过在[配置](../panel-configuration)中的 `databaseNotifications()` 方法里传入 `position` 参数，选择始终将其放置在侧边栏：
 
 ```php
 use Filament\Enums\DatabaseNotificationsPosition;

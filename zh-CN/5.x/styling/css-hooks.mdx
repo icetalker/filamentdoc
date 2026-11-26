@@ -2,7 +2,7 @@
 sidebar_position: 2
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/08-styling/02-css-hooks.md"
-title: CSS hooks
+title: CSS 钩子
 ---
 
 ## 简介
@@ -51,7 +51,7 @@ Filament 使用 CSS “钩子”类来允许使用 CSS 自定义各种 HTML 元�
 }
 ```
 
-A few parts of the UI cannot be styled with a hook class at all, because they are painted onto a `<canvas>` rather than built from HTML elements. [Chart widgets](../widgets/charts#styling-charts-in-a-theme) and the [charts inside stats](../widgets/stats-overview#styling-stat-charts-in-a-theme) expose those parts as CSS custom properties instead.
+有部分 UI 无法使用钩子类关联样式，因为它们是在 `<canvas>` 上绘制的，而非基于 HTML 元素构建。[图表 Widget](../widgets/charts#styling-charts-in-a-theme) 和[统计 Widget 中的图表](../widgets/stats-overview#styling-stat-charts-in-a-theme)将这些部分暴露成自定义 CSS 属性。 
 
 ## 常见的钩子类缩写
 

@@ -1,4 +1,5 @@
 ---
+sidebar_position: 3
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/widgets/docs/03-charts.md"
 title: 图表 Widget
@@ -70,11 +71,11 @@ class BlogPostsChart extends ChartWidget
 - Radar chart - [Chart.js 文档](https://www.chartjs.org/docs/latest/charts/radar)
 - Scatter chart - [Chart.js 文档](https://www.chartjs.org/docs/latest/charts/scatter)
 
-For example, you could use a bar chart by returning `'bar'` from the `getType()` method:
+比如，你可以通过从 `getType()` 方法返回 `'bar'` 来使用条形图：
 
 <AutoScreenshot name="widgets/chart/bar" alt="Bar chart" version="5.x" />
 
-Here are examples of the other available chart types:
+以下是其他可用图表类型示例：
 
 <AutoScreenshot name="widgets/chart/pie" alt="Pie chart" version="5.x" />
 
@@ -149,7 +150,7 @@ protected function getData(): array
 
 ## 过滤图表数据
 
-### Basic Select filter
+### 基础 Select 过滤器
 
 你可以设置图表过滤器，用以调整图表上显示的数据。通常用来调整图表数据渲染的时间周期：
 
@@ -187,14 +188,14 @@ protected function getData(): array
 <AutoScreenshot name="widgets/chart/filter" alt="Chart with filter" version="5.x" />
 
 <Aside variant="danger">
-    The `$filter` property is user-controllable. Although the `<select>` element only offers the keys returned from `getFilters()`, a crafted request can set `$this->filter` to any string, so it is not limited to those keys. You must ensure the value is valid before using it in a query — for example, by checking it against the keys of `getFilters()`, or by using a `match` expression with a safe default. Never interpolate `$this->filter` directly into a raw query.
+    `$filter` 属性是用户可控的。虽然 `<select>` 元素只提供从 `getFilters()` 返回的键，但手动编制的请求可以将 `$this->filter` 设置为任何字符串，因此它不限于这些键。 在查询中使用该值之前，必须确保其有效，例如，通过将其与 `getFilters()` 的键进行比对，或使用具有安全默认值的 `match` 表达式。切勿在原始查询中直接插入 `$this->filter`。
 </Aside>
 
-### Custom filters
+### 自定义过滤器
 
-You can use [schema components](../schemas) to build custom filters for your chart widget. This approach offers a more flexible way to define filters.
+你可以使用 [Schema 组件](../schemas) 为图表组件构建自定义过滤器。这种方法提供了一种更灵活的过滤器定义方式。
 
-To get started, use the `HasFiltersSchema` trait and implement the `filtersSchema()` method:
+要开始使用，请使用 `HasFiltersSchema` trait 并实现 `filtersSchema()` 方法：
 
 ```php
 use Filament\Forms\Components\DatePicker;
@@ -219,7 +220,7 @@ class BlogPostsChart extends ChartWidget
 }
 ```
 
-The filter values are accessible via the `$this->filters` array. You can use these values inside your `getData()` method:
+过滤器的值可以通过 `$this->filters` 数组访问。你可以在 `getData()` 方法中使用这些值：
 
 ```php
 protected function getData(): array
@@ -233,23 +234,23 @@ protected function getData(): array
 }
 ```
 
-The `$this->filters` array will always reflect the current form data. Please note that this data is not validated, as it is available live and not intended to be used for anything other than querying the database. You must ensure that the data is valid before using it.
+`$this->filters` 数组始终反映当前表单数据。请注意，这些数据未经验证，由于它们是实时，仅用于查询数据库，不可用于其他任何用途。你必须在使用之前确保数据有效。
 
 <AutoScreenshot name="widgets/chart/custom-filters" alt="Chart with custom filters" version="5.x" />
 
 <Aside variant="info">
-    If you want to add filters that apply to multiple widgets at once, see [filtering widget data](overview#filtering-widget-data) in the dashboard.
+    如果你想一次性同时添加适用于多个 widget 的过滤器，请参阅仪表板中的[过滤 Widget 数据](overview#过滤-widget-数据)。
 </Aside>
 
-#### Deferring filter updates
+#### 延迟过滤器更新
 
-By default, filters using the `filtersSchema()` method update the chart data immediately as they are changed. However, for complex queries or better user experience, you may want to **defer** filter updates until the user clicks an "Apply" button.
+默认情况下，使用 `filtersSchema()` 方法的过滤器会在更改后立即更新图表数据。但是，对于复杂的查询或为了获得更好的用户体验，你可能需要**延迟**过滤器更新，直到用户点击“应用”按钮。
 
-When deferred, filter changes are only applied when the user clicks the "Apply" button. This ensures that the chart only re-renders when the user has finished adjusting all of their filters.
+延迟更新后，过滤器更改仅在用户点击“应用”按钮时才会生效。这确保图表仅在用户完成所有过滤器调整后才会重新渲染。
 
-The chart will display data using the default filter values when the page first loads, ensuring users see meaningful data immediately without needing to take action.
+页面首次加载时，图表将使用默认过滤器值显示数据，确保用户无需操作即可立即看到有意义的数据。
 
-To enable deferred filters, set the `$hasDeferredFilters` property to `true`:
+要启用延迟过滤器，请将 `$hasDeferredFilters` 属性设置为 `true`。
 
 ```php
 use Filament\Widgets\ChartWidget\Concerns\HasFiltersSchema;
@@ -264,7 +265,7 @@ class BlogPostsChart extends ChartWidget
 }
 ```
 
-If you need dynamic control over whether filters are deferred, you may override the `hasDeferredFilters()` method:
+如果你需要动态控制过滤器是否延迟应用，你可以重写 `hasDeferredFilters()` 方法：
 
 ```php
 public function hasDeferredFilters(): bool
@@ -273,13 +274,13 @@ public function hasDeferredFilters(): bool
 }
 ```
 
-#### Resetting filters to defaults
+#### 将过滤器重置为默认值
 
-When using deferred filters, a "Reset" link appears in the filter dropdown footer alongside the "Apply" button. Clicking this link restores all filters to their default values as defined in the `filtersSchema()` method. For example, if you set `->default(now()->subDays(30))` on a `DatePicker`, the reset action will restore that default date, not an empty value.
+使用延迟过滤器时，过滤器下拉列表底部的“应用”按钮旁边会显示一个“重置”链接。点击此链接会将所有过滤器恢复为 `filtersSchema()` 方法中定义的默认值。例如，如果你在 `DatePicker` 中设置了 `->default(now()->subDays(30))`，则重置操作会恢复该默认日期，而不是空值。
 
-#### Customizing filter actions
+#### 自定义过滤器 Action
 
-You may customize the apply and reset actions that appear when using deferred filters. All methods that are available to [customize action trigger buttons](../actions/overview) can be used:
+你可以自定义使用延迟过滤器时显示的应用和重置操作。所有可用于[自定义操作触发按钮](../actions/overview)的方法均可使用：
 
 ```php
 use Filament\Actions\Action;
@@ -299,11 +300,11 @@ public function filtersResetAction(Action $action): Action
 }
 ```
 
-## Empty state
+## 空状态
 
-When the `getData()` method returns an empty array, the chart widget renders an "empty state" instead of the chart.
+当 `getData()` 方法返回空数组时，图表组件会渲染一个“空状态”，而不是显示图表本身。
 
-To customize when the empty state is rendered, override the `isEmpty()` method:
+要自定义何时渲染空状态，请重写 `isEmpty()` 方法：
 
 ```php
 public function isEmpty(): bool
@@ -314,15 +315,15 @@ public function isEmpty(): bool
 }
 ```
 
-### Setting the empty state heading
+### 设置空状态标题
 
-To customize the heading of the empty state, set the `$emptyStateHeading` property:
+要自定义空状态的标题，请设置 `$emptyStateHeading` 属性：
 
 ```php
 protected ?string $emptyStateHeading = 'No data available';
 ```
 
-Alternatively, you can override the `getEmptyStateHeading()` method to return a dynamic heading:
+此外，你可以重写 `getEmptyStateHeading()` 方法，使之返回动态标题：
 
 ```php
 use Illuminate\Contracts\Support\Htmlable;
@@ -333,15 +334,15 @@ public function getEmptyStateHeading(): string | Htmlable
 }
 ```
 
-### Setting the empty state description
+### 设置空状态描述
 
-To customize the description of the empty state, set the `$emptyStateDescription` property:
+要自定义空状态的描述，请设置 `$emptyStateDescription` 属性：
 
 ```php
 protected ?string $emptyStateDescription = 'Check back later once data has been collected.';
 ```
 
-Alternatively, you can override the `getEmptyStateDescription()` method to return a dynamic description:
+此外，你可以重写 `getEmptyStateDescription()` 方法，使之返回动态描述：
 
 ```php
 use Illuminate\Contracts\Support\Htmlable;
@@ -352,9 +353,9 @@ public function getEmptyStateDescription(): string | Htmlable | null
 }
 ```
 
-### Setting the empty state icon
+### 设置空状态图标
 
-To customize the [icon](../styling/icons) of the empty state, set the `$emptyStateIcon` property:
+要自定义空状态的[图标](../styling/icons)，请设置 `$emptyStateIcon` 属性：
 
 ```php
 use Filament\Support\Icons\Heroicon;
@@ -362,7 +363,7 @@ use Filament\Support\Icons\Heroicon;
 protected string | BackedEnum | null $emptyStateIcon = Heroicon::OutlinedChartBar;
 ```
 
-Alternatively, you can override the `getEmptyStateIcon()` method to return a dynamic icon:
+此外，你可以重写 `getEmptyStateIcon()` 方法，使之返回动态图标：
 
 ```php
 use BackedEnum;
@@ -375,9 +376,9 @@ public function getEmptyStateIcon(): string | BackedEnum | Htmlable
 }
 ```
 
-### Adding empty state actions
+### 添加空状态 Action
 
-You can add [actions](../actions/overview) to the empty state to prompt users to take action by overriding the `getEmptyStateActions()` method:
+你可以通过重写 `getEmptyStateActions()` 方法，向空状态添加 [Action](../actions/overview) 来提示用户执行操作：
 
 ```php
 use Filament\Actions\Action;
@@ -392,9 +393,9 @@ public function getEmptyStateActions(): array
 }
 ```
 
-### Using a custom empty state view
+### 使用自定义空状态视图
 
-You may use a completely custom empty state view by overriding the `getEmptyState()` method:
+重写 `getEmptyState()` 方法，你可以使用完全自定义的空状态视图：
 
 ```php
 use Illuminate\Contracts\Support\Htmlable;
@@ -482,9 +483,9 @@ protected function getOptions(): RawJs
 }
 ```
 
-## Styling charts in a theme
+## 定义主题图表样式
 
-Chart.js paints a chart onto a `<canvas>`, so almost none of it can be reached from a stylesheet. A [custom theme](../styling/overview) is CSS only and cannot call `getOptions()`, so Filament exposes the parts of a chart that a theme is most likely to want to change as CSS custom properties. You may set them on `.fi-wi-chart`, or on any element above it to cover every chart in the panel at once:
+Chart.js 将图表画到 `<canvas>` 画布中，因此几乎所有图标都无法从样式表中定义样式。[自定义主题](../styling/overview)只是通过 CSS 实现，并且不能调用 `getOptions()`，因此 Filament 将主题最可能想要更改的图表部分作为 CSS 自定义属性暴露。你可以在 `.fi-wi-chart` 或其上方的任何元素上设置它们，以一次覆盖面板中的每个图表：
 
 ```css
 .fi-wi-chart {
@@ -496,17 +497,17 @@ Chart.js paints a chart onto a `<canvas>`, so almost none of it can be reached f
 }
 ```
 
-`--chart-border-width` sets the thickness of the line that a chart draws around its data. `--chart-line-tension` curves the line of a line chart, from `0` for straight segments up to `1`. `--chart-point-radius` sizes the markers on a line, radar or scatter chart, and `--chart-point-style` shapes them, accepting any of Chart.js' point styles - `circle`, `cross`, `crossRot`, `dash`, `line`, `rect`, `rectRounded`, `rectRot`, `star` or `triangle` - as well as `none` to hide them entirely. `--chart-bar-border-radius` rounds the corners of the bars in a bar chart, which are already slightly rounded by default. Set it to `0` for square bars.
+`--chart-border-width` 设置图表数据框边框的粗细。`--chart-line-tension` 调整折线图的曲线弯曲程度，从 `0`（直线段）到 `1`。`--chart-point-radius` 调整折线图、雷达图或散点图上标记点的半径，`--chart-point-style` 调整标记点的形状，接受 Chart.js 的所有标记点样式，包括 `circle`、`cross`、`crossRot`、`dash`、`line`、`rect`、`rectRounded`、`rectRot`、`star` 和 `triangle`，也可以设置为 `none` 以完全隐藏标记点。`--chart-bar-border-radius` 调整柱状图柱形的圆角，柱形图的柱形默认已经略微圆角。设置为 `0` 则柱形图为正方形。
 
-These values are handed to Chart.js rather than used by the browser, so they are plain numbers and keywords, without units. If you set one to something Chart.js cannot use, it is ignored and the chart keeps its default. They are also read again whenever the color scheme changes, so you may give light and dark mode different values.
+这些值会传递给 Chart.js，而不是由浏览器使用，因此它们是纯数字和关键字，没有单位。如果将某个值设置为 Chart.js 无法使用的值，则会被忽略，图表将保持默认设置。此外，每当配色方案更改时，这些值都会被重新读取，因此您可以为浅色模式和深色模式设置不同的值。
 
 <Aside variant="info">
-    These properties are for styling every chart in a panel at once, which is what a theme usually wants. To change a single chart, use [`getOptions()`](#setting-chart-configuration-options) instead - anything you set there wins over the properties here.
+    这些属性用于一次性设置面板中所有图表的样式，这通常是主题所需要的。要更改单个图表的样式，请改用 [`getOptions()`](#设置图表配置选项) 方法——你在那里设置的任何内容都会覆盖此处的属性。
 </Aside>
 
-### Styling the chart legend
+### 设置图表 legend 样式
 
-The legend beneath a chart is drawn onto the canvas as well. Two properties control the color swatch next to each label:
+图表下方的 legend 也会绘制在画布上。有两个属性控制每个标签旁边的颜色：
 
 ```css
 .fi-wi-chart {
@@ -517,9 +518,9 @@ The legend beneath a chart is drawn onto the canvas as well. Two properties cont
 
 `--chart-legend-box-width` sets how wide each swatch is, and `--chart-legend-border-radius` rounds its corners, which are slightly rounded by default to match the bars of a bar chart. Set it to `0` for square swatches.
 
-### Styling chart tooltips
+### 设置图表提示框样式
 
-The tooltip that appears when hovering over a chart is drawn onto the canvas as well. Its shape comes from two more properties:
+鼠标悬停在图表上时出现的提示框也会绘制在画布上。它的形状由以下两个属性决定：
 
 ```css
 .fi-wi-chart {
@@ -528,7 +529,7 @@ The tooltip that appears when hovering over a chart is drawn onto the canvas as 
 }
 ```
 
-Its colors are set differently, so that you can use the same palette and dark mode variants as the rest of your theme. Filament reads them from elements that you style with an ordinary `color` declaration:
+它的颜色设置方式不同，因此你可以像主题的其他部分一样使用相同的调色板和深色模式变体。Filament 会从你使用普通 `color` 声明设置样式的元素中读取这些颜色：
 
 ```css
 .fi-wi-chart {
@@ -546,11 +547,11 @@ Its colors are set differently, so that you can use the same palette and dark mo
 }
 ```
 
-A tooltip has no border until you give it a width, so `--chart-tooltip-border-width` and `.fi-wi-chart-tooltip-border-color` usually change together.
+工具提示默认没有边框，除非你为其设置宽度，因此 `--chart-tooltip-border-width` 和 `.fi-wi-chart-tooltip-border-color` 通常会同时更改。
 
-The colors of the chart itself work in the same way: `.fi-wi-chart-bg-color` and `.fi-wi-chart-border-color` fill and outline the data, `.fi-wi-chart-grid-color` draws the grid lines, and `.fi-wi-chart-text-color` labels the axes.
+图表本身的颜色也遵循相同的规则：`.fi-wi-chart-bg-color` 和 `.fi-wi-chart-border-color` 用于填充和勾勒数据轮廓，`.fi-wi-chart-grid-color` 用于绘制网格线，`.fi-wi-chart-text-color` 用于标记坐标轴。
 
-The small charts inside a [stats overview widget](stats-overview#styling-stat-charts-in-a-theme) are styled separately, with their own set of properties.
+[统计概览 Widget](stats-overview#styling-stat-charts-in-a-theme)中的小图表使用单独的属性集进行样式设置。
 
 ## 添加描述
 

@@ -1,15 +1,15 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/11-plugins/05-configurable-resources-and-pages.md"
-title: Configurable resources and pages
+title: 可配置的资源与页面
 ---
 import Aside from "@components/Aside.astro"
 
-## Introduction
+## 简介
 
-Sometimes you need to register the same resource or page multiple times with different configurations. For example, an "Orders" resource might appear as both "Active Orders" and "Archived Orders" in the sidebar, each with different query scopes, navigation labels, and URL slugs - but sharing the same underlying resource class.
+有时你需要使用不同的配置多次注册相同的资源或页面。例如，“订单”资源可能在侧边栏中同时显示为“活动订单”和“已归档订单”，每个资源具有不同的查询范围、导航标签和 URL slug，但共享相同的基础资源类。
 
-Configurable resources and pages allow you to register a single class multiple times in a panel, each with a unique configuration key and its own set of options. Each configuration gets its own routes, navigation items, and URL slugs, while the resource or page class can use the active configuration to adjust its behavior at runtime.
+可配置的资源和页面允许你在面板中多次注册单个类，每个类都有一个唯一的配置密钥和自己的一组选项。每个配置都有自己的路由、导航项和 URL slug，而资源或页面类可以使用激活配置在运行时调整其行为。
 
 <Aside variant="info">
     While this guide is in the plugins section, configurable resources and pages work in any `PanelProvider` - you don't need to be building a plugin to use them. They are especially useful for plugins because they let plugin authors expose flexible configuration to their users.

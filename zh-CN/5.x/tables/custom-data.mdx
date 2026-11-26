@@ -332,7 +332,7 @@ public function table(Table $table): Table
 </Aside>
 
 <Aside variant="warning">
-    If you have multiple custom tables on a page and are using the `queryStringIdentifier('customIdentifier')` method to distinguish them, you will need to add an `options` argument to the `LengthAwarePaginator` with the `pageName`, like `options: ['pageName' => 'customIdentifierPage']`. Note that adding the `Page` suffix to your custom identifier is required here.
+    如果你的页面上有多个自定义表格，并且使用了 `queryStringIdentifier('customIdentifier')` 方法来区分这些表格，你需要在 `LengthAwarePaginator` 中添加包含 `pageName` 的 `options` 参数，例如 `options: ['pageName' => 'customIdentifierPage']`。请注意，此处必须在自定义标识符后添加 `Page` 后缀。
 </Aside>
 
 ## Action
@@ -377,7 +377,7 @@ public function table(Table $table): Table
 ```
 
 <Aside variant="warning">
-    When using custom data, the table data is not automatically refreshed after an action is executed.  If you have an action that changes the state of a table record in the current pagination page, you should call `$this->resetTable()` in your action function.
+    使用自定义数据时，执行操作后表格数据不会自动刷新。 如果你的操作(Action)可以更改当前分页页面中表记录的状态，则应该在操作函数中调用 `$this->resetTable()`。
 </Aside>
 
 ### 批量操作
@@ -535,9 +535,9 @@ public function table(Table $table): Table
 
 #### 使用 API 数据设置列的状态
 
-[Columns](#columns) 映射到 `records()` 函数返回的数组键。
+[Columns](columns) 映射到 `records()` 函数返回的数组键。
 
-在列函数中处理当前记录时，请将 `$record` 类型设置为 `array` 而不是 `Model`。例如，要使用 [`state()`](columns/overview#setting-the-state-of-a-column) 函数定义列，你可以执行以下操作：
+在列函数中处理当前记录时，请将 `$record` 类型设置为 `array` 而不是 `Model`。例如，要使用 [`state()`](columns/overview#设置列状态) 函数定义列，你可以执行以下操作：
 
 ```php
 use Filament\Tables\Columns\TextColumn;
@@ -751,7 +751,7 @@ Filament 提供了各种[内置操作](../actions/overview#可用-action)，你�
 
 #### 外部 API 创建操作示例
 
-下例中的“创建”操作提供了一个[模态框表单](../actions/modals#rendering-a-form-in-a-modal)，允许用户使用外部 API 创建新产品。提交表单后，系统会向 API 发送一个 `POST` 请求来创建新产品。
+下例中的“创建”操作提供了一个[模态框表单](../actions/modals#在模态框中渲染表单)，允许用户使用外部 API 创建新产品。提交表单后，系统会向 API 发送一个 `POST` 请求来创建新产品。
 
 ```php
 use Filament\Actions\Action;
@@ -905,7 +905,7 @@ public function table(Table $table): Table
 
 - `icon()` 定义此操作在表格中显示的图标。
 - [`modalHeading()`](../actions/modals#自定义模态框标题描述和提交操作标签) 设置触发操作时显示的模态框的标题。
-- [`fillForm()`](../actions/modals#使用现有数据填充表达那) 自动使用所选记录的现有值填充表单字段。
+- [`fillForm()`](../actions/modals#使用现有数据填充表单) 自动使用所选记录的现有值填充表单字段。
 - [`schema()`](../actions/modals#在模态框中渲染-schema) 定义模态框中显示的表单字段。
 - `action()` 定义用户提交表单时将执行的逻辑。
 

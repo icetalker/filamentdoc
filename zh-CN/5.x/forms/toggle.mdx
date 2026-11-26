@@ -8,7 +8,7 @@ import UtilityInjection from "@components/UtilityInjection.astro"
 
 ## 简介
 
-Toggle 组件(切换按钮)类似于 [checkbox](checkbox)，允许你与布尔值交互。8
+Toggle 组件(切换按钮)类似于 [checkbox](checkbox)，允许你与布尔值交互。
 
 ```php
 use Filament\Forms\Components\Toggle;
@@ -126,7 +126,7 @@ Toggle::make('terms_of_service')
     ->accepted(FeatureFlag::active())
 ```
 
-<UtilityInjection set="formFields" version="5.x">除了接收静态值外，该 `accepted()` 方法也接受一个函数进行动态计算。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了接收静态值外，该 `accepted()` 方法也接受一个函数动态计算其值。你可以将各种 Utility 作为参数注入到该函数中。</UtilityInjection>
 
 ### Declined 验证
 

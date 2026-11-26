@@ -1,7 +1,7 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/03-resources/11-widgets.md"
-title: Using widgets on resource pages
+title: 在资源页中使用 Widget
 ---
 import AutoScreenshot from "@components/AutoScreenshot.astro"
 
@@ -128,9 +128,9 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 Stat::make('Total Products', $this->getPageTableRecords()->count()),
 ```
 
-## Accessing the total table records count
+## 获取数据表的总记录数
 
-If you need the total count of all records for the table query without executing an additional count query, you can use the `$tableRecordsCount` property:
+如果你需要在不执行额外计数查询的情况下获取表查询的所有记录总数，可以使用 `$tableRecordsCount` 属性：
 
 ```php
 use Filament\Widgets\StatsOverviewWidget\Stat;

@@ -1,14 +1,14 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/tables/docs/03-filters/05-custom.md"
-title: Custom filters
+title: 自定义过滤器
 ---
 import AutoScreenshot from "@components/AutoScreenshot.astro"
 import UtilityInjection from "@components/UtilityInjection.astro"
 
-## Custom filter schemas
+## 自定义过滤器 Schema
 
-You may use [schema components](../../schemas) to create custom filters. The data from the custom filter schema is available in the `$data` array of the `query()` callback:
+你可以使用 [Schema 组件](../../schemas)创建自定义过滤器。自定义过滤器 Schma 中的数据，可以在 `query()` 回调中的 `$data` 数组中获取：
 
 ```php
 use Filament\Forms\Components\DatePicker;
@@ -37,9 +37,9 @@ Filter::make('created_at')
 
 <AutoScreenshot name="tables/filters/custom-form" alt="Table with custom filter schema" version="5.x" />
 
-### Setting default values for custom filter fields
+### 设置自定义过滤器字段的默认值
 
-To customize the default value of a field in a custom filter schema, you may use the `default()` method:
+要在自定义过滤器表单中自定义默认值，你可以使用 `default()` 方法：
 
 ```php
 use Filament\Forms\Components\DatePicker;
@@ -53,13 +53,13 @@ Filter::make('created_at')
     ])
 ```
 
-## Active indicators
+## 激活指示器
 
-When a filter is active, an indicator is displayed above the table content to signal that the table query has been scoped.
+当过滤器出于激活状态时，在表格内容上方会显示一个指示器，说明表格的查询范围已限定。
 
 <AutoScreenshot name="tables/filters/indicators" alt="Table with filter indicators" version="5.x" />
 
-By default, the label of the filter is used as the indicator. You can override this using the `indicator()` method:
+默认情况下，过滤器的标签被用作指示器。你可以使用 `indicator()` 方法对此进行重写：
 
 ```php
 use Filament\Tables\Filters\Filter;
@@ -69,15 +69,16 @@ Filter::make('is_admin')
     ->indicator('Administrators')
 ```
 
-If you are using a [custom filter schema](#custom-filter-schemas), you should use [`indicateUsing()`](#custom-active-indicators) to display an active indicator.
+如果你使用了[自定义过滤器 Schema](#自定义过滤器-schema)，那么你应该使用 [`indicateUsing()`](#自定义激活指示器) 来显示激活的指示器。
 
-Please note: if you do not have an indicator for your filter, then the badge-count of how many filters are active in the table will not include that filter.
 
-### Custom active indicators
+请注意：如果你没有为某个过滤器设置指示器，那么表格中显示的活跃过滤器数量（徽章计数）将不包含该过滤器。
 
-Not all indicators are simple, so you may need to use `indicateUsing()` to customize which indicators should be shown at any time.
+### 自定义激活指示器
 
-For example, if you have a custom date filter, you may create a custom indicator that formats the selected date:
+并非所有的指示器都很简单，因此你可能需要使用 `indicateUsing()` 来自定义在哪个时候显示哪个指示器。
+
+例如，如果你有一个自定义日期过滤器，那么你可以创建一个自定义指示器来格式化所选日期：
 
 ```php
 use Carbon\Carbon;
@@ -96,9 +97,9 @@ Filter::make('created_at')
     })
 ```
 
-### Multiple active indicators
+### 多个激活指示器
 
-You may even render multiple indicators at once, by returning an array of `Indicator` objects. If you have different fields associated with different indicators, you should set the field using the `removeField()` method on the `Indicator` object to ensure that the correct field is reset when the filter is removed:
+你甚至可以通过返回 `Indicator` 对象数组，一次性渲染多个指示器。如果不同的指示器关联了不同的字段，你应当在 `Indicator` 对象上使用 `removeField()` 对字段进行设置，以确保过滤器移除时字段对应的字段被重置：
 
 ```php
 use Carbon\Carbon;
@@ -129,9 +130,9 @@ Filter::make('created_at')
     })
 ```
 
-### Preventing indicators from being removed
+### 防止指示器被移除
 
-You can prevent users from removing an indicator using `removable(false)` on an `Indicator` object:
+在 `Indicator` 对象上使用 `removable(false)` 你可以阻止用户移除指示器：
 
 ```php
 use Carbon\Carbon;

@@ -1,14 +1,14 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/12-components/03-empty-state.md"
-title: Empty State Blade component
+title: 空状态 Blade 组件
 ---
 
 import AutoScreenshot from "@components/AutoScreenshot.astro"
 
-## Introduction
+## 简介
 
-An empty state can be used to communicate that there is no content to display yet, and to guide the user towards the next action. A heading is required:
+“空状态”可用于告知用户尚无内容可显示，并引导其进行下一步操作。必须包含标题：
 
 ```blade
 <x-filament::empty-state>
@@ -20,9 +20,9 @@ An empty state can be used to communicate that there is no content to display ye
 
 <AutoScreenshot name="components/empty-state/simple" alt="An empty state with icon, description and action button" version="5.x" />
 
-## Adding a description to the empty state
+## 为空状态添加描述
 
-You can add a description below the heading to the empty state by using the `description` slot:
+你可以使用 `description` 插槽，在空状态的标题下方添加描述：
 
 ```blade
 <x-filament::empty-state>
@@ -38,9 +38,9 @@ You can add a description below the heading to the empty state by using the `des
 
 <AutoScreenshot name="components/empty-state/description" alt="An empty state with a description" version="5.x" />
 
-## Adding an icon to the empty state
+## 为空状态添加图标
 
-You can add an [icon](../styling/icons) to an empty state by using the `icon` attribute:
+你可以使用 `icon` 属性为空状态添加[图标](../styling/icons)：
 
 ```blade
 <x-filament::empty-state
@@ -52,9 +52,9 @@ You can add an [icon](../styling/icons) to an empty state by using the `icon` at
 </x-filament::empty-state>
 ```
 
-### Changing the color of the empty state icon
+### 更改空状态图标的颜色
 
-By default, the color of the empty state icon is `primary`. You can change it to be `gray`, `danger`, `info`, `success` or `warning` by using the `icon-color` attribute:
+默认情况下，空状态图标的颜色为 `primary`。你可以使用 `icon-color` 属性将其更改为 `gray`、`danger`、`info`、`success` 或 `warning`：
 
 ```blade
 <x-filament::empty-state
@@ -69,9 +69,9 @@ By default, the color of the empty state icon is `primary`. You can change it to
 
 <AutoScreenshot name="components/empty-state/icon-color" alt="An empty state with a colored icon" version="5.x" />
 
-### Changing the size of the empty state icon
+### 更改空状态图标的大小
 
-By default, the size of the empty state icon is "large". You can change it to be "small" or "medium" by using the `icon-size` attribute:
+默认情况下，空状态图标的大小为“大”（large）。你可以使用 `icon-size` 属性将其更改为“小”（small）或“中”（medium）：
 
 ```blade
 <x-filament::empty-state
@@ -95,9 +95,9 @@ By default, the size of the empty state icon is "large". You can change it to be
 
 <AutoScreenshot name="components/empty-state/icon-sizes" alt="Empty states with different icon sizes" version="5.x" />
 
-## Adding footer actions to the empty state
+## 添加 footer 操作到空状态中
 
-You can add actions below the description by using the `footer` slot. This is useful for placing buttons, like the [`<x-filament::button>`](button) component:
+你可以使用 `footer` 插槽在描述下方添加操作。这非常适合放置按钮，例如 [`<x-filament::button>`](button) 组件：
 
 ```blade
 <x-filament::empty-state>
@@ -115,9 +115,9 @@ You can add actions below the description by using the `footer` slot. This is us
 
 <AutoScreenshot name="components/empty-state/actions" alt="An empty state with footer actions" version="5.x" />
 
-## Removing the empty state container
+## 移除空状态容器
 
-By default, empty states have a background color, shadow and border. You can remove these styles and just render the content of the empty state without the container using the `:contained` attribute:
+默认情况下，空状态具有背景颜色、阴影和边框。你可以删除这些样式，只需使用 `:contained` 属性渲染空状态的内容，而无需容器：
 
 ```blade
 <x-filament::empty-state :contained="false">

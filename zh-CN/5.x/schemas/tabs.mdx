@@ -1,4 +1,5 @@
 ---
+sidebar_position: 4
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/schemas/docs/04-tabs.md"
 title: Tabs
@@ -247,11 +248,11 @@ Tabs::make('Tabs')
 
 <UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`columns()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
-## Disabling scrollable tabs
+## 禁用可滚动选项卡
 
-Tabs are rendered horizontally by default, and are scrollable when they exceed the available width.
+选项卡默认水平排列，当超出可用宽度时支持滚动。
 
-You may disable scrolling using the `scrollable(false)` method:
+你可以使用 `scrollable(false)` 方法禁用滚动：
 
 ```php
 use Filament\Schemas\Components\Tabs;
@@ -263,7 +264,7 @@ Tabs::make('Tabs')
     ->scrollable(false)
 ```
 
-When tabs are not scrollable, the component automatically detects the available width. If not all tabs can fit, a dropdown button will appear. Any tabs that exceed the available width will be grouped inside this dropdown automatically.
+当选项卡不可滚动时，组件会自动检测可用宽度。如果无法容纳所有选项卡，就会出现一个下拉按钮；超出可用宽度的选项卡将自动归入该下拉菜单中。
 
 <AutoScreenshot name="schemas/layout/tabs/not-scrollable" alt="Non-scrollable tabs with overflow dropdown" version="5.x" />
 

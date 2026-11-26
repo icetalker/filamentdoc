@@ -120,9 +120,9 @@ public static function getRelations(): array
 
 <AutoScreenshot name="panels/resources/relation-manager" alt="Relation manager" version="5.x" />
 
-### Customizing the relation manager's URL parameter
+### 自定义关联管理器的 URL 参数
 
-If you pass a key to the array returned from `getRelations()`, it will be used in the URL for that relation manager when switching between multiple relation managers. For example, you can pass `posts` to use `?relation=posts` in the URL instead of a numeric array index:
+如果你传入一个键名到 `getRelations()` 方法返回的数组中，那么在切换不同的关联管理器时，该键名将用于生成对应的 URL 参数。例如，你可以传入 `posts`，这样 URL 中就会显示 `?relation=posts`，而不是使用默认的数字索引：
 
 ```php
 public static function getRelations(): array
@@ -310,7 +310,7 @@ public function table(Table $table): Table
 <AutoScreenshot name="panels/resources/relation-manager-attach" alt="Relation manager attach modal" version="5.x" />
 
 <Aside variant="danger">
-    `AssociateAction`, `AttachAction`, `DetachAction`, and `DissociateAction` (and their bulk variants) only check the relation manager's `isReadOnly()` state — they do not consult any model policy method by default. Bulk delete, force-delete, and restore actions use the `deleteAny()`, `forceDeleteAny()`, and `restoreAny()` policy methods (one call for the whole batch) for performance. If you need per-record authorization on a bulk action, call [`authorizeIndividualRecords('ability')`](../actions/overview#authorizing-individual-records-of-a-bulk-action) on it, accepting the extra query cost.
+    `AssociateAction`、`AttachAction`、`DetachAction` 和 `DissociateAction`（及其批量操作变体）仅检查关联管理器的 `isReadOnly()` 状态，默认情况下不会调用任何模型策略方法。出于性能考虑，批量删除、强制删除和恢复操作会使用 `deleteAny()`、`forceDeleteAny()` 和 `restoreAny()` 策略方法（针对整批数据仅调用一次）。如果需要在批量操作中针对单条记录进行授权，可以调用 [`authorizeIndividualRecords('ability')`](../actions/overview#授权批量操作的单条记录)，但这会带来额外的查询开销。
 </Aside>
 
 ### 预加载附加模态框选择选项

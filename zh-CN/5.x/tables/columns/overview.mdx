@@ -7,25 +7,25 @@ import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
 import UtilityInjection from "@components/UtilityInjection.astro"
 
-## Introduction
+## 简介
 
-Column classes can be found in the `Filament\Tables\Columns` namespace. They reside within the `$table->columns()` method. Filament includes a number of columns built-in:
+Column 类位于 `Filament\Tables\Columns` 命名空间中，并在 `$table->columns()` 方法内定义。Filament 内含多个内置列字段：
 
 - [Text column](text)
 - [Icon column](icon)
 - [Image column](image)
 - [Color column](color)
 
-Editable columns allow the user to update data in the database without leaving the table:
+可编辑的列字段允许用户在不离开当前表格的情况下，更新数据库中的数据：
 
 - [Select column](select)
 - [Toggle column](toggle)
 - [Text input column](text-input)
 - [Checkbox column](checkbox)
 
-You may also [create your own custom columns](custom-columns) to display data however you wish.
+你也可以[创建自定义列](custom-columns)，以你希望的方式显示数据。
 
-Columns may be created using the static `make()` method, passing its unique name. Usually, the name of a column corresponds to the name of an attribute on an Eloquent model. You may use "dot notation" to access attributes within relationships:
+你可以使用静态 `make()` 方法并传入唯一名称来创建列。通常，列名对应于 Eloquent 模型中的属性名。你可以使用“点语法”来访问关联模型中的属性：
 
 ```php
 use Filament\Tables\Columns\TextColumn;
@@ -35,11 +35,11 @@ TextColumn::make('title')
 TextColumn::make('author.name')
 ```
 
-## Column content (state)
+## 字段内容 (state)
 
-Columns may feel a bit magic at first, but they’re designed to be simple to use and optimized to display data from an Eloquent record. Despite this, they’re flexible and you can display data from any source, not just an Eloquent record attribute.
+“列”（Column）初看起来可能有些“魔法”般的特性，但它们的设计初衷是简单易用，并针对显示 Eloquent 记录中的数据进行了优化。尽管如此，它们依然非常灵活，不仅限于显示 Eloquent 记录的属性，还可以展示来自任何来源的数据。
 
-The data that a column displays is called its "state". When using a [panel resource](../../resources/overview), the table is aware of the records it is displaying. This means that the state of the column is set based on the value of the attribute on the record. For example, if the column is used in the table of a `PostResource`, then the `title` attribute value of the current post will be displayed.
+列所显示的数据被称为其“状态”（state）。在使用[面板资源](../../resources/overview)时，表格能够感知其正在显示的记录。这意味着列的状态是根据记录中相应属性的值来设定的。例如，如果该列用于 `PostResource` 的表格中，它就会显示当前文章的 `title` 属性值。
 
 ```php
 use Filament\Tables\Columns\TextColumn;
@@ -47,7 +47,7 @@ use Filament\Tables\Columns\TextColumn;
 TextColumn::make('title')
 ```
 
-If you want to access the value stored in a relationship, you can use "dot notation". The name of the relationship that you would like to access data from comes first, followed by a dot, and then the name of the attribute:
+如果你想访问存储在关联中的值，你可以使用“点语法”。首先是你要访问数据的关联名，随后紧跟着点号，然后是属性名：
 
 ```php
 use Filament\Tables\Columns\TextColumn;
@@ -55,7 +55,7 @@ use Filament\Tables\Columns\TextColumn;
 TextColumn::make('author.name')
 ```
 
-You can also use "dot notation" to access values within a JSON / array column on an Eloquent model. The name of the attribute comes first, followed by a dot, and then the key of the JSON object you want to read from:
+你也可以使用“点语法”访问 Eloquent 模型中的 JSON/数组字段的值。首先是属性名，紧随着点号，最后是你想要读取的 JSON 对象的键名：
 
 ```php
 use Filament\Tables\Columns\TextColumn;
@@ -63,9 +63,9 @@ use Filament\Tables\Columns\TextColumn;
 TextColumn::make('meta.title')
 ```
 
-### Setting the state of a column
+### 设置列的状态值
 
-You can pass your own state to a column by using the `state()` method:
+使用 `state()` 方法，你可以传递自定义状态到列中：
 
 ```php
 use Filament\Tables\Columns\TextColumn;
@@ -74,11 +74,11 @@ TextColumn::make('title')
     ->state('Hello, world!')
 ```
 
-<UtilityInjection set="tableColumns" except="$state" version="5.x">The `state()` method also accepts a function to dynamically calculate the state. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" except="$state" version="5.x">`state()` 方法也可以接受函数作为参数来动态计算其值。你可以将多个 utility 作为参数注入到函数中。</UtilityInjection>
 
-### Setting the default state of a column
+### 设置列的默认状态
 
-When a column is empty (its state is `null`), you can use the `default()` method to define alternative state to use instead. This method will treat the default state as if it were real, so columns like [image](image) or [color](color) will display the default image or color.
+当某列为空（状态为 `null`）时，你可以使用 `default()` 方法来定义一个替代状态。该方法会将默认状态视为实际值进行处理，因此像 [image](image) 或 [color](color) 这样的列将会显示默认的图片或颜色。
 
 ```php
 use Filament\Tables\Columns\TextColumn;
@@ -87,9 +87,9 @@ TextColumn::make('title')
     ->default('Untitled')
 ```
 
-#### Adding placeholder text if a column is empty
+#### 当列为空时添加占位符文本
 
-Sometimes you may want to display placeholder text for columns with an empty state, which is styled as a lighter gray text. This differs from the [default value](#setting-the-default-state-of-an-column), as the placeholder is always text and not treated as if it were real state.
+有时，你可能希望为状态为空的列显示占位符文本，该列的样式为浅灰色文本。这与[默认值](#设置列的默认状态)不同，因为占位符始终是文本，而不会被视为实际的数据状态。
 
 ```php
 use Filament\Tables\Columns\TextColumn;

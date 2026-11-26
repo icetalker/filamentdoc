@@ -264,7 +264,7 @@ Action::make('edit')
     ->authorizationTooltip()
 ```
 
-If the denial does not provide a message (for example, your policy returns plain `false`, or a `Gate::before()` hook short-circuits the check), the action is hidden instead. You can supply a fallback message with `authorizationMessage()` to keep the action visible in that case.
+如果该拒绝没有提供消息（例如，你的策略返回纯 `false`，或者 `Gate::before()` 挂钩使检查短路），则该 Action 将被隐藏。在这种情况下，你可以使用 `authorizationMessage()` 提供回退消息，以保持 Action 在此情形下可见。
 
 <AutoScreenshot name="actions/trigger-button/authorization-tooltip" alt="Disabled action button with an authorization tooltip" version="5.x" />
 
@@ -279,7 +279,7 @@ Action::make('edit')
     ->authorizationNotification()
 ```
 
-As with `authorizationTooltip()`, the action is hidden if the denial does not provide a message, unless you supply a fallback with `authorizationMessage()`.
+与 `authorizationTooltip()` 一样，如果拒绝没有提供消息，则该操作（Action）将被隐藏，除非你使用 `authorizationMessage()` 提供回退。
 
 ### 禁用按钮
 
@@ -400,9 +400,9 @@ Action::make('edit')
     默认情况下，多次调用 `extraAttributes()` 将覆盖之前的属性。如果你希望合并属性，可以向该方法传递 `merge: true`。
 </Aside>
 
-## Using actions in schemas
+## 在 Schema 中使用 Action
 
-Action objects can be inserted anywhere in a [schema](../schemas/overview), such as in [form field slots](../forms/overview#adding-extra-content-to-a-field), [section headers and footers](../schemas/sections), or alongside [prime components](../schemas/primes). When an action is used in a schema, it has access to the schema's state via [utility injection](#injecting-utilities-from-a-schema) - you can use `$schemaGet` and `$schemaSet` in closures to read and modify form field values.
+Action 对象可以插入到 [Schema](../schemas/overview)中的任何位置，例如[表单字段插槽](../forms/overview#添加额外内容到字段中)、[Section Header 或 Footer](../schemas/sections)，或与[基础组件](../schemas/primes)一起插入。当一个 Action 在 Schema 中使用时，它可以通过 [utility 注入](#在-schema-中注入-utility)访问 Schema 的状态 —— 你可以在闭包中使用 `$schemaGet` 和 `$schemaSet` 来读取或者修改字段值。
 
 ```php
 use Filament\Actions\Action;
@@ -421,9 +421,9 @@ TextInput::make('title')
 TextInput::make('slug')
 ```
 
-### Adding a list of actions to a schema
+### 向 Schema 中添加 Action 列表
 
-If you want to render a list of action buttons on their own row in a schema, without attaching them to a specific field, you can wrap them in an `Actions` layout component:
+如果你想在 Schema 中自己的行上渲染 Action 按钮列表，而不将它们附加到特定字段，你可以将它们包装在 `Actions` 布局组件中：
 
 ```php
 use Filament\Actions\Action;
@@ -440,7 +440,7 @@ Actions::make([
 
 <AutoScreenshot name="schemas/layout/actions/independent/simple" alt="Independent actions in a schema" version="5.x" />
 
-You can make the actions span the full width of the schema using the `fullWidth()` method:
+你可以使用 `fullWidth()` 方法使 Action 占用 Schema 的整个宽度：
 
 ```php
 use Filament\Actions\Action;
@@ -457,7 +457,7 @@ Actions::make([
 
 <AutoScreenshot name="schemas/layout/actions/independent/full-width" alt="Full width independent actions in a schema" version="5.x" />
 
-You can change the horizontal alignment of the actions using the `alignment()` method:
+使用 `alignment()` 方法，你可以修改 Action 的水平对齐方式：
 
 ```php
 use Filament\Actions\Action;
@@ -474,8 +474,8 @@ Actions::make([
 ```
 
 <AutoScreenshot name="schemas/layout/actions/independent/horizontally-aligned-center" alt="Center-aligned independent actions in a schema" version="5.x" />
-
-If the `Actions` component is in a grid alongside other components, you can change its vertical alignment using the `verticalAlignment()` method:
+ 
+如果 `Actions` 组件与其他组件一起在网格中，你可以使用 `verticalAlignment()` 方法修改垂直对齐方式：
 
 ```php
 use Filament\Actions\Action;
@@ -493,9 +493,9 @@ Actions::make([
 
 <AutoScreenshot name="schemas/layout/actions/independent/vertically-aligned-end" alt="Independent actions vertically aligned to the end in a schema" version="5.x" />
 
-### Running JavaScript when an action is clicked
+### 点击 Action 时运行 JavaScript
 
-If you need a simple action that runs JavaScript directly in the browser without making a network request, you can use the `actionJs()` method. This is useful for simple interactions like updating form field values instantly:
+如果你需要的是一个简单的 Action，在浏览器中直接运行 JavaScript，而无需发送网络请求，你可以使用 `actionJs()` 方法。这对简化交互（比如即时更新表单字段值）非常有用：
 
 ```php
 use Filament\Actions\Action;
@@ -513,16 +513,16 @@ TextInput::make('title')
 TextInput::make('slug')
 ```
 
-The JavaScript string has access to `$get()` and `$set()` utilities, which allow you to read and modify the state of form fields in the schema.
+JavaScript字符串可以访问 `$get()` 和 `$set()` utility，这些 utility 允许你读取和修改 Schema 中表单字段的状态。
 
-<UtilityInjection set="actions" version="5.x">As well as allowing a static value, the `actionJs()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="actions" version="5.x">除了允许静态值之外， `actionJs()` 方法也接受函数作为参数动态计算其值。你也可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
 <Aside variant="warning">
-    When using `actionJs()`, the action cannot open a modal or perform any server-side processing. It is intended for simple client-side interactions only. If you need to run PHP code, use the `action()` method instead.
+    使用 `actionJs()` 时，该 Action 无法打开模态框或者执行任何服务端操作。它只用于简单的客服端交互。如果你需要运行 PHP 代码，请使用 `action()` 方法。
 </Aside>
 
 <Aside variant="danger">
-    Any JavaScript string passed to the `actionJs()` method will be executed in the browser, so you should never add user input directly into the string, as it could lead to cross-site scripting (XSS) vulnerabilities. User input from `$get()` should never be evaluated as JavaScript code, but is safe to use as a string value.
+    传递给 `actionJs()` 方法的任何 JavaScript 字符串都将在浏览器中执行，因此你永远不应该将用户输入直接添加到字符串中，因为这可能会导致跨站脚本（XSS）漏洞。来自 `$get()` 的用户输入不应被视为 JavaScript 代码，但可以安全地用作字符串值。
 </Aside>
 
 ## Action utility 注入
@@ -577,7 +577,7 @@ function (array $arguments) {
 }
 ```
 
-### 注入 Schema 的 utility
+### 在 Schema 中注入 utility
 
 如果你的 Action 是在 Schma 中定义的，那么你可以访问多个其他相关 utility：
 

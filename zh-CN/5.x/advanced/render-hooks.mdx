@@ -2,7 +2,7 @@
 sidebar_position: 1
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/09-advanced/01-render-hooks.md"
-title: Render hooks
+title: 渲染钩子
 ---
 
 ## 简介
@@ -148,28 +148,28 @@ use Filament\Tables\View\TablesRenderHook;
 - `TablesRenderHook::TOOLBAR_GROUPING_SELECTOR_BEFORE` - 在[分组](../tables/grouping)选择器之前
 - `TablesRenderHook::TOOLBAR_REORDER_TRIGGER_AFTER` - 在[重新排序(reorder)](../tables/overview#重新排序记录)触发器之后
 - `TablesRenderHook::TOOLBAR_REORDER_TRIGGER_BEFORE` - 在[重新排序(reorder)](../tables/overview#重新排序记录)触发器之前
-- `TablesRenderHook::TOOLBAR_SEARCH_AFTER` - 在[搜索](../tables/overview#making-columns-sortable-and-searchable)容器之后
-- `TablesRenderHook::TOOLBAR_SEARCH_BEFORE` - 在[搜索](../tables/overview#making-columns-sortable-and-searchable)容器之前
+- `TablesRenderHook::TOOLBAR_SEARCH_AFTER` - 在[搜索](../tables/overview#让列可排序及可搜索)容器之后
+- `TablesRenderHook::TOOLBAR_SEARCH_BEFORE` - 在[搜索](../tables/overview#让列可排序及可搜索)容器之前
 - `TablesRenderHook::TOOLBAR_START` - 工具栏起始位置
 - `TablesRenderHook::TOOLBAR_COLUMN_MANAGER_TRIGGER_AFTER` - 在[列管理器](../tables/columns/overview#切换列的可见性)触发器之后
 - `TablesRenderHook::TOOLBAR_COLUMN_MANAGER_TRIGGER_BEFORE` - 在[列管理器](../tables/columns/overview#切换列的可见性)触发器之前
 
-### Actions render hooks
+### Action 渲染钩子
 
-All these render hooks [can be scoped](#scoping-render-hooks) to any Livewire component class. When using the Panel Builder, these classes might be the List or Manage page of a resource, or a relation manager.
+所有这些渲染钩子都[可作用于](#渲染钩子作用域)所有表格 Livewire 组件类。使用面板时，这些类可能是资源的列表页或者管理页、或者关联管理器。
 
-Scoping is typically not enough in this case, as Livewire components can have multiple actions, so you can access the `action` data as `Filament\Actions\Action` to identify the specific action in all these render hooks.
+在这种情况下，作用域限定通常是不够的，因为 Livewire 组件可能有多个 Action，因此，你可以将 `action` 数据作为 `Filament\Actions\Action` 访问，以便在所有渲染钩子中识别指定 Action。
 
 ```php
 use Filament\Actions\View\ActionsRenderHook;
 ```
 
-- `ActionsRenderHook::MODAL_CUSTOM_CONTENT_AFTER` - After the [modal content](../actions/modals#custom-modal-content)
-- `ActionsRenderHook::MODAL_CUSTOM_CONTENT_BEFORE` - Before the [modal content](../actions/modals#custom-modal-content)
-- `ActionsRenderHook::MODAL_CUSTOM_CONTENT_FOOTER_AFTER` - After the [modal content footer](../actions/modals#adding-custom-modal-content-below-the-form)
-- `ActionsRenderHook::MODAL_CUSTOM_CONTENT_FOOTER_BEFORE` - Before the [modal content footer](../actions/modals#adding-custom-modal-content-below-the-form)
-- `ActionsRenderHook::MODAL_SCHEMA_AFTER` - After the [modal schema](../actions/modals#rendering-a-schema-in-a-modal)
-- `ActionsRenderHook::MODAL_SCHEMA_BEFORE` - Before the [modal schema](../actions/modals#rendering-a-schema-in-a-modal)
+- `ActionsRenderHook::MODAL_CUSTOM_CONTENT_AFTER` - 在[模态框内容](../actions/modals#自定义模态框内容)之后
+- `ActionsRenderHook::MODAL_CUSTOM_CONTENT_BEFORE` - 在[模态框内容](../actions/modals#自定义模态框内容)之前
+- `ActionsRenderHook::MODAL_CUSTOM_CONTENT_FOOTER_AFTER` - [模态框内容 footer](../actions/modals#表格下方添加模态框内容m)之后
+- `ActionsRenderHook::MODAL_CUSTOM_CONTENT_FOOTER_BEFORE` - [模态框内容 footer](../actions/modals#表格下方添加模态框内容)之前
+- `ActionsRenderHook::MODAL_SCHEMA_AFTER` - [模态框 schema](../actions/modals#在模态框中渲染-schema)之后
+- `ActionsRenderHook::MODAL_SCHEMA_BEFORE` - [模态框 schema](../actions/modals#在模态框中渲染-schema)之前
 
 ### Widget 渲染钩子
 
@@ -177,8 +177,8 @@ use Filament\Actions\View\ActionsRenderHook;
 use Filament\Widgets\View\WidgetsRenderHook;
 ```
 
-- `WidgetsRenderHook::TABLE_WIDGET_END` - 在[表格 Widget](../widgets/overview#表格-widgets)的末尾，在表格本身之后，还可以[将其作用域限定到](#渲染钩子作用域)表格 Widget 类
-- `WidgetsRenderHook::TABLE_WIDGET_START` - 在[表格 Widget](../widgets/overview#表格-widgets)的开头，在表格本身之前，还可以[将其作用域限定到](#渲染钩子作用域)表格 Widget 类
+- `WidgetsRenderHook::TABLE_WIDGET_END` - 在[表格 Widget](../widgets/overview#表格-widget)的末尾，在表格本身之后，还可以[将其作用域限定到](#渲染钩子作用域)表格 Widget 类
+- `WidgetsRenderHook::TABLE_WIDGET_START` - 在[表格 Widget](../widgets/overview#表格-widget)的开头，在表格本身之前，还可以[将其作用域限定到](#渲染钩子作用域)表格 Widget 类
 
 ## 渲染钩子作用域
 
@@ -240,9 +240,9 @@ FilamentView::registerRenderHook(
 );
 ```
 
-## Passing data to render hooks
+## 传递数据给渲染钩子
 
-Render hooks can receive "data" from when the hook is rendered. To access data from a render hook, you can inject it using an `array $data` parameter to the hook's rendering function:
+渲染钩子可以从渲染的地方接收数据。要在渲染钩子中访问数据，你可以使用 `array $data` 作为参数将其注入到钩子的渲染函数中：
 
 ```php
 use Filament\Support\Facades\FilamentView;
@@ -274,7 +274,7 @@ FilamentView::registerRenderHook(
 {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\View\PanelsRenderHook::PAGE_START, scopes: [static::class, \App\Filament\Resources\Users\UserResource::class]) }}
 ```
 
-You can pass [data](#passing-data-to-render-hooks) to a render hook using a `data` argument to the `renderHook()` function:
+在 `renderHook()` 中使用 `$data` 参数，你可以传递[数据](#传递数据给渲染钩子)给渲染钩子：
 
 ```blade
 {{ \Filament\Support\Facades\FilamentView::renderHook(\Filament\Tables\View\TablesRenderHook::FILTER_INDICATORS, data: ['filterIndicators' => $filterIndicators]) }}

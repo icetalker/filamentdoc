@@ -456,7 +456,7 @@ public function resolveRecord(): ?Product
 
 ### 导入时只更新已有记录
 
-如果你要编写一个只更新现有记录的导入器，而不希望它创建新纪录，你可以在未找到记录时返回 `null`：
+如果你要编写一个只更新现有记录的导入器，而不希望它创建新记录，你可以在未找到记录时返回 `null`：
 
 ```php
 use App\Models\Product;
@@ -695,9 +695,9 @@ ImportAction::make()
 
 <UtilityInjection set="actions" version="5.x">除了允许静态值之外，`headerOffset()` 方法也可以接受函数动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
-## Customizing the completion notification
+## 自定义完成通知
 
-When an import finishes, Filament sends a notification to the user who started it. You can customize the title and body of that notification by overriding `getCompletedNotificationTitle()` and `getCompletedNotificationBody()` on your importer:
+导入完成后，Filament 会发送通知给启动该导航的用户。通过重写导入器中的 `getCompletedNotificationTitle()` 和 `getCompletedNotificationBody()` 自定义通知的标题和正文：
 
 ```php
 use Filament\Actions\Imports\Models\Import;
@@ -713,7 +713,7 @@ public static function getCompletedNotificationBody(Import $import): string
 }
 ```
 
-For anything beyond the title and body — for example, changing the notification color, adding extra actions, or replacing the icon — override `modifyCompletedNotification()`. You can either mutate the `Notification` passed in and return it, or build and return a completely new one:
+对于标题和正文之外的任何内容，例如更改通知颜色、添加额外操作或替换图标，请重写 `modifyCompletedNotifications()`。你也可以修改传入的 `Notification` 并返回它，也可以构建并返回一个全新的通知：
 
 ```php
 use Filament\Actions\Action;
@@ -736,11 +736,11 @@ public static function modifyCompletedNotification(Notification $notification, I
 }
 ```
 
-The `Import` model exposes the column mapping and options the user selected via `$import->getColumnMap()` and `$import->getOptions()`, so you can tailor the notification based on what the user imported.
+`Import` 模型通过 `$import->getColumnMap()` 和 `$import->getOptions()` 暴露列映射及用户选择的选项，因此你可以根据用户导入的内容定制通知。
 
-## Customizing how failed rows are downloaded
+## 自定义导入失败行的下载方式
 
-By default, failed rows are compiled into a CSV and returned as a streamed response. You may customize how they are downloaded for an importer by overriding the `getFailedRowsDownloader()` method:
+默认情况下，导入失败的行被编译成 CSV，并作为流式响应返回。你可以通过重写 `getFailedRowsDownloader()` 方法来自定义如何让导入器下载它们：
 
 ```php
 use App\Filament\Imports\Downloaders\CustomFailedRowsDownloader;
@@ -752,9 +752,9 @@ public static function getFailedRowsDownloader(): Downloader
 }
 ```
 
-A downloader is an invokable class that accepts the `Import` model and returns a Symfony `Response`. This response may stream a download, return a file, or redirect the user to a temporary URL on a remote filesystem.
+下载器（Downloader）是一个可调用的类，它接收 `Import` 模型并返回一个 Symfony `Response` 对象。该响应既可以流式传输下载内容或直接返回文件，也可以将用户重定向到远程文件系统上的临时 URL。
 
-If your custom downloader only changes how the generated content is delivered, you may use `CsvImportFailureContentGenerator` to write the failed rows to a League CSV `Writer`. Filament resolves this class from the container so that you can reuse the built-in content generation without duplicating it.
+如果你的自定义下载器仅需更改生成内容的交付方式，可以使用 `CsvImportFailureContentGenerator` 将失败的行写入 League CSV `Writer`。Filament 会从容器中解析该类，以便您能够复用内置的内容生成逻辑。
 
 ## 自定义导入任务
 
@@ -990,9 +990,9 @@ class ProductImporter extends Importer
 }
 ```
 
-### Defining lifecycle hooks in traits
+### 在 trait 中定义生命周期挂钩
 
-To define a lifecycle hook in a trait, suffix the hook name with the trait's name. This follows the `boot{TraitName}()` convention used by Eloquent and the `mount{TraitName}()` convention used by Livewire, allowing reusable traits to hook into an importer's lifecycle without colliding with hooks defined on the importer itself:
+要在 Trait 中定义生命周期钩子，需在钩子名称后加上该 Trait 的名称作为后缀。这种做法遵循了 Eloquent 的 `boot{TraitName}()` 和 Livewire 的 `mount{TraitName}()` 约定，使得可复用的 Trait 能够挂载到导入器（importer）的生命周期中，同时又不会与导入器自身定义的钩子发生冲突：
 
 ```php
 use Filament\Actions\Imports\Importer;
@@ -1017,7 +1017,7 @@ class ProductImporter extends Importer
 }
 ```
 
-The importer's own hook is called first, followed by each trait hook. Hooks from traits used by other traits are also called. Trait hooks are called automatically, so you should not also call them from the importer's own hook.
+首先调用导入器自身的钩子（hook），随后依次调用各个 trait 的钩子。由其他 trait 所使用的 trait 的钩子也会被调用。由于 trait 钩子是自动调用的，因此你无需在导入器自身的钩子中再次调用它们。
 
 在这些钩子中，你可以使用 `$this->data` 访问当前行数据。还可以使用 `$this->originalData` 访问[强制转换](#强制转换状态)或者映射之前的 CSV 的原始行数据。
 
@@ -1050,25 +1050,25 @@ public function view(User $user, Import $import): bool
 }
 ```
 
-## Security
+## 安全
 
-### Per-record authorization
+### 按记录授权
 
-The import system does not perform per-record authorization checks when creating or updating records. Each row from the CSV is processed by the importer's `resolveRecord()`, `fillRecord()`, and `saveRecord()` methods without consulting your application's [Laravel policies](https://laravel.com/docs/authorization#creating-policies). This means that if a user is allowed to trigger an import, they can create or update any record that the importer supports, regardless of whether they would normally be authorized to do so through your application's UI.
+导入系统在创建或更新记录时，不会执行针对单条记录的授权检查。CSV 中的每一行数据都会由导入器的 `resolveRecord()`、`fillRecord()` 和 `saveRecord()` 方法进行处理，而不会调用你应用程序中的 [Laravel 策略 (Policies)](https://laravel.com/docs/authorization#creating-policies)。这意味着，只要用户有权触发导入操作，他们就能创建或更新该导入器支持的任何记录，而无需考虑他们是否通常有权通过应用程序的用户界面（UI）执行这些操作。
 
-If you need per-record authorization during import, you should add checks in your importer's [lifecycle hooks](#lifecycle-hooks), such as `beforeCreate()` or `beforeUpdate()`, to authorize the current user against the record.
+如果你要在导入过程中进行单条记录的授权检查，应在导入器的[生命周期钩子](#生命周期钩子)（例如 `beforeCreate()` 或 `beforeUpdate()`）中添加相应的检查逻辑，以验证当前用户针对该记录的操作权限。
 
 <Aside variant="danger">
-    If your application allows untrusted users to trigger imports, you should implement per-record authorization checks to prevent unauthorized record creation or modification.
+    如果你的应用允许不受信任的用户触发导入操作，则应实施针对单条记录的授权检查，以防止未经授权创建或修改记录。
 </Aside>
 
-### CSV formula injection
+### CSV 公式注入
 
-When rows fail validation during import, Filament compiles them into a downloadable CSV for the user to review. This failure CSV contains the original data from the uploaded file exactly as it was submitted, without any transformation. If the uploaded CSV contains values beginning with characters like `=`, `+`, `-`, or `@`, they will appear unchanged in the failure CSV. When opened in spreadsheet software such as Microsoft Excel or Google Sheets, these values may be interpreted as formulas, which could pose a security risk if the original CSV was provided by an untrusted source. You should ensure that your users are aware of this risk when reviewing failure CSVs, or implement sanitization in your importer's lifecycle hooks to neutralize potentially dangerous values before they are stored as failed rows.
+当导入过程中的某些行未通过验证时，Filament 会将这些行汇总生成一个可供用户下载查看的 CSV 文件。该“失败记录 CSV”包含上传文件中原始提交的数据，且未经过任何转换。如果上传的 CSV 中包含以 `=`、`+`、`-` 或 `@` 等字符开头的数值，这些数值在失败记录 CSV 中将保持原样。当使用 Microsoft Excel 或 Google Sheets 等电子表格软件打开这些文件时，此类数值可能会被识别为公式；如果原始 CSV 文件来自不可信来源，这可能会带来安全风险。因此，你应确保用户在查看失败记录 CSV 时了解这一风险，或者在导入器的生命周期钩子（lifecycle hooks）中实施数据清洗，以便在将数据存储为失败行之前消除潜在的危险数值。
 
-Alternatively, you may opt in to Filament's built-in protection for the failure CSV. When enabled, any cell that begins with a formula-triggering character (`=`, `+`, `-`, `@`, a tab, or a carriage return) is prefixed with a single quote (`'`) so that spreadsheet software treats it as plain text. Because the failure CSV includes every column from the uploaded file — even columns that are not mapped to an `ImportColumn` — this protection is applied to the whole file rather than to individual columns.
+此外，你也可以选择启用 Filament 内置的失败记录 CSV 保护功能。启用后，任何以公式触发字符（如 `=`、`+`、`-`、`@`、制表符或回车符）开头的单元格，其内容前都会被添加一个单引号（`'`），从而确保电子表格软件将其视为纯文本处理。由于失败记录 CSV 包含了上传文件中的所有列（即使是那些未映射到 `ImportColumn` 的列），因此该保护机制适用于整个文件，而非仅针对特定列。
 
-To enable it for a single importer, set the `$shouldPreventFormulaInjection` property on your importer class:
+要再单个导入器中启用它，请再你导入器类中设置 `$shouldPreventFormulaInjection` 属性：
 
 ```php
 use Filament\Actions\Imports\Importer;
@@ -1079,7 +1079,7 @@ class ProductImporter extends Importer
 }
 ```
 
-To enable it for every importer across your application, call the `preventFormulaInjection()` method inside the `boot()` method of a service provider:
+若要让应用中的所有导入器都启用此功能，请在服务提供者的 `boot()` 方法中调用 `preventFormulaInjection()` 方法：
 
 ```php
 use Filament\Actions\Imports\Importer;
@@ -1088,5 +1088,5 @@ Importer::preventFormulaInjection();
 ```
 
 <Aside variant="warning">
-    This protection is **opt in** and disabled by default, because the failure CSV is intended to be corrected and re-uploaded. Prefixing a single quote alters legitimate data — for example, values such as `-5` or a phone number like `+44 1234 567890` are valid formula triggers and would be rewritten to `'-5` and `'+44 1234 567890`, which would then be imported with the leading quote intact. Only enable it when the uploaded files may come from an untrusted source.
+    此保护是**选择加入(opt in)**并默认禁用，因为失败的 CSV 旨在进行更正并重新上传。添加单引号前缀会更改合法数据 - 例如，诸如 `-5`之类的值或诸如 `+44 1234 567890` 之类的电话号码是有效的公式触发器，将被重写为 `'-5` 和 `'+44 1234 567890`，然后将在导入时保持前导引号不变。仅当上传的文件可能来自不受信任的来源时才启用它。
 </Aside>

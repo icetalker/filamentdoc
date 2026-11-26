@@ -1,14 +1,15 @@
 ---
+sidebar_position: 7
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/schemas/docs/07-empty-states.md"
-title: Empty states
+title: 空状态
 ---
 import AutoScreenshot from "@components/AutoScreenshot.astro"
 import UtilityInjection from "@components/UtilityInjection.astro"
 
-## Introduction
+## 简介
 
-You can display an empty state in your schema to communicate that there is no content to show yet, and to guide the user towards the next action. An empty state requires a heading, but can also have a `description()`, [`icon()`](#adding-an-icon-to-the-empty-state) and [`footer()`](#inserting-actions-and-other-components-in-the-footer-of-an-empty-state):
+你可以在 Schema 中展示“空状态”（empty state），以提示当前尚无内容可显示，并引导用户进行下一步操作。空状态必须包含标题，同时也支持添加 `description()`（描述）、[`icon()`（图标）](#为空状态添加图标)和 [`footer()`（页脚）](#在空状态-footer-中插入-action-和其他组件)：
 
 ```php
 use Filament\Actions\Action;
@@ -24,13 +25,13 @@ EmptyState::make('No users yet')
     ])
 ```
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing static values, the `make()` and `description()` methods also accept functions to dynamically calculate them. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`make()` 和 `description()` 方法也接受函数作为参数动态计算它们的值。你可以使用各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
 <AutoScreenshot name="schemas/layout/empty-state/simple" alt="Empty state" version="5.x" />
 
-## Adding an icon to the empty state
+## 为空状态添加图标
 
-You may add an [icon](../styling/icons) to the empty state using the `icon()` method:
+你可以使用 `icon()` 方法为空状态添加[图标](../styling/icons)：
 
 ```php
 use Filament\Schemas\Components\EmptyState;
@@ -41,11 +42,11 @@ EmptyState::make('No users yet')
     ->icon(Heroicon::OutlinedUser)
 ```
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `icon()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`icon()` 方法也接受函数作为参数动态计算其值。你可以使用各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
-## Inserting actions and other components in the footer of an empty state
+## 在空状态的 Footer 中插入 Action 和其他组件
 
-You may insert [actions](../actions) and any other schema component (usually [prime components](primes)) into the footer of an empty state by passing an array of components to the `footer()` method:
+你可以通过向 `footer()` 方法传入一个组件数组，将 [Action](../actions) 以及任何其他 Schema 组件（通常是 [prime 组件](primes)）插入到空状态的页脚中：
 
 ```php
 use Filament\Actions\Action;
@@ -59,11 +60,11 @@ EmptyState::make('No users yet')
     ])
 ```
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `footer()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`footer()` 方法也接受函数作为参数动态计算其值。你可以使用各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
-## Removing the empty state container
+## 移除空状态容器
 
-By default, empty states have a background color, shadow and border. You may remove these styles and just render the content of the empty state without the container using `contained(false)`:
+默认情况下，空状态组件带有背景色、阴影和边框。你可以使用 `contained(false)` 移除这些样式，从而仅渲染空状态的内容，而不显示容器：
 
 ```php
 use Filament\Schemas\Components\EmptyState;
@@ -73,6 +74,6 @@ EmptyState::make('No users yet')
     ->contained(false)
 ```
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `contained()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`contained()` 方法也接受函数作为参数动态计算其值。你可以使用各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
 <AutoScreenshot name="schemas/layout/empty-state/contained-false" alt="Empty state without container" version="5.x" />

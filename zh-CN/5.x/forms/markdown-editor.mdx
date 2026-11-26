@@ -30,7 +30,7 @@ MarkdownEditor::make('content')
 ```
 
 <Aside variant="danger">
-    Filament's built-in HTML sanitizer permits inline `style` attributes in order to support rich text formatting features such as font colors, text highlighting, and image sizing. This means that CSS properties like `background: url(...)` or `position: fixed` will not be stripped from sanitized HTML. If your content comes from untrusted users, you should consider restricting the default configuration. See the [security documentation](../advanced/security#customizing-the-sanitizer) for details on how to customize the sanitizer.
+    Filament 内置的 HTML 净化器允许使用行内 `style` 属性，以支持字体颜色、文本高亮和图像尺寸调整等富文本格式功能。这意味着诸如 `background: url(...)` 或 `position: fixed` 之类的 CSS 属性不会在 HTML 净化过程中被移除。如果你的内容来自不可信用户，建议考虑限制默认配置。有关如何自定义净化器的详细信息，请参阅[安全文档](../advanced/security#自定义净化器)。
 </Aside>
 
 ## 自定义工具栏按钮
@@ -52,13 +52,13 @@ MarkdownEditor::make('content')
 
 主数组中的每个嵌套数组都表示工具栏中的一个按钮分组。
 
-<UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`toolbarButtons()` 方法也接受一个函数动态计算。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`toolbarButtons()` 方法也接受一个函数动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
 <AutoScreenshot name="forms/fields/markdown-editor/custom-toolbar" alt="Markdown editor with customized toolbar buttons" version="5.x" />
 
-## Setting the height
+## 设置高度
 
-You may control the editor's height by defining the `minHeight()` and `maxHeight()` methods, which accept any CSS length value:
+你可以通过定义 `minHeight()` 和 `maxHeight()` 方法来控制编辑器的高度，这些方法接受任何 CSS 长度值：
 
 ```php
 use Filament\Forms\Components\MarkdownEditor;
@@ -68,9 +68,9 @@ MarkdownEditor::make('content')
     ->maxHeight('24rem')
 ```
 
-The editor has a minimum height of `10rem` by default. Once the content exceeds `maxHeight()`, the editor stops growing and becomes scrollable. Each method may be used on its own — `minHeight()` sets a starting height while still allowing the editor to grow, and `maxHeight()` caps how tall it may become. Pass `null` to `minHeight()` to use a `3rem` minimum height for the interactive editor, or to `maxHeight()` to remove the cap. Disabled content uses its natural height when `minHeight()` is `null`. These constraints also apply when the editor is disabled.
+编辑器默认的最小高度为 `10rem`。当内容高度超过 `maxHeight()` 设定的值时，编辑器将停止自动增高并变为可滚动状态。这两个方法既可以单独使用，也可以组合使用：`minHeight()` 用于设定初始高度（同时允许编辑器随内容增高），而 `maxHeight()` 则用于限制编辑器的最大高度。若向 `minHeight()` 传入 `null`，交互式编辑器的最小高度将设为 `3rem`；若向 `maxHeight()` 传入 `null`，则会取消高度上限。当 `minHeight()` 为 `null` 且编辑器处于禁用状态时，内容将以其自然高度显示。上述高度限制同样适用于编辑器被禁用的情况。
 
-<UtilityInjection set="formFields" version="5.x">As well as allowing static values, the `minHeight()` and `maxHeight()` methods also accept functions to dynamically calculate them. You can inject various utilities into the functions as parameters.</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`minHeight()` 和 `maxHeight()` 方法也接受一个函数动态计算它们的值。你可以将各种 utility 作为参数注入到这些函数中。</UtilityInjection>
 
 ## 上传图片到编辑器
 
@@ -86,9 +86,9 @@ MarkdownEditor::make('content')
 
 <UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`fileAttachmentsDisk()` 和 `fileAttachmentsDirectory()` 方法也接受一个函数动态计算。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
-### Validating uploaded images
+### 验证上传的图片
 
-You may use the `fileAttachmentsAcceptedFileTypes()` method to control a list of accepted mime types for uploaded images. By default, `image/png`, `image/jpeg`, `image/gif`, and `image/webp` are accepted:
+你可以使用 `fileAttachmentsAcceptedFileTypes()` 方法来控制上传图片时允许的 MIME 类型列表。默认情况下，系统接受 `image/png`、`image/jpeg`、`image/gif` 和 `image/webp`：
 
 ```php
 use Filament\Forms\Components\MarkdownEditor;
@@ -97,7 +97,7 @@ MarkdownEditor::make('content')
     ->fileAttachmentsAcceptedFileTypes(['image/png', 'image/jpeg'])
 ```
 
-You may use the `fileAttachmentsMaxSize()` method to control the maximum file size for uploaded images. The size is specified in kilobytes. By default, the maximum size is 12288 KB (12 MB):
+你可以使用 `fileAttachmentsMaxSize()` 方法来控制上传图像的最大文件大小。大小以千字节为单位指定。默认情况下，最大大小为 12288 KB (12 MB)：
 
 ```php
 use Filament\Forms\Components\MarkdownEditor;

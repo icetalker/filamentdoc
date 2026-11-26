@@ -136,19 +136,19 @@ php artisan make:filament-theme admin
 php artisan make:filament-theme --pm=bun
 ```
 
-This command will:
+该命令将会：
 
-1. Install the required Tailwind CSS dependencies
-2. Generate a CSS file in `resources/css/filament/{panel}/theme.css`
-3. Attempt to automatically add the theme to your `vite.config.js` input array
-4. Attempt to automatically register `->viteTheme()` in your panel provider
-5. Offer to compile the theme with Vite
+1. 安装需要的 Tailwind CSS 依赖
+2. 生成 CSS 文件：`resources/css/filament/{panel}/theme.css`
+3. 尝试自动添加主题到你的 `vite.config.js` input 数组
+4. 尝试在面板提供者中自动注册 `->viteTheme()`
+5. 使用 Vite 编译主题
 
-If the command cannot automatically configure your files (due to non-standard formatting), it will display manual instructions instead. In that case, follow these steps:
+如果该命令无法自动配置你的文件(由于格式不标准)，它将显示手动指示。在这种情况下，请按照以下步骤操作：
 
-### Manual configuration
+### 手动配置
 
-Add the theme's CSS file to the Laravel plugin's `input` array in `vite.config.js`:
+在 `vite.config.js` 中将主题 CSS 文件添加到的 Laravel 插件的 `input` 数组：
 
 ```js
 input: [
@@ -157,7 +157,7 @@ input: [
 ]
 ```
 
-Register the Vite-compiled theme CSS file in the panel's provider:
+在面板提供者中注册 Vite 编译的 CSS 主题文件：
 
 ```php
 use Filament\Panel;
@@ -170,17 +170,17 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-Then compile the theme with Vite:
+然后使用 Vite 编译主题：
 
 ```bash
 npm run build
 ```
 
 <Aside variant="info">
-    Check the command output for the exact file path (e.g., `admin/theme.css`), as it may vary depending on your panel's ID.
+    检查命令输出中的确切文件路径（例如 `admin/theme.css`），因为它可能因面板的 ID 而异。
 </Aside>
 
-You can now customize the theme by editing the CSS file in `resources/css/filament`.
+现在你可以通过编辑 `resources/css/filament` 中的 CSS 文件自定义主题。
 
 ## 在 Blade 视图或者 PHP 文件中使用 Tailwind CSS 类
 
@@ -188,11 +188,11 @@ You can now customize the theme by editing the CSS file in `resources/css/filame
     **A custom theme is required to use Tailwind CSS classes in your own code.** Filament's default compiled stylesheet does not include arbitrary Tailwind classes - it only contains the styles needed for Filament's own UI components.
 </Aside>
 
-If you want to use Tailwind CSS utility classes (like `text-primary-600`, `bg-gray-100`, `p-4`, etc.) in your own Blade views, Livewire components, or PHP files, **you must create a custom theme first**.
+如果你想在自己的 Blade 视图、Livewire 组件或 PHP 文件中使用 Tailwind CSS 实用类（如`text-primary-600`、`bg-gray-100 `、`p-4`等），**你必须先创建一个自定义主题**。
 
-Without a custom theme, any Tailwind classes you add to your code will simply not work - the styles won't be applied because they're not included in the compiled CSS.
+如果没有自定义主题，任何添加到代码中的 Tailwind 类都将无法工作——这些样式将不会被应用，因为它们没有包含在编译的 CSS 中。
 
-### Setting up Tailwind CSS for your project
+### 为你的项目设置 Tailwind CSS
 
 要在项目中使用 Tailwind CSS 类，你需要设置[自定义主题](#创建自定义主题)以在面板中自定义编译过的 CSS 文件。运行如下命令：
 
@@ -207,7 +207,7 @@ php artisan make:filament-theme
 @source '../../../../resources/views/filament';
 ```
 
-**Add your own directories** where you use Tailwind classes. For example:
+在使用 Tailwind 类的地方**添加你自己的目录**。比如：
 
 ```css
 @source '../../../../app/Filament/**/*';
@@ -217,17 +217,17 @@ php artisan make:filament-theme
 @source '../../../../app/Livewire/**/*';
 ```
 
-After adding your directories, rebuild your theme:
+添加完这些目录后，重新编译主题：
 
 ```bash
 npm run build
 ```
 
-You can [learn more about the `@source` directive](https://tailwindcss.com/docs/detecting-classes-in-source-files#explicitly-registering-sources) in the Tailwind CSS documentation.
+你可以在 Tailwind CSS 文档中[学习更多关于 `@source` 指令](https://tailwindcss.com/docs/detecting-classes-in-source-files#explicitly-registering-sources)的内容。
 
-## Dark mode
+## 暗黑模式
 
-By default, Filament allows users to switch between light and dark mode. The following sections cover how to customize this behavior.
+默认情况下，Filament 允许用户在轻亮模式和暗黑模式之间切换。以下章节将介绍如何自定义此行为：
 
 ## 禁用暗黑模式
 
@@ -244,9 +244,9 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-### Hiding the theme switcher
+### 隐藏主题切换器
 
-By default, users can switch between light and dark mode using the theme switcher in the user menu. If you want to keep dark mode enabled but prevent users from manually switching (so that Filament follows the [default theme mode](#changing-the-default-theme-mode) or the user's system preference), you can hide the theme switcher using the `themeSwitcher(false)` method:
+默认情况下，用户可以使用用户菜单中的主题切换器在轻亮模式和暗黑模式之间切换。如果你想保持暗黑模式启用，但阻止用户手动切换（以便 Filament 遵循[默认主题模式](#修改默认主题模式)或用户的系统偏好），你可以使用 `themeSwitcher(false)` 方法隐藏主题切换器：
 
 ```php
 use Filament\Panel;
@@ -260,12 +260,12 @@ public function panel(Panel $panel): Panel
 ```
 
 <Aside variant="info">
-    This is different from `darkMode(false)`, which disables dark mode altogether. `themeSwitcher(false)` keeps dark mode active but hides the switcher.
+    这不同于 `darkMode(false)`，它完全禁用了暗黑模式。`themeSwitcher(false)` 隐藏了切换按钮但保留了暗黑模式。
 </Aside>
 
-### Forcing dark mode
+### 强制暗黑模式
 
-If you want to force the panel to always use dark mode, regardless of the user's preference, you can pass `isForced: true` to the `darkMode()` method. This also hides the theme switcher:
+如果你想强制面板始终使用暗黑模式，无论用户偏好，你可以传递 `isForced: true` 到 `darkMode()` 方法中。这将同时隐藏主题切换按钮：
 
 ```php
 use Filament\Panel;
@@ -382,11 +382,11 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-## Making a panel more compact
+## 让面板更加紧凑
 
-Data-heavy panels can be easier to scan when tables and controls use less space. The [Compact theme](https://filamentphp.com/plugins/filament-compact-theme) provides a ready-made option that reduces the spacing throughout a panel while preserving Filament's default mobile spacing. It can also be combined with the [Sharp](https://filamentphp.com/plugins/filament-sharp-theme), [Soft](https://filamentphp.com/plugins/filament-soft-theme), or [Noir](https://filamentphp.com/plugins/filament-noir-theme) themes if you want to change the visual style as well as the density.
+数据密集型面板在表和控件使用较少的空间时，更容易扫描。[紧凑主题](/plugins/filament-compact-theme)提供了一个现成的选项，可以减少整个面板的间距，同时保留 Filament 的默认移动端间距。如果你想改变视觉风格和密度，它也可以与 [Sharp](/plugins/filament-sharp-theme)、[Soft](https://filamentphp.com/plugins/filament-soft-theme) 和 [Noir](/plugins/filament-noir-theme) 主题结合使用。
 
-If you only need to make a few elements more compact, you can add targeted rules to your [custom theme](#creating-a-custom-theme) instead. For example, these rules reduce the vertical padding of table text cells and the padding of default-sized buttons on larger screens:
+如果你只需要让一些元素更紧凑，你可以在你的[自定义主题](#创建自定义主题)中添加有针对性的规则。例如，这些规则减少了表格文本单元格的垂直填充和较大屏幕上默认大小按钮的填充：
 
 ```css
 .fi-ta-text:not(.fi-inline) {
@@ -398,4 +398,4 @@ If you only need to make a few elements more compact, you can add targeted rules
 }
 ```
 
-Using the `sm` breakpoint keeps Filament's default spacing on smaller screens, where table rows are often presented as stacked content. You can target other elements in the same way using [CSS hook classes](css-hooks).
+使用 `sm` 断点让 Filament 的默认空间保持在小型屏幕中，这样表格行将以堆叠内容常态化展示。你可以使用 [CSS 钩子类](css-hooks)以同样的方式锁定其他元素。

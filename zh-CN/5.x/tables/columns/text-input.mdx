@@ -6,9 +6,9 @@ title: Text input column
 import AutoScreenshot from "@components/AutoScreenshot.astro"
 import UtilityInjection from "@components/UtilityInjection.astro"
 
-## Introduction
+## 简介
 
-The text input column allows you to render a text input inside the table, which can be used to update that database record without needing to open a new page or a modal:
+文本输入列(TextInputColumn)允许你在表格中渲染文本输入框，可用于在不打开新页面或模态框的情况下更新数据库记录：
 
 ```php
 use Filament\Tables\Columns\TextInputColumn;
@@ -18,9 +18,10 @@ TextInputColumn::make('email')
 
 <AutoScreenshot name="tables/columns/text-input/simple" alt="Text input column" version="5.x" />
 
-## Validation
 
-You can validate the input by passing any [Laravel validation rules](https://laravel.com/docs/validation#available-validation-rules) in an array:
+## 验证
+
+你可以使用数组传入任何 [Laravel 验证规则](https://laravel.com/docs/validation#available-validation-rules)，对输入进行验证：
 
 ```php
 use Filament\Tables\Columns\TextInputColumn;
@@ -29,9 +30,9 @@ TextInputColumn::make('name')
     ->rules(['required', 'max:255'])
 ```
 
-## Customizing the HTML input type
+## 自定义 HTML Input 类型
 
-You may use the `type()` method to pass a custom [HTML input type](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types):
+你可以使用 `type()` 方法传递自定义 [HTML Input 类型](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types)：
 
 ```php
 use Filament\Tables\Columns\TextInputColumn;
@@ -39,9 +40,9 @@ use Filament\Tables\Columns\TextInputColumn;
 TextInputColumn::make('background_color')->type('color')
 ```
 
-## Setting the HTML input mode
+## 设置 HTML 输入模式
 
-You may use the `inputMode()` method to set the [HTML inputmode attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode), which hints at the type of keyboard to show on mobile. For numeric inputs, use `inputMode('decimal')` for decimal values or `inputMode('numeric')` for integers:
+你可以使用 `inputMode()` 方法来设置 [HTML inputmode 属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode)，该属性用于提示移动设备上应显示的键盘类型。对于数值输入，若需输入小数，请使用 `inputMode('decimal')`；若需输入整数，请使用 `inputMode('numeric')`：
 
 ```php
 use Filament\Tables\Columns\TextInputColumn;
@@ -51,9 +52,9 @@ TextInputColumn::make('quantity')
     ->inputMode('decimal')
 ```
 
-## Setting the numeric step
+## 设置数值步长
 
-When using `type('number')`, you may use the `step()` method to set the [HTML step attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/number#step). Use `step('any')` for decimal values or `step('1')` for integers:
+当使用 `type('number')` 时，可以使用 `step()` 方法来设置 [HTML step 属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/number#step)。对于小数值，请使用 `step('any')`；对于整数，请使用 `step('1')`：
 
 ```php
 use Filament\Tables\Columns\TextInputColumn;
@@ -64,9 +65,9 @@ TextInputColumn::make('quantity')
     ->step('1')
 ```
 
-## Adding affix text aside the field
+## 在输入框旁添加前后缀文本
 
-You may place text before and after the input using the `prefix()` and `suffix()` methods:
+你可以使用 `prefix()` 和 `suffix()` 方法在输入框前后放置文本：
 
 ```php
 use Filament\Tables\Columns\TextInputColumn;
@@ -76,13 +77,13 @@ TextInputColumn::make('domain')
     ->suffix('.com')
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing static values, the `prefix()` and `suffix()` methods also accept a function to dynamically calculate them. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`prefix()` 和 `suffix()` 方法也接受函数来动态计算它们的值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
 <AutoScreenshot name="tables/columns/text-input/affix" alt="Text input column with affixes" version="5.x" />
 
-### Using icons as affixes
+### 使用图标作为前后缀
 
-You may place an [icon](../../styling/icons) before and after the input using the `prefixIcon()` and `suffixIcon()` methods:
+你可以使用 `prefixIcon()` 和 `suffixIcon()` 方法，在输入框的前后放置[图标](../../styling/icons)：
 
 ```php
 use Filament\Tables\Columns\TextInputColumn;
@@ -93,13 +94,13 @@ TextInputColumn::make('domain')
     ->suffixIcon(Heroicon::CheckCircle)
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing static values, the `prefixIcon()` and `suffixIcon()` methods also accept a function to dynamically calculate them. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`prefixIcon()` 和 `suffixIcon()` 方法也接受函数来动态计算它们的值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
 <AutoScreenshot name="tables/columns/text-input/prefix-icon" alt="Text input column with prefix icon" version="5.x" />
 
-#### Setting the affix icon's color
+#### 设置附加图标颜色
 
-Affix icons are gray by default, but you may set a different color using the `prefixIconColor()` and `suffixIconColor()` methods:
+前后缀图标默认为灰色，但你可以使用 `prefixIconColor()` 和 `suffixIconColor()` 方法设置其他颜色：
 
 ```php
 use Filament\Tables\Columns\TextInputColumn;
@@ -110,13 +111,13 @@ TextInputColumn::make('status')
     ->suffixIconColor('success')
 ```
 
-<UtilityInjection set="tableColumns" version="5.x">As well as allowing static values, the `prefixIconColor()` and `suffixIconColor()` methods also accept a function to dynamically calculate them. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="tableColumns" version="5.x">除了允许静态值之外，`prefixIconColor()` 和 `suffixIconColor()` 方法也接受函数来动态计算它们的值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
 <AutoScreenshot name="tables/columns/text-input/suffix-icon-color" alt="Text input column with suffix icon in color" version="5.x" />
 
-## Lifecycle hooks
+## 生命周期钩子
 
-Hooks may be used to execute code at various points within the input's lifecycle:
+钩子可以在输入框的生命周期的各个节点中使用以执行代码：
 
 ```php
 TextInputColumn::make()
@@ -128,8 +129,8 @@ TextInputColumn::make()
     })
 ```
 
-## Security
+## 安全性
 
-### Authorization
+### 授权
 
-The text input column does not automatically check Laravel Model Policies before saving changes. When a user updates a value via the text input column, Filament checks whether the column is `disabled()` but does not run any `update` policy gate check. This means that if a user can see a record in the table and the column is not disabled, they can update that column's value regardless of any `update` policy you have defined. If you need to restrict who can edit this column, you should use the `disabled()` method to conditionally prevent editing based on your own authorization logic, for example `disabled(fn ($record) => $record->user_id !== auth()->id())`. Alternatively, consider using a full edit page or modal action where Filament's resource authorization is enforced.
+文本输入列在保存更改之前，不会自动检查 Laravel 模型策略。当用户通过文本输入列更新值时，Filament 仅检查该列是否处于 `disabled()`（禁用）状态，而不会执行任何 `update` 策略检查。这意味着，只要用户能在表格中看到某条记录且该列未被禁用，他们就能更新该列的值，而无论你定义了何种 `update` 策略。如果你需要限制谁可以编辑此列，应使用 `disabled()` 方法，根据自定义的授权逻辑有条件地禁止编辑；例如：`disabled(fn ($record) => $record->user_id !== auth()->id())`。或者，也可以考虑使用完整的编辑页面或模态框操作，因为在这些场景下会强制执行 Filament 的资源授权机制。

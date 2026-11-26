@@ -24,7 +24,7 @@ FileUpload::make('attachment')
 </Aside>
 
 <Aside variant="danger">
-    By default, `FileUpload` accepts any string path within the configured disk — the field value is a client-controlled string and a tampered request can submit any other file on the same disk. If your disk holds files for more than one user, tenant, or record, either call [`->preventFilePathTampering()`](#authorizing-existing-file-paths) on the field (or apply it globally with `FileUpload::configureUsing()`), or isolate uploads at the disk or directory level so the field can only ever address files belonging to the current owner.
+    默认情况下，`FileUpload` 接受配置磁盘内的任何字符串路径——字段值是由客户端控制的字符串，篡改的请求可以提交同一磁盘上的任何其他文件。如果你的磁盘存储了多个用户、租户或记录的文件，请对该字段调用 [`->preventFilePathTampering()`](#授权现有文件路径)（或使用 `FileUpload::configureUsing()` 进行全局应用），或在磁盘或目录级别隔离上传，以便该字段只能处理属于当前所有者的文件。
 </Aside>
 
 ## 配置存储磁盘及目录
@@ -49,7 +49,7 @@ FileUpload::make('attachment')
 <UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`disk()`、`directory()` 和 `visibility()` 方法也接受函数来动态计算它们的值。你可以将各种 utility 作为参数注入到函数中。 </UtilityInjection>
 
 <Aside variant="warning">
-    The default visibility is decided by a literal string match against the disk name: a disk literally named `public` is treated as publicly visible, and any other disk name defaults to `private`. A custom disk that happens to be named `public` will therefore be treated as public even if its underlying configuration is private, and a custom publicly-visible disk under a different name will default to private. To avoid confusion, either give custom disks unambiguous names or set `visibility()` explicitly on each field.
+    默认可见性由磁盘名称的字面字符串匹配决定：名为 `public` 的磁盘被视为公开可见，而任何其他磁盘名称默认为 `private`。因此，即使自定义磁盘的底层配置为私有，如果恰好命名为 `public`，也会被视为公开可见；而不同名称的自定义公开可见磁盘则默认为私有。为避免混淆，请为自定义磁盘提供明确的名称，或在每个字段上显式设置 `visibility()`。
 </Aside>
 
 <Aside variant="info">
@@ -193,11 +193,11 @@ FileUpload::make('attachments')
 
 <UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`storeFileNamesIn()` 方法也接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
-## Authorizing existing file paths
+## 授权现有文件路径
 
-The value of a `FileUpload` field is a string, or an array of strings, containing the path to the file on the configured disk. Like any other Livewire form field value, it is controlled by the client: a request can be intercepted to change the submitted path to any other file on the same disk. If the field points at a resource that must not be accessible to other users — a private document on a shared disk, or a per-user directory — an attacker could otherwise cause the record to reference (and serve a signed URL for) someone else's file.
+`FileUpload` 字段的值是一个字符串或字符串数组，其中包含配置磁盘上文件的路径。与任何其他 Livewire 表单字段值一样，它由客户端控制：可以拦截请求以将提交的路径更改为同一磁盘上的任何其他文件。如果该字段指向其他用户无法访问的资源（共享磁盘上的私有文档或用户持有的目录），则攻击者可能会以其他方式导致记录引用（并提供签名 URL）其他人的文件。
 
-Filament allows this by default because legitimate features depend on it — for example, an action that sets the field to a pre-uploaded template file, or a "copy from another record" button. If none of your fields rely on such a flow, call `preventFilePathTampering()` on the field to enable a built-in check:
+Filament 默认允许这样做，因为合法功能依赖于它——例如，将字段设置为预上传的模板文件的操作，或“从另一条记录复制”按钮。如果你的字段都不依赖于此类流程，请在字段上调用 `preventFilePathTampering()` 以启用内置检查：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -206,13 +206,13 @@ FileUpload::make('avatar')
     ->preventFilePathTampering()
 ```
 
-Filament compares every submitted string path against the value originally loaded from the record (via `$record->getOriginal()` for the attribute matching the field name). Paths that do not match cause the field to fail validation, so the record is never saved with a tampered value. Newly uploaded files always pass through, the field can still be cleared, and for `multiple()` fields each entry is checked individually.
+Filament 会将每个提交的字符串路径与最初从记录中加载的值（通过 `$record->getOriginal()` 方法获取与字段名称匹配的属性）进行比较。如果不匹配，则会导致该字段验证失败，因此记录永远不会以篡改后的值保存。新上传的文件总是会通过验证，该字段仍然可以被清空，对于 `multiple()` 字段，每个条目都会单独进行检查。
 
 <Aside variant="warning">
-    `preventFilePathTampering()` needs a record on the form. Without one — for example, on a create page — every submitted string path fails validation unless the [`allowFilePathUsing`](#allowing-additional-file-paths-with-a-callback) callback approves it. New uploads are unaffected.
+    `preventFilePathTampering()` 需要表单上有记录。如果没有（比如，在新建页面 ），除非 [`allowFilePathUsing`](#allowing-additional-file-paths-with-a-callback) 回调允许，每个提交的字符串路径都会验证失败。新上传的文件不受影响。
 </Aside>
 
-To apply this check to every `FileUpload` in your application without repeating it on each field, call `configureUsing()` in a service provider's `boot()` method:
+要在应用的每个 `FileUpload` 上应用此检查，而不在每个字段上重复，请在服务提供者的 `boot()` 方法中调用 `configureUsing()`：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -222,11 +222,11 @@ FileUpload::configureUsing(function (FileUpload $component): void {
 });
 ```
 
-Individual fields can still opt out by calling `preventFilePathTampering(false)`.
+单个字段仍然可以通过调用 `preventFilePathTampering(false)` 来选择退出。
 
-### Allowing additional file paths with a callback
+### 允许通过回调函数添加额外的文件路径
 
-If your application legitimately references a path that is not on the record — for example, a button that selects a pre-uploaded template file — pass the `allowFilePathUsing` argument to approve it. Approved paths bypass the validation error:
+如果你的应用合法地引用了不在记录中的路径（例如，一个用于选择预先上传的模板文件的按钮），请传递 `allowFilePathUsing` 参数以批准该路径。已批准的路径将绕过验证错误：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -237,9 +237,9 @@ FileUpload::make('avatar')
     )
 ```
 
-<UtilityInjection set="formFields" version="5.x" extras="File;;string;;$file;;The submitted file path being authorized.">You can inject various utilities into the function passed to `allowFilePathUsing` as parameters.</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x" extras="File;;string;;$file;;The submitted file path being authorized.">你可以将各个 utility 作为参数传入到 `allowFilePathUsing` 的函数中。</UtilityInjection>
 
-The validation error message can be customized via [`validationMessages()`](validation#customizing-validation-messages) using the `tampered` key:
+此验证错误信息可以在 [`validationMessages()`](validation#自定义验证信息) 中使用 `tampered` 键自定义：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -407,9 +407,9 @@ FileUpload::make('image')
 
 <UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`circleCropper()` 方法也接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
-### Enforcing a specific aspect ratio
+### 强制执行特定的宽高比
 
-If you need to ensure all uploaded images conform to a specific aspect ratio, you can combine the [`imageAspectRatio()` validation method](#image-aspect-ratio-validation) with `automaticallyOpenImageEditorForAspectRatio()`. This will automatically open a simplified image editor when a user uploads an image that doesn't match the required aspect ratio, allowing them to crop the image before it is saved:
+如果你需要确保所有上传的图像都符合特定的宽高比，你可以将 [`imageAspectRatio()` 验证方法](#图片宽高比验证)与 `automaticallyOpenImageEditorForAspectRatio()` 结合使用。当用户上传与所需宽高比不匹配的图像时，这将自动打开一个简化的图像编辑器，允许他们在保存图像之前对其进行裁剪：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -420,9 +420,9 @@ FileUpload::make('banner')
     ->automaticallyOpenImageEditorForAspectRatio()
 ```
 
-The editor that appears when cropping is required only shows the crop area and save/cancel buttons - it does not include the full editing controls (rotation, position inputs, etc.) that appear when using [`imageEditor()`](#image-editor). This provides a streamlined experience focused on getting the correct aspect ratio.
+需要裁剪时出现的编辑器仅显示裁剪区域和保存/取消按钮，不包括使用 [`imageEditor()`](#图片编辑器) 时出现的完整编辑控件（旋转、位置输入等）。这提供了一种简化的体验，专注于获得正确的宽高比。
 
-If you want users to have access to the full image editor controls, you can enable both:
+如果你想让用户访问完整的图像编辑器控件，你可以同时启用这两个：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -434,9 +434,9 @@ FileUpload::make('banner')
     ->automaticallyOpenImageEditorForAspectRatio()
 ```
 
-With both enabled, the image editor will still open automatically when the aspect ratio doesn't match, but users will also see an edit button on each uploaded image and have access to all editing controls.
+启用这两个选项后，当宽高比不匹配时，图像编辑器仍将自动打开，但用户还将在每个上传的图像上看到一个编辑按钮，并可以访问所有编辑控件。
 
-Optionally, you may pass a boolean value to control if the aspect ratio editor is enabled:
+可选地，你可以传递一个布尔值来控制是否启用宽高比编辑器：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -447,14 +447,14 @@ FileUpload::make('banner')
     ->automaticallyOpenImageEditorForAspectRatio(FeatureFlag::active())
 ```
 
-<UtilityInjection set="formFields" version="5.x">As well as allowing a static value, the `automaticallyOpenImageEditorForAspectRatio()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`automaticallyOpenImageEditorForAspectRatio()` 也接受函数作为参数动态计算其值。你可以将各种utility 作为参数注入其中。</UtilityInjection>
 
 <Aside variant="info">
-    The `automaticallyOpenImageEditorForAspectRatio()` method can only be used with a single aspect ratio. If you need to allow multiple aspect ratios, use `imageAspectRatio()` for validation only, and consider using [`imageEditor()`](#image-editor) with [`imageEditorAspectRatioOptions()`](#allowing-users-to-crop-images-to-aspect-ratios) to let users choose their preferred ratio.
+    `automaticallyOpenImageEditorForAspectRatio()` 只能用于单个宽高比。如果你允许多个宽高比，请只使用 `imageAspectRatio()` 验证，并考虑同时使用 [`imageEditor()`](#图片编辑器) 和 [`imageEditorAspectRatioOptions()`](#允许用户按宽高比裁剪图片)，以让用户选择它们想要的宽高比。
 </Aside>
 
 <Aside variant="info">
-    The `automaticallyOpenImageEditorForAspectRatio()` method is not available when [`multiple()`](#uploading-multiple-files) is enabled.
+   当 [`multiple()`](#上传多个文件) 启用时，`automaticallyOpenImageEditorForAspectRatio()` 方法不可用。
 </Aside>
 
 ### 无需编辑器即可裁剪和调整图片大小
@@ -472,7 +472,7 @@ FileUpload::make('image')
     ->automaticallyResizeImagesToHeight('1080')
 ```
 
-To enable automatic cropping with a specific aspect ratio, use the `automaticallyCropImagesToAspectRatio()` method. If you also have `imageAspectRatio()` set for validation and want the automatic crop to use the same ratio, you can call `automaticallyCropImagesToAspectRatio()` without any arguments:
+要启用特定宽高比的自动裁剪，请使用 `automaticallyCropImagesToAspectRatio()` 方法。如果你也设置了 `imageAspectRatio()` 验证，并希望自动裁剪使用相同的比率，你可以在没有任何参数的情况下调用 `automaticallyCropImagesToAspectRatio()`：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -489,7 +489,7 @@ FileUpload::make('image')
 <UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`automaticallyResizeImagesMode()`、`automaticallyCropImagesToAspectRatio()`、`automaticallyResizeImagesToHeight()` 和 `automaticallyResizeImagesToWidth()` 方法也接受函数来动态计算它们的值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
 <Aside variant="warning">
-    When using automatic image cropping, the crop is applied automatically without user interaction. The user cannot choose which part of the image to keep. If you want users to control how their images are cropped, use [`automaticallyOpenImageEditorForAspectRatio()`](#enforcing-a-specific-aspect-ratio) instead.
+    当使用自动图片裁剪时，图片会在没有用户交互的情况下裁剪。用户无法选择保留图片的哪些部分。如果你希望用户可以控制裁剪方式，请使用 [`automaticallyOpenImageEditorForAspectRatio()`](#强制执行特定宽高比)。
 </Aside>
 
 ## 修改文件上传区域的外观
@@ -589,9 +589,9 @@ FileUpload::make('attachments')
 
 <AutoScreenshot name="forms/fields/file-upload/openable" alt="File upload with openable files" version="5.x" />
 
-### Customizing the URL used when opening a file
+### 自定义打开文件时的 URL
 
-By default, the "open" button links to the same URL that is used to display the file in FilePond. If you need a different URL — for example, a signed URL, a URL on a different domain, or a URL for a derived file such as a PDF thumbnail generated by [Spatie Media Library's image generators](https://spatie.be/docs/laravel-medialibrary/v11/converting-other-file-types/using-image-generators#pdf) — you can use the `getOpenableFileUrlUsing()` method:
+默认情况下，“打开”按钮链接到用于在 FileBond 中显示文件的同个 URL。如果你需要一个不同的 URL，比如，一个签名 URL、一个不同域的 URL，或者一个派生文件的 URL，如 [Spatie Media Library 的图像生成器](https://spatie.be/docs/laravel-medialibrary/v11/converting-other-file-types/using-image-generators#pdf)生成的 PDF 缩略图 —— 你可以使用 `getOpenableFileUrlUsing()` 方法：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -602,7 +602,7 @@ FileUpload::make('attachments')
     ->getOpenableFileUrlUsing(fn (string $file): string => Storage::disk('s3')->temporaryUrl($file, now()->addMinutes(5)))
 ```
 
-The function receives the stored `$file` path and must return the URL that should be used when the "open" button is clicked. Returning `null` falls back to the default URL.
+该函数接收存储的文件路径 `$file`，并且必须返回打开按钮点击时使用的 URL。返回 `null` 会回退到默认 URL。
 
 <UtilityInjection set="formFields" version="5.x">The `getOpenableFileUrlUsing()` method also accepts a function with utility injection. In addition to the standard utilities, the `$file` parameter contains the stored file path.</UtilityInjection>
 
@@ -632,9 +632,9 @@ FileUpload::make('attachments')
 
 <AutoScreenshot name="forms/fields/file-upload/downloadable" alt="File upload with downloadable files" version="5.x" />
 
-### Customizing the URL used when downloading a file
+### 自定义下载文件时使用的 URL
 
-By default, the download button links to the same URL that is used to display the file in FilePond. If you need a different URL — for example, a signed URL with a `Content-Disposition: attachment` header, or a URL to the original file when the preview renders a derived image — you can use the `getDownloadableFileUrlUsing()` method:
+默认情况下，下载按钮链接到用于在 FileBond 中显示文件的同一 URL。如果你需要一个不同的 URL——例如，一个带有 `Content-Disposition: attachment` 标头的签名 URL，或者在预览渲染派生图像时指向原始文件的 URL——你可以使用 `getDownloadableFileUrlUsing()` 方法：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -645,9 +645,9 @@ FileUpload::make('attachments')
     ->getDownloadableFileUrlUsing(fn (string $file): string => route('attachments.download', ['path' => $file]))
 ```
 
-The function receives the stored `$file` path and must return the URL that should be used when the download button is clicked. Returning `null` falls back to the default URL.
+该函数接收存储的 `$file` 路径，并且必须返回单击下载按钮时应使用的 URL。返回 `null` 将返回默认 URL。
 
-<UtilityInjection set="formFields" version="5.x">The `getDownloadableFileUrlUsing()` method also accepts a function with utility injection. In addition to the standard utilities, the `$file` parameter contains the stored file path.</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">`getDownloadableFileUrlUsing()` 方法也接受一个使用 utility 注入的函数。除了标准 utility 之外，`$file` 参数指向存储的文件路径。</UtilityInjection>
 
 ## 预览文件
 
@@ -701,7 +701,7 @@ FileUpload::make('attachment')
 <UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`storeFiles()` 方法也接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
 <Aside variant="warning">
-    除非你使用 [`previewable(false)`](#previewing-files)，否则图片、视频和音频文件在表单预览中不会显示存储的文件名。这是由于 FilePond 预览插件的限制。
+    除非你使用 [`previewable(false)`](#预览文件)，否则图片、视频和音频文件在表单预览中不会显示存储的文件名。这是由于 FilePond 预览插件的限制。
 </Aside>
 
 ## 根据 EXIF 数据调整图像方向
@@ -776,13 +776,13 @@ FileUpload::make('attachment')
 由于 Filament 由 Livewire 提供支持并使用其文件上传系统，因此你还需要参考 `config/livewire.php` 文件中默认的 Livewire 文件上传验证规则。这也控制着 12MB 的最大文件大小。
 
 <Aside variant="info">
-    Many of these validation rules only apply to newly uploaded files. Existing files that were uploaded before the validation rules were added will not be re-validated.
+    其中许多验证规则仅适用于新上传的文件。在添加验证规则之前上传的现有文件将不会重新验证。
 </Aside>
 
 ### 文件类型验证
 
 <Aside variant="danger">
-    By default, a `FileUpload` accepts **any file type**, the same way Laravel's `file` validation rule does. On a `local` or `public` disk served by a PHP-executing web server, this means a user can upload a `.php` file and have it executed as code — remote code execution. You should **always** call `acceptedFileTypes()` (or `image()`) with an explicit list of MIME types unless you have a specific reason not to. Doing so also activates Laravel's built-in block on PHP-family extensions (`.php`, `.phtml`, `.phar`, etc.) via the `mimetypes` validation rule, rejecting files whose client-supplied filename would otherwise land on disk as executable code.
+    默认情况下，`FileUpload` 接受**任何文件类型**，与 Laravel `file` 验证规则相同。在由执行 PHP 的 web 服务器提供的 `local` 或 `public` 磁盘上，这意味着用户可以上传一个 `.php` 文件并将其作为代码执行——远程代码执行。你应该**总是**使用 MIME 类型的显式列表调用`acceptedFileTypes()`（或 `image()`），除非你有特定的理由不这样做。这样做还会通过 `mimetypes` 验证规则激活 Laravel 在 PHP 家族扩展（`.php`、`.phtml`、`.phar` 等）上的内置块，拒绝客户端提供的文件名将作为可执行代码落在磁盘上的文件。
 </Aside>
 
 你可以使用 `acceptedFileTypes()` 方法并传递 MIME 类型数组来限制可以上传的文件类型。
@@ -870,9 +870,9 @@ php artisan livewire:publish --config
 
 <UtilityInjection set="formFields" version="5.x">除了允许静态值之外，`minFiles()` 和 `maxFiles()` 方法也接受函数来动态计算它们的值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
-### Image dimension validation
+### 图片尺寸验证
 
-You may restrict the dimensions of uploaded images using the `rule()` method with Laravel's `Rule::dimensions()`:
+使用 `rule()` 方法搭配 Laravel 的 `Rule::dimensions()`，你可以限制上传图片的尺寸：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -892,7 +892,7 @@ FileUpload::make('photo')
     ->rule(Rule::dimensions()->maxWidth(1920)->maxHeight(1080))
 ```
 
-You can combine minimum and maximum constraints:
+你可以结合最小值和最大值约束：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -910,12 +910,12 @@ FileUpload::make('photo')
 ```
 
 <Aside variant="info">
-    These dimension validation rules only apply to newly uploaded files. Existing files that were uploaded before the validation rules were added will not be re-validated.
+    这些尺寸验证规则仅适用于新上传的文件。在添加验证规则之前上传的现有文件将不会重新验证。
 </Aside>
 
-### Image aspect ratio validation
+### 图片宽高比验证
 
-You may restrict the aspect ratio of uploaded images using the `imageAspectRatio()` method:
+使用 `imageAspectRatio()` 方法，你可以严格限制上传图片的宽高比：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -925,7 +925,7 @@ FileUpload::make('banner')
     ->imageAspectRatio('16:9')
 ```
 
-You can allow multiple aspect ratios by passing an array:
+通过传入数组，你可以允许多个宽高比：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -935,9 +935,9 @@ FileUpload::make('banner')
     ->imageAspectRatio(['16:9', '4:3', '1:1'])
 ```
 
-<UtilityInjection set="formFields" version="5.x">As well as allowing a static value, the `imageAspectRatio()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x">除了允许静态值外，`imageAspectRatio()` 也接受函数作为参数动态计算其值。你可以将各种utility 作为参数注入其中。</UtilityInjection>
 
-You can also specify a range of acceptable aspect ratios using `Rule::dimensions()`:
+你也可以使用 `Rule::dimensions()` 指定可接受的宽高比范围：
 
 ```php
 use Filament\Forms\Components\FileUpload;
@@ -949,11 +949,11 @@ FileUpload::make('banner')
 ```
 
 <Aside variant="info">
-    These aspect ratio validation rules only apply to newly uploaded files. Existing files that were uploaded before the validation rules were added will not be re-validated.
+    这些宽高比验证规则仅适用于新上传的文件。在验证规则添加之前上传的现有文件将不会重新验证。
 </Aside>
 
 <Aside variant="tip">
-    If you want to help users meet the aspect ratio requirement rather than just rejecting invalid uploads, consider using [`automaticallyOpenImageEditorForAspectRatio()`](#enforcing-a-specific-aspect-ratio) alongside `imageAspectRatio()`. This will automatically open a crop editor when an uploaded image doesn't match the required ratio. Alternatively, you can use [`automaticallyCropImagesToAspectRatio()`](#cropping-and-resizing-images-without-the-editor) to automatically crop images to the required ratio without user interaction.
+    如果你想帮助用户满足宽高比要求，而不仅仅是拒绝无效的上传，可以考虑在 `imageAspectRatio()` 边上使用 [`automaticallyOpenImageEditorForAspectRatio()`](#enforcing-a-specific-aspect-ratio)。这将会在上传图片不满足尺寸要求时，自动打开裁剪编辑器。或者，你也可以使用 [`automaticlyCropImagesToAspectRatio()`](#cropping-and-resizing-images-without-the-editor)将图像自动裁剪到所需的比例，而无需用户交互。
 </Aside>
 
 ### 文件数验证

@@ -1,4 +1,5 @@
 ---
+sidebar_position: 3
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/schemas/docs/03-sections.md"
 title: Sections
@@ -135,7 +136,7 @@ Section::make('Cart')
 
 <UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`collapsible()` 和 `collapsed()` 方法还接受一个函数来动态计算该值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
-If a collapsed section contains components that are expensive to render, you can [defer the loading of its content](#deferring-the-loading-of-section-content) until the section is expanded.
+如果折叠 Section 包含渲染成本较高的组件，你可以[推迟其内容的加载](#推迟-section-内容加载)，直到该 Section 被展开。
 
 ### 在用户 Session 中持久化折叠 Section
 
@@ -184,9 +185,9 @@ Section::make('Cart')
 
 <UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`persistCollapsed()` 和 `id()` 方法也可以接受函数来动态计算它们的值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
-## Deferring the loading of section content
+## 推迟 Section 内容加载
 
-If the content of a section is expensive to render, you can pass a `Schema` object to `schema()` and use `deferLoading()`. This is particularly useful for a section that is [collapsed](#collapsing-sections) by default. The section and its header will render immediately, while its content will not be loaded until the section is expanded and the content enters the viewport:
+如果某个 Section 的内容渲染开销较大，你可以向 `schema()` 传入一个 `Schema` 对象并使用 `deferLoading()`。这对于默认处于[折叠状态](#折叠-section)的区块尤为有用：该区块及其标题会立即渲染，而其内容则会等到区块展开且内容进入视口时才进行加载。
 
 ```php
 use Filament\Forms\Components\TextInput;
@@ -207,7 +208,7 @@ Section::make('Customer details')
     ->collapsed()
 ```
 
-Every deferred schema must have a unique key. In this example, the child schema inherits its key from the section. You can learn more in the [schema overview](overview#deferring-the-loading-of-a-child-schema).
+每个延迟加载的 Schema 都必须具有唯一的键。本例中，子 Schema 从 section 继承其键。你可以在 [Schema 概述](overview#延迟子-schema-加载)中了解更多信息。
 
 ## 紧凑 Section 样式
 

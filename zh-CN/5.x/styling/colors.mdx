@@ -2,7 +2,7 @@
 sidebar_position: 3
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/docs/08-styling/03-colors.md"
-title: Colors
+title: 颜色
 ---
 import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
@@ -130,50 +130,50 @@ FilamentColor::register([
 ]);
 ```
 
-## How Filament selects accessible shades
+## Filament 如何选择辅助功能颜色
 
-When you assign a color to a Filament component (for example `->color('primary')`), Filament receives the entire 11-shade palette and decides at runtime which shade to use for the background, text, hover state, dark-mode variants, and so on. The selection is driven by [WCAG 2.1 contrast ratios](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html): for each slot, Filament walks the palette and picks the lightest (or darkest, depending on context) shade that meets the minimum contrast against the surface the component sits on.
+当你为 Filament 组件指定颜色时（例如 `->color('primary')`），Filament 会接收完整的 11 色调色板，并在运行时决定将哪种颜色用于背景、文本、悬停状态、深色模式变体等。颜色选择基于 [WCAG 2.1 对比度](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)：对于每个颜色槽位，Filament 会遍历调色板，并选择与组件所在表面对比度最低的最浅（或最深，取决于上下文）颜色。
 
-This design means:
+这种设计意味着：
 
-- You only need to register one palette per color name. Per-component shade selection is automatic.
-- The same color can render differently across components — a `success` button uses one bg/text combination, a `success` badge another — because each component applies contrast rules suited to its visual role.
-- If you swap a palette out (for example, switching `primary` from amber to a darker hue), every component that uses it re-derives its shades to stay accessible.
+- 每个颜色名称只需注册一个调色板。每个组件的颜色选择是自动的。
+- 同一种颜色在不同组件中可以呈现不同的效果 —— `success` 按钮使用一种背景/文本组合，`success` 徽章使用另一种——因为每个组件都会应用适合其视觉角色的对比度规则。 
+- 如果你更换调色板（例如，将 `primary` 从琥珀色切换到更深的色调），则所有使用该调色板的组件都会重新生成其颜色，以确保其可访问性。
 
-The contrast thresholds Filament uses come from WCAG 2.1:
+Filament 使用的对比度阈值来自 WCAG 2.1：
 
-- **Normal text (`Color::WCAG_AA_TEXT`, 4.5:1)** — applied to text-bearing components such as buttons, badges, links, dropdown items, and text columns. From [success criterion 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html).
-- **User interface components and graphical objects (`Color::WCAG_AA_NON_TEXT`, 3:1)** — applied to icon-only components such as icon buttons, toggles, icon columns, and icon entries. From [success criterion 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html).
+- **普通文本（`Color::WCAG_AA_TEXT`，4.5:1）** — 应用于包含文本的组件，例如按钮、徽章、链接、下拉列表项和文本列。出自[成功标准 1.4.3 对比度（最低）](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)。
+- **用户界面组件和图形对象（`Color::WCAG_AA_NON_TEXT`，3:1）** — 应用于仅包含图标的组件，例如图标按钮、切换开关、图标列和图标条目。出自[成功标准 1.4.11 非文本对比度](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)。
 
-The `Filament\Support\Colors\Color` class exposes these as constants — `WCAG_AA_TEXT`, `WCAG_AA_LARGE_TEXT`, `WCAG_AA_NON_TEXT`, `WCAG_AAA_TEXT`, `WCAG_AAA_LARGE_TEXT` — so you can reference them by name when customizing.
+`Filament\Support\Colors\Color` 类将这些对比度公开为常量 —— `WCAG_AA_TEXT`、`WCAG_AA_LARGE_TEXT`、`WCAG_AA_NON_TEXT`、`WCAG_AAA_TEXT` 和 `WCAG_AAA_LARGE_TEXT`——因此你可以在自定义时按名称引用它们。
 
-### Why some buttons render dark text instead of white
+### 为什么有些按钮会渲染深色文字而不是白色文字
 
-For solid buttons, Filament builds a "best text shade per background shade" lookup up-front, then picks the actual button background by checking which candidate background shades end up paired with light text.
+对于实心按钮，Filament 会预先构建一个“每个背景色对应最佳文字颜色”的查找表，然后通过检查哪些候选背景色最终与浅色文字搭配来选择实际的按钮背景。
 
-For vibrant colors like red, blue, or indigo, shade `600` is dark enough that white text passes the 4.5:1 contrast threshold. The resolver picks `bg: 600`, `hover:bg: 500`, with white text — the path most colors take.
+对于红色、蓝色或靛蓝色(indigo)等鲜艳的颜色，色号 `600` 足够深，白色文字的对比度可以超过 4.5:1 的阈值。解析器会选择 `bg: 600`、`hover:bg: 500` 和白色文字——这是大多数颜色都会采用的方案。
 
-For pale colors like yellow, amber, or lime, even shade `600` is bright enough that *dark* text passes contrast better than white. The resolver detects this and falls back to a paler background — `bg: 400` — paired with dark text. The result is a yellow button with dark text on a light-yellow background, instead of an unreadable white-on-yellow combination.
+对于黄色、琥珀色(amber)或浅绿色(lime)等浅色，即使是色号 `600` 也足够亮，深色文字的对比度比白色更好。解析器会检测到这一点，并回退到更浅的背景色 `bg: 400`，搭配深色文字。最终效果是黄色按钮搭配浅黄色背景和深色文字，而不是难以辨认的黄底白字组合。
 
-This behavior is intentional. Forcing every color into the same `bg: 600, text: white` pattern would produce inaccessible combinations for warm or pale palettes. The two-path design keeps `success` and `danger` looking like solid coloured buttons while `warning` (typically amber) reads correctly with its lighter background.
+这种行为是有意为之。如果强制所有颜色都采用相同的 `bg: 600, text: white` 模式，则暖色调或浅色调的组合会出现无法识别的情况。这种双路径设计使得 `success` 和 `danger` 按钮看起来像纯色按钮，而 `warning`（通常为琥珀色）按钮则使用较浅的背景色，确保其显示效果正确。
 
-## Customizing shade selection
+## 自定义颜色选择
 
-If you need to override how a particular component picks its shades — for example, to enforce WCAG AAA contrast across the app, or to bias buttons toward darker shades — you can extend the relevant view component and rebind it through Laravel's container.
+如果你需要覆盖特定组件选择颜色的方式（例如，为了在整个应用中强制执行 WCAG AAA 对比度，或者为了使按钮颜色偏深），你可以扩展相关的视图组件，并通过 Laravel 的容器重新绑定它。
 
-Filament exposes three color-map classes for this purpose, all under the `Filament\Support\View\Components\ColorMaps` namespace. Each follows the same fluent shape — `make($palette)` to start, chained configuration setters, then `get()` to return an `array<string, int>` mapping slot names (such as `bg`, `text`, `dark:hover:bg`) to shade numbers.
+Filament 为此提供了三个颜色映射类，它们都位于 `Filament\Support\View\Components\ColorMaps` 命名空间下。每个组件都遵循相同的流畅结构——首先使用 `make($palette)` 启动，然后链式调用配置设置器，最后使用 `get()` 返回一个 `array<string, int>`，该数组将插槽名称（例如 `bg`、`text`、`dark:hover:bg`）映射到相应的颜色编号。
 
-The three classes are:
+这三个类分别是：
 
-- `ComponentColorMap` — for components that pick one shade per slot, like badges, links, text columns, icons, dropdowns, and toggles.
-- `ButtonComponentColorMap` — for solid buttons. Picks a background shade and pairs it with a matching text shade.
-- `IconButtonComponentColorMap` — for icon-only buttons. Picks a single icon shade and derives a hover variant from it.
+- `ComponentColorMap` — 用于每个插槽选择一个颜色的组件，例如徽章、链接、文本列、图标、下拉菜单和切换按钮。
+- `ButtonComponentColorMap` — 用于纯色按钮。选择一个背景颜色并将其与匹配的文本颜色配对。
+- `IconButtonComponentColorMap` — 用于仅包含图标的按钮。选择一个图标颜色并从中派生出一个悬停变体。
 
-### Components you can override
+### 可重写的组件
 
-Every Filament component that picks shades from a palette implements `getColorMap()`. To customize one, extend the class, override `getColorMap()`, and bind your subclass through Laravel's container.
+每个从调色板中选择颜色的 Filament 组件都实现了 `getColorMap()` 方法。要自定义某个组件，请扩展该类，重写 `getColorMap()` 方法，并通过 Laravel 的容器绑定你的子类。
 
-| Component class | Used by | Documentation |
+| 组件类 | 使用者 | 文档 |
 | --- | --- | --- |
 | `Filament\Support\View\Components\BadgeComponent` | Badges | [Badge](../components/badge) |
 | `Filament\Support\View\Components\ButtonComponent` | Buttons (solid and outlined) | [Button](../components/button) |
@@ -191,12 +191,12 @@ Every Filament component that picks shades from a palette implements `getColorMa
 | `Filament\Widgets\View\Components\StatsOverviewWidgetComponent\StatComponent\DescriptionComponent` | Stats overview widget descriptions | [Stats overview](../widgets/stats-overview) |
 
 <Aside variant="tip">
-The fastest way to write a custom `getColorMap()` is to copy the original implementation from the class you're overriding and tweak the configuration values. The source files live alongside the documented classes in `packages/<package>/src/View/Components/`. Each one is a few lines of fluent calls — the easiest way to learn the surface is to read the default and change it.
+    编写自定义 `getColorMap()` 方法最快的方法是复制要重写的类中的原始实现，然后调整配置值。源文件与文档中的类位于 `packages/<package>/src/View/Components/` 目录下。每个实现都只有几行流畅的调用——学习其基本原理的最简单方法是阅读默认值并进行修改。
 </Aside>
 
 ### `ComponentColorMap`
 
-Builds a slot map one entry at a time. Call `slot()` once per output slot, then `get()`.
+逐个构建槽位映射。对每个输出槽位调用一次 `slot()`，然后调用 `get()`。
 
 ```php
 use Filament\Support\Colors\Color;
@@ -211,19 +211,19 @@ ComponentColorMap::make($color)
     ->get();
 ```
 
-`slot()` parameters:
+`slot()` 参数：
 
-- `$name` — Output map key (`text`, `bg`, `hover:text`, `dark:hover:bg`, etc.).
-- `$surface` — The color the chosen shade must contrast against (typically `$gray[50]`, `$gray[700]`, or `'oklch(1 0 0)'`).
-- `$minRatio` — Minimum WCAG contrast ratio. Defaults to `Color::WCAG_AA_TEXT` (`4.5`); use `WCAG_AA_NON_TEXT` (`3.0`) for icons or `WCAG_AAA_TEXT` (`7.0`) for AAA.
-- `$maxShade` — Optional upper bound on the shade number considered.
-- `$minShade` — Optional lower bound.
-- `$shouldStartFromDarkest` — Walk darkest→lightest instead of the default lightest→darkest. Use for dark-mode lookups.
-- `$fallback` — Shade returned when no candidate qualifies. Typically `900` for light mode, `200` for dark mode.
+- `$name` — 输出映射键（`text`、`bg`、`hover:text`、`dark:hover:bg` 等）。
+- `$surface` — 所选阴影必须与之形成对比的颜色（通常为 `$gray[50]`、`$gray[700]` 或 `'oklch(1 0 0)'`）。
+- `$minRatio` — 最小 WCAG 对比度。默认为 `Color::WCAG_AA_TEXT` (`4.5`)；图标使用 `WCAG_AA_NON_TEXT` (`3.0`)，AAA 级使用 `WCAG_AAA_TEXT` (`7.0`)。
+- `$maxShade` — 可选的阴影编号上限。
+- `$minShade` — 可选的阴影编号下限。
+- `$shouldStartFromDarkest` — 从最深到最浅依次递增，而不是默认的从最浅到最深。用于深色模式查找。
+- `$fallback` — 当没有符合条件的候选颜色时返回的色号。通常浅色模式为 `900`，深色模式为 `200`。
 
 ### `ButtonComponentColorMap`
 
-Returns all eight slots a solid button needs (`bg`, `hover:bg`, `dark:bg`, `dark:hover:bg`, `text`, `hover:text`, `dark:text`, `dark:hover:text`) from one `get()` call. You configure which background shades to use; the matching text shade for each is found automatically. At least one `lightBackground()` and one `darkBackground()` are required.
+通过一次 `get()` 调用，即可返回实心按钮所需的全部八个属性槽位（`bg`、`hover:bg`、`dark:bg`、`dark:hover:bg`、`text`、`hover:text`、`dark:text`、`dark:hover:text`）。你可以配置要使用的背景色；系统会自动找到与之匹配的文本颜色。至少需要一个 `lightBackground()` 和一个 `darkBackground()`。
 
 ```php
 use Filament\Support\Colors\Color;
@@ -237,16 +237,16 @@ ButtonComponentColorMap::make($color)
     ->get();
 ```
 
-`minContrastRatio()` sets the minimum WCAG ratio between bg and text. Defaults to `Color::WCAG_AA_TEXT` (`4.5`); set to `WCAG_AAA_TEXT` (`7.0`) for AAA.
+`minContrastRatio()` 设置背景和文本之间的最小 WCAG 对比度。默认值为 `Color::WCAG_AA_TEXT`（`4.5`）；设置为 `W​​CAG_AAA_TEXT`（`7.0`）表示 AAA 级。
 
-`lightBackground()` and `darkBackground()` share the same shape `(bg, hover, alternateHover?)` and the same selection algorithm — they differ only in which mode they configure. Each call appends a candidate to the list for that mode, evaluated in order using two passes:
+`lightBackground()` 和 `darkBackground()` 具有相同的参数结构 `(bg, hover, alternateHover?)` 和选择算法——它们的区别仅在于配置的模式。每次调用都会将一个候选对象添加到该模式的列表中，并按顺序进行两遍评估：
 
-1. **Preferred** — walk the list and stop at the first candidate whose `bg` produces light text. For that candidate, use `hover` if it also produces light text; otherwise use `alternateHover` if *it* produces light text; otherwise skip.
-2. **Fallback** — if nothing qualified in pass 1, take the *last* candidate. Hover is `hover` when its text-lightness is consistent with `bg`'s, otherwise `alternateHover`. The consistency check avoids a text-color flicker on hover.
+1. **首选** — 遍历列表，直到找到第一个背景为浅色文本的候选对象。对于该候选对象，如果其背景也为浅色文本，则使用 `hover`；否则，如果其背景也为浅色文本，则使用 `alternateHover`；否则跳过。
+2. **备选** — 如果在第一遍评估中没有符合条件的候选对象，则选择最后一个候选对象。当鼠标悬停时，文本亮度与背景亮度一致时，使用 `hover` 样式；否则，使用 `alternateHover` 样式。这种一致性检查可以避免鼠标悬停时文本颜色闪烁。
 
-`alternateHover` is treated identically on any candidate — first, last, or middle. It's only consulted when the main `hover` isn't appropriate.
+`alternateHover` 样式对所有候选样式（首个、最后一个或中间）的处理方式相同。只有当主 `hover` 样式不适用时才会参考它。
 
-To express a color-aware cascade — "use 800 if the palette can carry it, otherwise 700, otherwise 600, falling back to a paler bg with dark text for yellows" — chain candidates and end with a pale-friendly fallback:
+要表达一个色彩感知级联效果——“如果调色板支持，则使用 800 色号；否则使用 700 色号；如果调色板不支持，则使用 600 色号，黄色文本则回退到较浅的背景色”——可以将候选样式串联起来，最后使用一个适合浅色背景的回退样式：
 
 ```php
 ButtonComponentColorMap::make($color)
@@ -259,12 +259,12 @@ ButtonComponentColorMap::make($color)
 ```
 
 <Aside variant="warning">
-The last candidate doubles as the fallback when no candidate produces light text on its `bg`. If you configure only vibrant-friendly candidates and your palette is pale, that last candidate is used anyway — likely producing a dark-text-on-dark-bg button. Always end with a pale-friendly candidate (typically `bg` around `400`) to handle yellows, ambers, and limes.
+    当所有候选颜色都无法在其背景(`bg`)上生成浅色文本时，最后一个候选颜色将作为备用颜色。如果你只配置了适合鲜艳色彩的候选颜色，而你的调色板颜色较浅，则仍然会使用最后一个候选颜色 —— 这很可能会生成一个深色背景上显示深色文本的按钮。始终以适合浅色的候选颜色（通常背景色约为 400）作为最后一个候选颜色，以处理黄色、琥珀色(amber)和酸橙色(lime)。
 </Aside>
 
 ### `IconButtonComponentColorMap`
 
-Returns the four icon slots (`text`, `hover:text`, `dark:text`, `dark:hover:text`) for icon-only buttons. Hover variants are derived from the resting shade by a fixed `100`-shade offset that intensifies the icon. At least one `lightSurface()` and one `darkSurface()` are required.
+返回仅包含图标的按钮的四个图标槽位（`text`、`hover:text`、`dark:text`、`dark:hover:text`）。悬停效果是通过在静止状态下增加一个固定的 `100` 色调偏移量来增强图标的亮度而生成的。至少需要一个 `lightSurface()` 和一个 `darkSurface()`。
 
 ```php
 use Filament\Support\Colors\Color;
@@ -281,13 +281,13 @@ IconButtonComponentColorMap::make($color)
     ->get();
 ```
 
-- `minContrastRatio()` — Minimum contrast ratio between icon and surface. Defaults to `Color::WCAG_AA_NON_TEXT` (`3.0`).
-- `lightSurface()` / `darkSurface()` — The body surface color the icon must contrast against in each mode. Typically `$gray[50]` and `$gray[700]`.
-- `darkMaxShade()` — Upper bound on the shade considered for dark-mode icon color. Defaults to `500`; lower for lighter icons.
+- `minContrastRatio()` — 图标与背景之间的最小对比度。默认为 `Color::WCAG_AA_NON_TEXT` (`3.0`)。
+- `lightSurface()` / `darkSurface()` — 图标在每种模式下必须与之形成对比的背景颜色。通常为 `$gray[50]` 和 `$gray[700]`。
+- `darkMaxShade()` — 深色模式下图标颜色的阴影上限。默认为 `500`；浅色图标的阴影上限值较低。
 
-### Worked example: AAA contrast for buttons
+### 示例：按钮的 AAA 级对比度
 
-Here is a complete subclass that enforces WCAG AAA contrast on solid buttons and biases the background choice toward darker shades:
+以下是一个完整的子类，它强制实心按钮符合 WCAG AAA 级对比度标准，并将背景颜色选择偏向于较深的色调：
 
 ```php
 namespace App\View\Components;
@@ -321,7 +321,7 @@ class ButtonComponent extends BaseButtonComponent
 }
 ```
 
-Bind your subclass in a service provider's `register()` method:
+在服务提供者的 `register()` 方法中绑定你的子类：
 
 ```php
 use App\View\Components\ButtonComponent;
@@ -333,8 +333,8 @@ public function register(): void
 }
 ```
 
-The same pattern works for any of the components listed above — extend, override `getColorMap()`, and bind.
+上述任何组件都适用相同的模式 —— 继承、重写 `getColorMap()` 和绑定。
 
 <Aside variant="tip">
-The defaults work for the overwhelming majority of palettes. Only override these classes if you have specific accessibility requirements (such as AAA compliance) or a design system that mandates different shade preferences.
+    默认设置适用于绝大多数调色板。仅当你有特定的辅助功能要求（例如符合 AAA 标准）或设计系统强制要求不同的颜色偏好时，才需要覆盖这些类。
 </Aside>

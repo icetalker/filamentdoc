@@ -85,9 +85,9 @@ RepeatableEntry::make('comments')
 
 <AutoScreenshot name="infolists/entries/repeatable/contained-false" alt="Repeatable entry without styled container" version="5.x" />
 
-## Table repeatable layout
+## 表格形式的 RepeatableEntry 布局
 
-You can present repeatable items in a table format using the `table()` method, which accepts an array of `TableColumn` objects. These objects represent the columns of the table, which correspond to any components in the schema of the entry:
+你可以使用 `table()` 方法以表格形式展示 RepeatableEntry 项，该方法接收一个 `TableColumn` 对象数组。这些对象代表表格的列，对应于条目 Schema 中的任 R意组件：
 
 ```php
 use Filament\Infolists\Components\IconEntry;
@@ -111,7 +111,7 @@ RepeatableEntry::make('comments')
 
 <AutoScreenshot name="infolists/entries/repeatable/table" alt="Repeatable entry with table layout" version="5.x" />
 
-The labels displayed in the header of the table are passed to the `TableColumn::make()` method. If you want to provide an accessible label for a column but do not wish to display it, you can use the `hiddenHeaderLabel()` method:
+表格表头中显示的标签是传递给 `TableColumn::make()` 方法的。如果你想为某列提供一个无障碍标签，但不希望将其显示出来，可以使用 `hiddenHeaderLabel()` 方法：
 
 ```php
 use Filament\Infolists\Components\RepeatableEntry\TableColumn;
@@ -120,7 +120,7 @@ TableColumn::make('Name')
     ->hiddenHeaderLabel()
 ```
 
-You can enable wrapping of the column header using the `wrapHeader()` method:
+你可以使用 `wrapHeader()` 方法启用列标题换行：
 
 ```php
 use Filament\Infolists\Components\RepeatableEntry\TableColumn;
@@ -129,7 +129,7 @@ TableColumn::make('Name')
     ->wrapHeader()
 ```
 
-You can also adjust the alignment of the column header using the `alignment()` method, passing an `Alignment` option of `Alignment::Start`, `Alignment::Center`, or `Alignment::End`:
+你也可以使用 `alignment()` 方法调整列标题的对齐方式，并传递 `Alignment` 选项，该选项可以是 `Alignment::Start`、`Alignment::Center` 或 `Alignment::End`：
 
 ```php
 use Filament\Infolists\Components\RepeatableEntry\TableColumn;
@@ -139,7 +139,7 @@ TableColumn::make('Name')
     ->alignment(Alignment::Center)
 ```
 
-You can set a fixed column width using the `width()` method, passing a string value that represents the width of the column. This value is passed directly to the `style` attribute of the column header:
+你可以使用 `width()` 方法设置固定的列宽，并传入一个表示列宽的字符串值。该值会直接传递给列标题的 `style` 属性：
 
 ```php
 use Filament\Infolists\Components\RepeatableEntry\TableColumn;

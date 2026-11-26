@@ -1,17 +1,17 @@
 ---
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/tables/docs/03-filters/01-overview.md"
-title: Overview
+title: 概述
 ---
 import Aside from "@components/Aside.astro"
 import AutoScreenshot from "@components/AutoScreenshot.astro"
 import UtilityInjection from "@components/UtilityInjection.astro"
 
-## Introduction
+## 简介
 
-Filters allow you to define certain constraints on your data, and allow users to scope it to find the information they need. You put them in the `$table->filters()` method.
+过滤器允许你在数据上定义特定的约束条件，并允许用户设置查询范围，以查找他们需要的信息。你可以将其放在 `$table->filters()` 中。
 
-Filters may be created using the static `make()` method, passing its unique name. You should then pass a callback to `query()` which applies your filter's scope:
+过滤器可以使用 `make()` 静态方法创建，并传递其唯一名称。你应该传入一个回调函数给 `query()`，以设置过滤器的查询范围：
 
 ```php
 use Filament\Tables\Filters\Filter;
@@ -31,20 +31,20 @@ public function table(Table $table): Table
 
 <AutoScreenshot name="tables/filters/simple" alt="Table with filter" version="5.x" />
 
-## Available filters
+## 可用过滤器
 
-By default, using the `Filter::make()` method will render a checkbox form component. When the checkbox is on, the `query()` will be activated.
+默认情况下，使用 `Filter::make()` 方法将会渲染一个复选框表单组件。当复选框选中时，查询(`query()`)会被激活。
 
-- You can also [replace the checkbox with a toggle](#using-a-toggle-button-instead-of-a-checkbox).
-- You may use a [select filter](select) to allow users to select from a list of options, and filter using the selection.
-- You can use a [ternary filter](ternary) to replace the checkbox with a select field to allow users to pick between 3 states - usually "true", "false" and "blank". This is useful for filtering boolean columns.
-- The [trashed filter](ternary#filtering-soft-deletable-records) is a pre-built ternary filter that allows you to filter soft-deletable records.
-- Using a [query builder](query-builder), users can create complex sets of filters, with an advanced user interface for combining constraints.
-- You may build [custom filters](custom) with other form fields, to do whatever you want.
+- 你也可以[使用 Toggle 替换 checkbox](#使用切换按钮替代复选框)。
+- 你也可以使用 [Select 过滤器](select)，允许用户从选项列表中选择，并使用选中的选项进行过滤。
+- 你还可以[三元过滤器](ternary)替换复选框，以允许用户在三种状态(通常为 "true"、"false" 及 "空值")之间选择。这对于过滤布尔值字段非常有用。
+- [垃圾过滤器](ternary#过滤可软删除记录)是一个预制的三元过滤器，允许你过滤可软删除的记录。
+- [查询构造器(Query builder)](query-builder)允许用户使用用于联合约束条件的高级用户界面创建复杂的过滤器。
+- 你也可以使用其他表单字段创建[自定义过滤器](custom)。
 
-## Setting a label
+## 设置标签
 
-By default, the label of the filter is generated from the name of the filter. You may customize this using the `label()` method:
+默认情况下，过滤器的标签是基于过滤器标签生成。使用 `label()` 方法，可以自定义标签：
 
 ```php
 use Filament\Tables\Filters\Filter;
@@ -55,7 +55,7 @@ Filter::make('is_featured')
 
 <UtilityInjection set="tableFilters" version="5.x">As well as allowing a static value, the `label()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
 
-Customizing the label in this way is useful if you wish to use a [translation string for localization](https://laravel.com/docs/localization#retrieving-translation-strings):
+如果你希望使用[本地化翻译字符串功能](https://laravel.com/docs/localization#retrieving-translation-strings)，那么以这种方式自定义标签会很有用：
 
 ```php
 use Filament\Tables\Filters\Filter;
@@ -64,15 +64,15 @@ Filter::make('is_featured')
     ->label(__('filters.is_featured'))
 ```
 
-## Customizing the filter schema
+## 自定义过滤器 Schema
 
-By default, creating a filter with the `Filter` class will render a [checkbox form component](../../forms/checkbox). When the checkbox is checked, the `query()` function will be applied to the table's query, scoping the records in the table. When the checkbox is unchecked, the `query()` function will be removed from the table's query.
+默认情况下，使用 `Filter` 类创建过滤器时，会渲染一个 [复选框表单组件](../../forms/checkbox)。当勾选复选框时，`query()` 函数将应用于表格的查询，从而限定表格中记录查询范围；当取消勾选时，该 `query()` 函数将从表格查询中移除。
 
-Filters are built entirely on Filament's form fields. They can render any combination of form fields, which users can then interact with to filter the table.
+过滤器完全是基于 Filament 表单字段构建的。它们可以渲染任意组合的表单字段，用户通过与这些字段交互来过滤表格数据。
 
-### Using a toggle button instead of a checkbox
+### 使用切换按钮替代复选框
 
-The simplest example of managing the form field that is used for a filter is to replace the [checkbox](../../forms/checkbox) with a [toggle button](../../forms/toggle), using the `toggle()` method:
+管理过滤器所用表单字段的最简单示例，就是使用 `toggle()` 方法将 [复选框](../../forms/checkbox) 替换为 [切换按钮](../../forms/toggle)：
 
 ```php
 use Filament\Tables\Filters\Filter;
@@ -83,9 +83,9 @@ Filter::make('is_featured')
 
 <AutoScreenshot name="tables/filters/toggle" alt="Table with toggle filter" version="5.x" />
 
-### Customizing the built-in filter form field
+### 自定义内置过滤器表单字段
 
-Whether you are using a checkbox, a [toggle](#using-a-toggle-button-instead-of-a-checkbox) or a [select](select), you can customize the built-in form field used for the filter, using the `modifyFormFieldUsing()` method. The method accepts a function with a `$field` parameter that gives you access to the form field object to customize:
+无论你使用的是 Checkbox、[Toggle](#使用切换按钮替代复选框)还是 [Select](select)，你可以使用 `modifyFormFieldUsing()` 方法，自定义过滤器使用的内置表单字段。该方法接受一个带 `$field` 参数的函数，此参数让你可以访问表单字段，以进行自定义：
 
 ```php
 use Filament\Forms\Components\Checkbox;
@@ -97,9 +97,9 @@ Filter::make('is_featured')
 
 <UtilityInjection set="tableFilters" version="5.x" extras="Field;;Filament\Forms\Components\Field;;$field;;The field object to modify.">The function passed to `modifyFormFieldUsing()` can inject various utilities as parameters.</UtilityInjection>
 
-## Applying the filter by default
+### 默认应用过滤器
 
-You may set a filter to be enabled by default, using the `default()` method:
+使用 `default()` 方法，你可以设置默认启用过滤器：
 
 ```php
 use Filament\Tables\Filters\Filter;
@@ -108,11 +108,11 @@ Filter::make('is_featured')
     ->default()
 ```
 
-If you're using a [select filter](select), [visit the "applying select filters by default" section](select#applying-select-filters-by-default).
+如果你使用了 [Select 过滤器](select)，请[查阅“默认应用 Select 过滤器”相关文档](select#默认应用-select-过滤器)。
 
-## Persisting filters in the user's session
+## 在用户 Session 中持久化过滤器
 
-To persist the table filters in the user's session, use the `persistFiltersInSession()` method:
+要在用户 Session 中持久化表格过滤器，请使用 `persistFiltersInSession()` 方法：
 
 ```php
 use Filament\Tables\Table;
@@ -127,9 +127,9 @@ public function table(Table $table): Table
 }
 ```
 
-## Live filters
+## 实时过滤
 
-By default, filter changes are deferred and do not affect the table, until the user clicks an "Apply" button. To disable this and make the filters "live" instead, use the `deferFilters(false)` method:
+默认情况下，过滤器修改是延时的，在用户点击“应用(Apply)”按钮之前不会影响表格。要禁用该特性并使之“实时”响应，请使用 `deferFilters(false)` 方法：
 
 ```php
 use Filament\Tables\Table;
@@ -144,9 +144,9 @@ public function table(Table $table): Table
 }
 ```
 
-### Customizing the apply filters action
+### 自定义过滤器应用操作
 
-When deferring filters, you can customize the "Apply" button, using the `filtersApplyAction()` method, passing a closure that returns an action. All methods that are available to [customize action trigger buttons](../../actions/overview) can be used:
+当延时过滤器时，使用 `filtersApplyAction()` 方法，并传入一个返回 Action 的闭包，你可以自定义 "Apply" 按钮。[自定义 Action 触发按钮](../../actions/overview)中的所有方法都可以在此使用：
 
 ```php
 use Filament\Actions\Action;
@@ -166,9 +166,9 @@ public function table(Table $table): Table
 }
 ```
 
-## Deselecting records when filters change
+## 过滤器改变后取消记录选择
 
-By default, all records will be deselected when the filters change. Using the `deselectAllRecordsWhenFiltered(false)` method, you can disable this behavior:
+默认情况下，过滤器修改后，所有记录都会被取消选择。使用 `deselectAllRecordsWhenFiltered(false)` 方法，可以禁用该行为：
 
 ```php
 use Filament\Tables\Table;
@@ -183,13 +183,13 @@ public function table(Table $table): Table
 }
 ```
 
-## Modifying the base query
+## 修改基础查询
 
-By default, modifications to the Eloquent query performed in the `query()` method will be applied inside a scoped `where()` clause. This is to ensure that the query does not clash with any other filters that may be applied, especially those that use `orWhere()`.
+默认情况下，对 `query()` 方法执行的 Eloquent 查询所做的修改将会应用到设置查询范围的 `where()` 子句中。这是为了保证查询不会与其他可能应用的过滤器产生冲突，特别是那些使用 `orWhere()` 的查询。
 
-However, the downside of this is that the `query()` method cannot be used to modify the query in other ways, such as removing global scopes, since the base query needs to be modified directly, not the scoped query.
+不过，这样做的缺点是，不能使用 `query()` 方法以其他方式修改查询，比如移除全局查询范围设置，因为需要直接修改基础查询，而非范围查询。
 
-To modify the base query directly, you may use the `baseQuery()` method, passing a closure that receives the base query:
+要直接修改基础查询，请使用 `baseQuery()`，传入一个接收基础查询的闭包：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -203,13 +203,13 @@ TernaryFilter::make('trashed')
     ]))
 ```
 
-## Excluding filters when resolving records
+## 在解析记录时排除过滤器
 
-When a user interacts with a table record (e.g., clicking an action button), Filament resolves that record from the database. By default, all active filter conditions are applied, ensuring users cannot access records outside their filter scope.
+当用户与表格记录进行交互（例如点击操作按钮）时，Filament 会从数据库中解析该记录。默认情况下，系统会应用所有生效的过滤条件，以确保用户无法访问其过滤范围之外的记录。
 
-However, some filters like `TrashedFilter` modify global scopes rather than restricting access. When a record's state changes after the user saw it in the table, you may still want the user to interact with it.
+然而，某些过滤器（如 `TrashedFilter`）修改全局查询范围限定，而非单纯限制访问权限。当记录的状态在用户于表格中看到它之后发生变化时，你可能仍希望用户能够与该记录进行交互。
 
-You may mark a filter to be excluded when resolving records using the `excludeWhenResolvingRecord()` method:
+你可以使用 `excludeWhenResolvingRecord()` 方法，将某个过滤器标记为在解析记录时予以排除：
 
 ```php
 use Filament\Tables\Filters\Filter;
@@ -224,17 +224,17 @@ Filter::make('trashed')
     ->excludeWhenResolvingRecord()
 ```
 
-When `excludeWhenResolvingRecord()` is used:
-- The filter's `query()` callback is not applied when resolving records
-- The filter's `baseQuery()` callback is still applied when resolving records
+当使用 `excludeWhenResolvingRecord()` 时：
+- 解析记录时，不会应用该过滤器的 `query()` 回调
+- 解析记录时，仍会应用该过滤器的 `baseQuery()` 回调
 
 <Aside variant="danger">
-    Do not use `excludeWhenResolvingRecord()` on filters that enforce authorization rules. For example, if you have a filter that restricts records by tenant or user ownership, those filters should remain enforced to prevent unauthorized access.
+    请勿在强制执行授权规则的过滤器上使用 `excludeWhenResolvingRecord()`。比如，如果某个过滤器根据租户或用户归属权来限制记录，则应继续强制执行该过滤器，以防止未经授权的访问。
 </Aside>
 
-## Customizing the filters trigger action
+## 自定义过滤器触发 Action
 
-To customize the filters trigger buttons, you may use the `filtersTriggerAction()` method, passing a closure that returns an action. All methods that are available to [customize action trigger buttons](../../actions/overview) can be used:
+要自定义过滤器触发按钮，你可以使用 `filtersTriggerAction()` 方法，传入一个返回 Action 的闭包。所有可用于[自定义 Action 触发按钮](../../actions/overview)的方法也可在此处使用：
 
 ```php
 use Filament\Actions\Action;
@@ -256,9 +256,9 @@ public function table(Table $table): Table
 
 <AutoScreenshot name="tables/filters/custom-trigger-action" alt="Table with custom filters trigger action" version="5.x" />
 
-## Customizing the remove all filters action
+## 自定义“移除所有过滤器” Action
 
-To customize the action that removes all active filters from the indicator bar, you may use the `filtersRemoveAllAction()` method, passing a closure that returns an action. All methods that are available to [customize action trigger buttons](../../actions/overview) can be used:
+若要自定义从指示器栏移除所有已激活过滤器的操作，可以使用 `filtersRemoveAllAction()` 方法，并传入一个返回 Action 的闭包。所有用于[自定义操作触发按钮](../../actions/overview)的方法均可在此使用：
 
 ```php
 use Filament\Actions\Action;
@@ -279,9 +279,9 @@ public function table(Table $table): Table
 
 <AutoScreenshot name="tables/filters/custom-remove-all-action" alt="Table with custom filters remove all action" version="5.x" />
 
-## Filter utility injection
+## 过滤器 utility 注入
 
-The vast majority of methods used to configure filters accept functions as parameters instead of hardcoded values:
+用于配置过滤器的绝大多数方法都接受函数作为参数，而不是硬编码值：
 
 ```php
 use App\Models\Author;
@@ -291,15 +291,15 @@ SelectFilter::make('author')
     ->options(fn (): array => Author::query()->pluck('name', 'id')->all())
 ```
 
-This alone unlocks many customization possibilities.
+仅此一点就开启了许多自定义的可能性。
 
-The package is also able to inject many utilities to use inside these functions, as parameters. All customization methods that accept functions as arguments can inject utilities.
+该包也能将许多 utility 作为参数注入到这些函数中使用。所有接受函数作为参数的自定义方法都可以注入 utility。
 
-These injected utilities require specific parameter names to be used. Otherwise, Filament doesn't know what to inject.
+这些注入的 utility 要求使用特定的参数名。否则，Filament 不清楚注入的是什么。
 
-### Injecting the current filter instance
+### 注入当前过滤器实例
 
-If you wish to access the current filter instance, define a `$filter` parameter:
+如果你想访问当前过滤器实例，请定义 `$filter` 参数：
 
 ```php
 use Filament\Tables\Filters\BaseFilter;
@@ -309,9 +309,9 @@ function (BaseFilter $filter) {
 }
 ```
 
-### Injecting the current Livewire component instance
+### 注入当前 Livewire 组件实例
 
-If you wish to access the current Livewire component instance that the table belongs to, define a `$livewire` parameter:
+如果你希望访问表格所属的当前 Livewire 组件实例，请定义 `$livewire` 参数：
 
 ```php
 use Filament\Tables\Contracts\HasTable;
@@ -321,9 +321,9 @@ function (HasTable $livewire) {
 }
 ```
 
-### Injecting the current table instance
+### 注入当前表格实例
 
-If you wish to access the current table configuration instance that the filter belongs to, define a `$table` parameter:
+如果你希望访问过滤器所属的当前表格配置实例，请定义 `$table` 参数：
 
 ```php
 use Filament\Tables\Table;
@@ -333,9 +333,9 @@ function (Table $table) {
 }
 ```
 
-### Injecting multiple utilities
+### 注入多个 utility
 
-The parameters are injected dynamically using reflection, so you are able to combine multiple parameters in any order:
+这些参数使用反射动态注入，因此你可以按照任何顺序组合多个参数：
 
 ```php
 use Filament\Tables\Contracts\HasTable;
@@ -346,9 +346,9 @@ function (HasTable $livewire, Table $table) {
 }
 ```
 
-### Injecting dependencies from Laravel's container
+### 注入来自 Laravel 容器的依赖
 
-You may inject anything from Laravel's container like normal, alongside utilities:
+你可以像平常那样注入来自 Laravel 容器中的任何东西：
 
 ```php
 use Filament\Tables\Table;

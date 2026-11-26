@@ -19,9 +19,9 @@ CodeEntry::make('code')
     ->grammar(Grammar::Php)
 ```
 
-<AutoScreenshot name="infolists/entries/code/simple" alt="Code entry" version="5.X" />
+<AutoScreenshot name="infolists/entries/code/simple" alt="Code entry" version="5.x" />
 
-To use the code entry, you need to first install the [`phiki/phiki`](https://github.com/phikiphp/phiki) Composer package. Filament does not include it by default to allow you to choose which major version of Phiki to use explicitly, since major versions can have different grammars and themes available. You can install the latest version of Phiki using the following command:
+若要使用 Code Entry，你需要先安装 [`phiki/phiki`](https://github.com/phikiphp/phiki) Composer 包。Filament 默认不包含该包，以便你能明确选择使用 Phiki 的哪个主版本，因为不同主版本可能提供不同的语法和主题。你可以使用以下命令安装最新版本的 Phiki：
 
 ```bash
 composer require phiki/phiki
@@ -39,7 +39,7 @@ CodeEntry::make('code')
     ->grammar(Grammar::Javascript)
 ```
 
-<UtilityInjection set="infolistEntries" version="5.X">除了允许静态值之外，`grammar()` 方法也接受函数以动态计算它的值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`grammar()` 方法也接受函数以动态计算它的值。你可以将多个 utility 作为参数注入到该函数中。</UtilityInjection>
 
 <AutoScreenshot name="infolists/entries/code/javascript" alt="Code entry with JavaScript syntax highlighting" version="5.x" />
 
@@ -60,9 +60,9 @@ CodeEntry::make('code')
     ->darkTheme(Theme::Dracula)
 ```
 
-<UtilityInjection set="infolistEntries" version="5.X">除了允许静态值之外，`lightTheme()` 和 `darkTheme()` 方法也接受函数以动态计算它们的值。你可以将多个 utility 作为参数注入到这些函数中。</UtilityInjection>
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`lightTheme()` 和 `darkTheme()` 方法也接受函数以动态计算它们的值。你可以将多个 utility 作为参数注入到这些函数中。</UtilityInjection>
 
-<AutoScreenshot name="infolists/entries/code/dracula" alt="Code entry with the Dracula theme" version="5.X" />
+<AutoScreenshot name="infolists/entries/code/dracula" alt="Code entry with the Dracula theme" version="5.x" />
 
 ## 允许将代码复制到剪贴板
 
@@ -86,4 +86,4 @@ ColorEntry::make('color')
     ->copyable(FeatureFlag::active())
 ```
 
-<UtilityInjection set="infolistEntries" version="5.X">除了允许静态值之外，`copyable()`、`copyMessage()` 和 `copyMessageDuration()` 方法也接受函数以动态计算它们的值。你可以将多个 utility 作为参数注入到这些函数中。</UtilityInjection>
+<UtilityInjection set="infolistEntries" version="5.x">除了允许静态值之外，`copyable()`、`copyMessage()` 和 `copyMessageDuration()` 方法也接受函数以动态计算它们的值。你可以将多个 utility 作为参数注入到这些函数中。</UtilityInjection>
