@@ -536,11 +536,11 @@ Repeater::make('attachments')
 
 <UtilityInjection set="formFields" version="5.x" extras="Record;;Illuminate\Database\Eloquent\Model;;$record;;The record that was just deleted.">You can inject various utilities into the function passed to `afterDelete()` as parameters.</UtilityInjection>
 
-### Modifying related records after retrieval
+### 修改检索后的关联记录
 
-You may filter or modify the related records of a repeater after they are retrieved from the database using the `modifyRecordsUsing` argument. This method accepts a function that receives a `Collection` of related records. You should return the modified collection.
+使用 `modifyRecordsUsing` 参数，你可以在从数据库中检索到 Repeater 关联记录后对其进行过滤或者修改。该方法接受一个函数，该函数接收一个包含关联记录的 `Collection` 对象。你应该返回修改后的集合。
 
-This can be particularly useful to restrict records to a specific group or category without doing this in the database query itself, which would trigger an extra query if the records are already eager loaded:
+这在将记录限制到特定分组或类别时特别有用，而无需在数据库查询本身中进行此操作，因为如果记录已预先加载，则在查询中执行此操作会触发额外的查询。
 
 ```php
 use Filament\Forms\Components\Repeater;
@@ -552,7 +552,7 @@ Repeater::make('endItems')
     ->relationship(name: 'items', modifyRecordsUsing: fn (Collection $records): Collection => $records->where('group', 'end')),
 ```
 
-<UtilityInjection set="formFields" version="5.x" extras="Records;;Illuminate\Database\Eloquent\Collection;;$records;;The collection of related records.">You can inject various utilities into the function passed to `modifyRecordsUsing` as parameters.</UtilityInjection>
+<UtilityInjection set="formFields" version="5.x" extras="Records;;Illuminate\Database\Eloquent\Collection;;$records;;The collection of related records.">你可以将各种 utility 作为参数注入到传递给 `modifyRecordsUsing` 的函数中。</UtilityInjection>
 
 ## 网格布局
 
@@ -608,9 +608,9 @@ Repeater::make('members')
 
 <AutoScreenshot name="forms/fields/repeater/labelled" alt="Repeater with item labels" version="5.x" />
 
-## Numbering repeater items
+## 为重复项编号
 
-You can add the repeater item's number next to its label using the `itemNumbers()` method:
+你可以使用 `itemNumbers()` 方法在其标签旁边添加 Repeater 项目的编号：
 
 ```php
 use Filament\Forms\Components\Repeater;
@@ -761,9 +761,9 @@ TableColumn::make('Name')
     ->width('200px')
 ```
 
-### Compact table repeaters
+### 压缩表格 Repeater
 
-You can make table repeaters more compact by using the `compact()` method, to fit more data in a smaller space:
+使用 `compact()` 方法可以使表格 Repeater 元素更加紧凑，从而在更小的空间内容纳更多数据：
 
 ```php
 use Filament\Forms\Components\Repeater;
@@ -778,7 +778,7 @@ Repeater::make('members')
     ])
 ```
 
-Optionally, you may pass a boolean value to control if the table repeater should be compact or not:
+此外，你也可以传入布尔值控制该表格 Repeater 是否紧凑：
 
 ```php
 use Filament\Forms\Components\Repeater;

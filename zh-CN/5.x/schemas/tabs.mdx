@@ -1,5 +1,4 @@
 ---
-sidebar_position: 4
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/schemas/docs/04-tabs.md"
 title: Tabs
@@ -160,9 +159,9 @@ Tabs::make('Tabs')
 
 <AutoScreenshot name="schemas/layout/tabs/badges-color" alt="Tabs with badges with color" version="5.x" />
 
-### Deferring the loading of tab badges
+### 延迟加载标签页徽章
 
-If you have expensive queries powering your tab badges, the initial page load may be slow. You can defer the loading of tab badges using the `deferBadge()` method, which will load the badge values asynchronously after the page has rendered:
+如果你的标签页徽章使用了开销较大的查询，则页面初始加载速度可能会较慢。你可以使用 `deferBadge()` 方法延迟加载标签页徽章，该方法会在页面渲染完成后异步加载徽章值：
 
 ```php
 use Filament\Schemas\Components\Tabs;
@@ -182,18 +181,18 @@ Tabs::make('Tabs')
 ```
 
 <Aside variant="warning">
-    The `badge()` value must be returned from a function when using `deferBadge()`. If you pass a raw value like `badge(Notification::query()->count())`, the query runs immediately when the tab is built, defeating the purpose of deferral.
+    使用 `deferBadge()` 时，`badge()` 的值必须由函数返回。如果传递原始值，例如 `badge(Notification::query()->count())`，则查询会在标签页构建时立即执行，从而违背了延迟执行的初衷。
 
-    The `Tabs` component must have a `key()` set when using `deferBadge()`. Without a key, the deferred badge request cannot identify the correct component on the server.
+    使用 `deferBadge()` 时，`Tabs` 组件必须设置 `key()`。如果没有 key，延迟徽章请求将无法在服务器上识别正确的组件。
 </Aside>
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `deferBadge()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`deferBadge()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到该函数中。</UtilityInjection>
 
-While the badges are loading, a small loading indicator will appear in place of each deferred badge. Once the data is fetched, the loading indicators will be replaced with the actual badge values.
+徽章加载期间，每个延迟加载的徽章位置都会显示一个小的加载指示器。数据获取完成后，加载指示器将被实际的徽章值替换。
 
-## Deferring the loading of tab content
+## 延迟加载标签页内容
 
-If the content of a tab is expensive to render, you can pass a `Schema` object to its `schema()` method and use `deferLoading()`. The content of the active tab will be loaded when it enters the viewport. The content of an inactive tab will not be loaded until the tab is selected:
+如果标签页内容渲染成本较高，你可以将一个 `Schema` 对象传递给其 `schema()` 方法，并使用 `deferLoading()` 方法。活动标签页的内容将在进入视口时加载。非活动标签页的内容将在标签页被选中时加载。
 
 ```php
 use Filament\Forms\Components\TextInput;
@@ -225,7 +224,7 @@ Tabs::make('Settings')
     ])
 ```
 
-Every deferred schema must have a unique key. In this example, the keys on the tabs are inherited by their child schemas, while the key on the `Tabs` component namespaces them from other tabs in the same schema. You can learn more in the [schema overview](overview#deferring-the-loading-of-a-child-schema).
+每个延迟加载的 Schema 都必须有一个唯一的键。在本例中，选项卡上的键会被其子 Schema 继承，而 `Tabs` 组件上的键则将它们与其他同一模式中的选项卡区分开来。你可以在 [Schema 概述](overview#延迟加载子-schema)中了解更多信息。
 
 ## 在选项卡中使用网格列
 

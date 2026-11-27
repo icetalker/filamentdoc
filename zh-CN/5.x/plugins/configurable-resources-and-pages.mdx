@@ -12,12 +12,12 @@ import Aside from "@components/Aside.astro"
 可配置的资源和页面允许你在面板中多次注册单个类，每个类都有一个唯一的配置密钥和自己的一组选项。每个配置都有自己的路由、导航项和 URL slug，而资源或页面类可以使用激活配置在运行时调整其行为。
 
 <Aside variant="info">
-    While this guide is in the plugins section, configurable resources and pages work in any `PanelProvider` - you don't need to be building a plugin to use them. They are especially useful for plugins because they let plugin authors expose flexible configuration to their users.
+    虽然本指南在插件章节，但可配置的资源和页面可以在任何 `PanelProvider` 中使用——你不需要构建插件来使用它们。它们对插件特别有用，因为它们让插件作者向用户展示灵活的配置。
 </Aside>
 
-## Creating a resource configuration class
+## 创建资源配置类
 
-To make a resource configurable, you first need a configuration class. This class extends `ResourceConfiguration` and defines the options that can vary between registrations:
+要使资源可配置，你首先需要一个配置类。该类继承 `ResourceConfiguration` 并定义了在注册之间可能有所不同的选项：
 
 ```php
 use Filament\Resources\ResourceConfiguration;
@@ -68,15 +68,15 @@ class OrderResourceConfiguration extends ResourceConfiguration
 }
 ```
 
-The configuration class follows the same [fluent API patterns](../plugins/panel-plugins#configuring-plugins-per-panel) as the rest of Filament - setter methods return `$this` for chaining, and getter methods retrieve stored values.
+该配置类遵循与 Filament 其余部分相同的 [流畅 API 模式](../plugins/panel-plugins#按照面板配置插件) - setter 方法返回 `$this` 以进行链式调用，getter 方法检索存储的值。
 
 <Aside variant="tip">
-    The `ResourceConfiguration` base class already includes a `slug()` method for overriding the URL slug. You only need to add properties specific to your plugin.
+    `ResourceConfiguration` 基类已经包含一个用于覆盖 URL 别名的 `slug()` 方法。你只需添加插件特有的属性即可。
 </Aside>
 
-## Linking the configuration class to a resource
+## 将配置类链接到资源
 
-Set the `$configurationClass` property on your resource to link it with the configuration class:
+设置资源的 `$configurationClass` 属性，即可将其与配置类链接：
 
 ```php
 use Filament\Resources\Resource;
@@ -89,11 +89,11 @@ class OrderResource extends Resource
 }
 ```
 
-This enables the `make()` method on the resource, which creates a new configuration instance that can be registered on a panel.
+这将启用资源上的 `make()` 方法，该方法会创建一个新的配置实例，该实例可以注册到面板上。
 
-## Registering configurations on a panel
+## 在面板上注册配置
 
-You may register one or more configurations using the `make()` method. Each configuration needs a unique key:
+你可以使用 `make()` 方法注册一个或多个配置。每个配置都需要一个唯一的键：
 
 ```php
 use App\Filament\Resources\OrderResource;
@@ -115,9 +115,9 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-Each configured registration gets its own routes and navigation items. The configuration key (`'active'`, `'archived'`) is used internally to identify each registration.
+每个已配置的注册都有其自身的路由和导航项。配置键（`'active'`、`'archived'`）在内部用于标识每个注册。
 
-You may also register the resource class on its own alongside configurations if you want a default (unconfigured) registration as well. This is optional - you can register only configurations if that's all you need:
+如果你还需要一个默认（未配置）的注册，也可以将资源类与配置一起单独注册。这是可选的 —— 根据实际需要，你也可以只注册配置。
 
 ```php
 $panel->resources([
@@ -129,16 +129,16 @@ $panel->resources([
 ```
 
 <Aside variant="tip">
-    If you're building a [plugin class](panel-plugins#configuring-the-panel-with-a-plugin-class), you would register configurations inside the `register(Panel $panel)` method instead. See [using configurable resources in a plugin class](#using-configurable-resources-in-a-plugin-class) for a complete example.
+    如果你正在构建一个[插件类](panel-plugins#使用插件类配置面板)，则需要在 `register(Panel $panel)` 方法中注册配置。有关完整示例，请参阅[在插件类中使用可配置资源](#在插件类中使用可配置资源)。
 </Aside>
 
-### URL slugs
+### URL Slug
 
-When you register the resource class on its own (without a configuration), it uses the resource's default URL slug - for example, `/orders`.
+当单独注册资源类（不带配置）时，它将使用资源的默认 URL 别名，例如 `/orders`。
 
-When you register a configuration with a key, the key is appended to the resource's base slug. For example, `OrderResource::make('active')` would be accessible at `/orders/active`, and `OrderResource::make('archived')` at `/orders/archived`.
+当你使用键注册配置时，该键将追加到资源的基础 slug 之后。例如，`OrderResource::make('active')` 可通过 `/orders/active` 访问，而 `OrderResource::make('archived')` 可通过 `/orders/archived` 访问。
 
-You may use `slug()` to override the entire slug for a configuration instead of using the default `{base}/{key}` pattern:
+你可以使用 `slug()` 来重写配置的整个 Slug，而不是使用默认的 `{base}/{key}` 模式：
 
 ```php
 OrderResource::make('archived')
@@ -146,9 +146,9 @@ OrderResource::make('archived')
     ->archived(),
 ```
 
-## Using the configuration at runtime
+## 运行时使用配置
 
-Inside your resource class, call `static::getConfiguration()` to retrieve the active configuration for the current request. This returns `null` when the resource is accessed via its default (unconfigured) registration:
+在资源类中，调用 `static::getConfiguration()` 来获取当前请求的活动配置。当通过默认（未配置）注册方式访问资源时，此方法返回 `null`：
 
 ```php
 use Filament\Resources\Resource;
@@ -198,7 +198,7 @@ class OrderResource extends Resource
 }
 ```
 
-You can use `static::hasConfiguration()` as a shorthand to check if a configuration is currently active:
+你可以使用 `static::hasConfiguration()` 作为简写来检查配置当前是否处于活动状态：
 
 ```php
 if (static::hasConfiguration()) {
@@ -206,9 +206,9 @@ if (static::hasConfiguration()) {
 }
 ```
 
-## Generating URLs for a specific configuration
+## 为特定配置生成 URL
 
-When generating URLs for a configured resource, pass the `configuration` argument to `getUrl()`:
+为已配置的资源生成 URL 时，请将 `configuration` 参数传递给 `getUrl()` 函数：
 
 ```php
 // URL for the default (unconfigured) registration
@@ -221,15 +221,15 @@ OrderResource::getUrl(configuration: 'active');
 OrderResource::getUrl('edit', ['record' => $order], configuration: 'archived');
 ```
 
-When you're already inside a configured request (e.g., in a resource page), `getUrl()` automatically uses the current configuration context. You only need to pass the `configuration` argument when linking to a different configuration from the one you're currently in.
+当你已处于已配置的请求中（例如，在资源页面中）时，`getUrl()` 会自动使用当前的配置上下文。只有当你链接到与当前配置不同的其他配置时，才需要传递 `configuration` 参数。
 
-## Configurable pages
+## 可配置页面
 
-Pages follow the same pattern as resources. The key differences are:
+页面遵循与资源相同的模式。主要区别在于：
 
-- Your configuration class extends `PageConfiguration` instead of `ResourceConfiguration`
-- You register configurations using `$panel->pages()` instead of `$panel->resources()`
-- Since pages are Livewire components, you can read configuration values in `mount()`:
+- 你的配置类继承自 `PageConfiguration` 而不是 `ResourceConfiguration`
+- 你使用 `$panel->pages()` 而不是 `$panel->resources()` 来注册配置
+- 由于页面是 Livewire 组件，你可以在 `mount()` 中读取配置值：
 
 ```php
 use Filament\Pages\Page;
@@ -260,9 +260,9 @@ $panel->pages([
 ]);
 ```
 
-## Temporarily switching configuration context
+## 临时切换配置上下文
 
-You may use `withConfiguration()` to execute code in the context of a specific configuration. This is useful when you need to generate URLs or access configuration values for a registration other than the currently active one:
+你可以使用 `withConfiguration()` 在特定配置的上下文中执行代码。当你需要为当前活动注册之外的其他注册生成 URL 或访问配置值时，此功能非常有用：
 
 ```php
 $archivedUrl = OrderResource::withConfiguration('archived', function () {
@@ -270,9 +270,9 @@ $archivedUrl = OrderResource::withConfiguration('archived', function () {
 });
 ```
 
-## Using configurable resources in a plugin class
+## 在插件类中使用可配置资源
 
-Here's a complete example of a plugin that exposes configurable resources to its users:
+以下是一个完整的插件示例，该插件向用户公开可配置资源：
 
 ```php
 use Filament\Contracts\Plugin;
@@ -318,7 +318,7 @@ class TasksPlugin implements Plugin
 }
 ```
 
-Users of the plugin can then register multiple task views:
+然后该插件的用户可以注册多个任务视图：
 
 ```php
 use Vendor\TasksPlugin\TasksPlugin;

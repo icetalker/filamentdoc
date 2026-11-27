@@ -1,5 +1,4 @@
 ---
-sidebar_position: 2
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/schemas/docs/02-layouts.md"
 title: 布局
@@ -38,10 +37,10 @@ Filament 的网格系统允许你使用布局组件创建响应式、多列布�
 
 除了指定布局组件应包含的列数之外，你也可以使用 `columnSpan()` 方法指定组件在父网格中应填充的列数。此方法接受一个整数或一个包含断点和列跨度的数组：
 
-- You can pass an integer like `columnSpan(2)`. This integer is the number of columns that are consumed on the `lg` breakpoint and higher. All smaller devices span just 1 column.
+- 你可以传递一个整数，例如 `columnSpan(2)`。该整数表示在 `lg` 断点及更高级别时使用的列数。所有较小的设备都只占用 1 列。
 - `columnSpan(['md' => 2, 'xl' => 4])` 将使组件在中型设备上填充最多 2 列，在超大型设备上填充最多 4 列。小型设备的默认断点使用 1 列，除非你使用 `default` 数组键。
 - `columnSpan('full')`、`columnSpanFull()` 或 `columnSpan(['default' => 'full'])` 将使组件填充父网格的整个宽度，无论其有多少列。
-- `columnSpanFull()` will make the component fill the full width of the parent grid on all devices, regardless of how many columns it has.
+- `columnSpanFull()` 会让组件在所有设备上填充父网格的整个宽度，无论它有多少列。
 
 <UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`columnSpan()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
@@ -51,7 +50,7 @@ Filament 的网格系统允许你使用布局组件创建响应式、多列布�
 
 如果你想让组件在网格中的特定列开始显示，可以使用 `columnStart()` 方法。该方法接受一个整数或一个包含断点和组件起始列的数组：
 
-- You can pass an integer like `columnStart(2)`. This integer is column that the component will start on for the `lg` breakpoint and higher. All smaller devices start the component on the first column.
+- 你可以传递一个整数，例如 `columnStart(2)`。此整数表示组件在 `lg` 断点及更高级别时将从哪一列开始显示。所有较小的设备都会从第一列开始显示组件。
 - `columnStart(['md' => 2, 'xl' => 4])` 将使组件在中型设备上从第 2 列开始显示，在超大型设备上从第 4 列开始显示。小型设备的默认断点使用 1 列，除非你使用 `default` 数组键。
 
 ```php
@@ -77,7 +76,7 @@ Grid::make()
 
 本例中，网格在小型设备上有 3 列，在超大型设备上有 6 列，在超超大型设备上有 8 列。文本输入在小型设备上从第 2 列开始，在超大型设备上从第 3 列开始，在超超大型设备上从第 4 列开始。这实际上产生了一种布局，无论网格有多少列，文本输入始终从网格的中间位置开始。
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `columnStart()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`columnStart()` 方法也接受函数动态计算其值。你可以将多个 utility 作为参数注入函数中。</UtilityInjection>
 
 <AutoScreenshot name="schemas/layout/grid/column-start" alt="Grid with column start" version="5.x" />
 
@@ -85,7 +84,7 @@ Grid::make()
 
 如果你想在网格中控制组件的可视化顺序，而不改变标记中的位置，你可以使用 `columnOrder()` 方法。该方法接受一个整数，闭包或者临界点(breakpoint)和排序值组成的数组。
 
-- You can pass an integer like `columnOrder(2)`. This integer is the order that the component will appear in for the `lg` breakpoint and higher. All smaller devices use the default order, unless you use a `default` array key.
+- 你可以传递一个整数，如 `columnOrder(2)`。该整数是组件在 `lg` 断点及更高断点处出现的顺序。所有较小的设备都使用默认顺序，除非你使用了 `default` 作为数组键。
 - `columnOrder(['md' => 2, 'xl' => 4])` 将会在中等设备中将组件的排序设置为 2，在超大设备中设置为 4。更小的设置使用默认排序，除非使用了 `default` 作为数组键。
 - `columnOrder(fn () => 1)` 将会使用闭包动态计算排序。
 
@@ -149,7 +148,7 @@ Grid::make()
 
 在 Section 内部，我们有一个[文本输入框](../forms/text-input)。由于文本输入框是表单字段，并且所有组件都具有 `columnSpan()` 方法，我们可以使用它来指定文本输入框应填充多少列。在小于 `sm` 断点的设备上，我们希望文本输入框填充 1 列，这是默认值。在大于 `sm` 断点的设备上，我们希望文本输入框填充 2 列。在大于 `xl` 断点的设备上，我们希望文本输入框填充 3 列。在大于 `2xl` 断点的设备上，我们希望文本输入框填充 4 列。
 
-Additionally, we're using the `columnOrder()` method to control the visual order of components in the grid based on screen size. This allows us to change the display order without altering the markup structure.
+此外，我们使用 `columnOrder()` 方法根据屏幕尺寸控制网格中组件的视觉顺序。这样，我们就可以在不改变标记结构的情况下更改显示顺序。
 
 ```php
 use Filament\Forms\Components\TextInput;
@@ -186,7 +185,7 @@ Section::make()
     ])
 ```
 
-In this example, on screens smaller than the `xl` breakpoint, the email field will appear first followed by the name field. On screens larger than the `xl` breakpoint, the order is reversed with the name field appearing first followed by the email field.
+本例中，当屏幕尺寸小于 `xl` 断点时，邮箱字段会先显示，姓名字段随后显示。当屏幕尺寸大于 `xl` 断点时，顺序则相反，姓名字段先显示，邮箱字段随后显示。
 
 ## 基础布局组件
 
@@ -283,11 +282,11 @@ Fieldset::make('Label')
 
 <AutoScreenshot name="schemas/layout/fieldset/not-contained" alt="Fieldset without a container border" version="5.x" />
 
-## Controlling spacing between components
+## 控制组件间距
 
-### Reducing space between components
+### 减少组件间距
 
-The `dense()` method creates a more compact layout by reducing the spacing between components by 50%:
+`dense()` 方法通过将组件间距减少 50% 来创建更紧凑的布局：
 
 ```php
 use Filament\Schemas\Components\Fieldset;
@@ -301,9 +300,9 @@ Fieldset::make('Dense')
 
 <AutoScreenshot name="schemas/layout/dense" alt="A layout with dense spacing" version="5.x" />
 
-### Removing space between components
+### 移除组件间的空格
 
-The `gap(false)` method removes space between components:
+`gap(false)` 方法可以移除组件间的空格：
 
 ```php
 use Filament\Schemas\Components\Fieldset;
@@ -387,7 +386,7 @@ Grid::make()
     ])
 ```
 
-In this example, when the container width is smaller than the `@xl` breakpoint (576px), the email field will appear first followed by the name field. When the container width is at least 576px, the order is reversed with the name field appearing first followed by the email field.
+本例子中，当容器宽度小于 `@xl` 断点 (576px) 时，邮箱字段会先显示，姓名字段随后显示。当容器宽度至少为 576px 时，顺序则相反，姓名字段先显示，邮箱字段随后显示。
 
 ### 在旧版浏览器上支持容器查询
 
@@ -448,11 +447,11 @@ Grid::make()
     ])
 ```
 
-In this example, the fallback breakpoints ensure that even in browsers that don't support container queries, the layout will still respond to viewport size changes, with the name field appearing first and the email field second on larger screens.
+本例中，备用断点确保即使在不支持容器查询的浏览器中，布局也能响应视口大小的变化，在大屏幕上，姓名字段会先显示，电子邮件字段随后显示。
 
-## Deferring the loading of a layout's child schema
+## 延迟加载布局的子 Schema
 
-If a layout contains components that are expensive to render, you can pass a `Schema` object to its `schema()` method and use `deferLoading()`. The child schema will initially render a loading indicator and will be loaded when it enters the viewport:
+如果布局包含渲染开销较高的组件，你可以将一个 `Schema` 对象传递给其 `schema()` 方法，并使用 `deferLoading()`。子 Schema 最初会渲染一个加载指示器，并在进入视口时加载：
 
 ```php
 use Filament\Forms\Components\TextInput;
@@ -472,7 +471,7 @@ Group::make()
     )
 ```
 
-In this example, a `Group` is used because it has no visual styling of its own. You can use the same approach with other layout components that accept a child schema. Every deferred schema must have a unique key, which it can inherit from a keyed parent component as in this example. You can learn more in the [schema overview](overview#deferring-the-loading-of-a-child-schema).
+本例中，之所以使用 `Group` 组件，是因为它本身没有视觉样式。你可以对其他接受子 Schema 的布局组件使用相同的方法。每个延迟加载的 Schema 都必须有一个唯一的键，它可以像本例中那样从带键的父组件继承该键。你可以在 [Schema 概述](overview#延迟加载子-schema)中了解更多信息。
 
 ## 向布局组件添加额外的 HTML 属性
 

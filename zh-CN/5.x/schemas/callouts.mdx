@@ -1,5 +1,4 @@
 ---
-sidebar_position: 6
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/schemas/docs/06-callouts.md"
 title: 标注框
@@ -19,7 +18,7 @@ Callout::make('New version available')
     ->info()
 ```
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing static values, the `make()` and `description()` methods also accept functions to dynamically calculate them. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`make()` 和 `description()` 方法也接受函数动态计算他们的值。你可以将各种 utility 作为参数注入函数中。</UtilityInjection>
 
 <AutoScreenshot name="schemas/layout/callout/simple" alt="Callout" version="5.x" />
 
@@ -45,11 +44,11 @@ Callout::make('Connection failed')
 
 <AutoScreenshot name="schemas/layout/callout/statuses" alt="Callout statuses" version="5.x" />
 
-### Accessibility of status variants
+### 状态变体的可访问性
 
-Since a callout's status is conveyed visually through its icon and background color, Filament also announces it to screen readers. When you use a status variant, a visually-hidden severity prefix (`Error:`, `Note:`, `Success:`, or `Warning:`) is rendered inside the callout's heading, so assistive technology users hear the severity before the message. The leading icon is marked as decorative (`aria-hidden`) so it is not announced separately.
+由于标注框的状态是通过图标和背景颜色以视觉方式传达的，Filament 也会将其朗读给屏幕阅读器。当使用状态变体时，标注框标题内会渲染一个视觉上隐藏的严重性前缀（`Error:`、`Note:`、`Success:` 或 `Warning:`），以便辅助技术用户在听到消息之前了解严重性程度。标题中的图标被标记为装饰性图标（`aria-hidden`），因此不会单独朗读。
 
-Callouts render as a plain `<div>`, which is correct for content that is present when the page loads. If you reveal a callout dynamically (for example, after an action completes) and want screen readers to announce it, opt into a live region using `extraAttributes()`:
+标注框会渲染为普通的 `<div>`，这对于页面加载时已存在的内容来说是正确的。如果你动态显示标注（例如，在操作完成后），并且希望屏幕阅读器朗读它，请使用 `extraAttributes()` 选择启用实时区域：
 
 ```php
 use Filament\Schemas\Components\Callout;
@@ -72,7 +71,7 @@ Callout::make('Scheduled maintenance')
     ->color(null)
 ```
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `color()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`color()` 方法也接受函数动态计算其值。你可以将多个 utility 作为参数注入函数中。</UtilityInjection>
 
 <AutoScreenshot name="schemas/layout/callout/without-background" alt="Callout without background" version="5.x" />
 
@@ -89,7 +88,7 @@ Callout::make('Pro tip')
     ->icon(Heroicon::OutlinedLightBulb)
 ```
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `icon()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`icon()` 方法也接受函数动态计算其值。你可以将多个 utility 作为参数注入函数中。</UtilityInjection>
 
 ### 更改图标颜色
 
@@ -105,7 +104,7 @@ Callout::make('Pro tip')
     ->iconColor('primary')
 ```
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `iconColor()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`iconColor()` 方法也接受函数动态计算其值。你可以将多个 utility 作为参数注入函数中。</UtilityInjection>
 
 <AutoScreenshot name="schemas/layout/callout/custom-icon" alt="Callout with custom icon" version="5.x" />
 
@@ -123,7 +122,7 @@ Callout::make('Quick note')
     ->iconSize(IconSize::Small)
 ```
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `iconSize()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`iconSize()` 方法也接受函数动态计算其值。你可以将多个 utility 作为参数注入函数中。</UtilityInjection>
 
 <AutoScreenshot name="schemas/layout/callout/icon-size" alt="Callout with small icon" version="5.x" />
 
@@ -164,7 +163,7 @@ Callout::make('Your trial ends in 3 days')
     ])
 ```
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `actions()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`actions()` 方法也接受函数动态计算其值。你可以将多个 utility 作为参数注入函数中。</UtilityInjection>
 
 <AutoScreenshot name="schemas/layout/callout/actions" alt="Callout with actions" version="5.x" />
 
@@ -189,7 +188,7 @@ Callout::make('Updates available')
 
 可用的对齐选项有：`Alignment::Start`、`Alignment::Center`、`Alignment::End` 和 `Alignment::Between`。
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `footerActionsAlignment()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`footerActionsAlignment()` 方法也接受函数动态计算其值。你可以将多个 utility 作为参数注入函数中。</UtilityInjection>
 
 <AutoScreenshot name="schemas/layout/callout/actions-aligned-end" alt="Callout with actions aligned to the end" version="5.x" />
 
@@ -214,7 +213,7 @@ Callout::make('Backup complete')
     ])
 ```
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `footer()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`footer()` 方法也接受函数动态计算其值。你可以将多个 utility 作为参数注入函数中。</UtilityInjection>
 
 <AutoScreenshot name="schemas/layout/callout/footer" alt="Callout with custom footer content" version="5.x" />
 
@@ -237,7 +236,7 @@ Callout::make('Backup complete')
     ])
 ```
 
-<UtilityInjection set="schemaComponents" version="5.x">As well as allowing a static value, the `controls()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+<UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`controls()` 方法也接受函数动态计算其值。你可以将多个 utility 作为参数注入函数中。</UtilityInjection>
 
 ## 为标注框添加控制操作
 

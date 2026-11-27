@@ -1,5 +1,4 @@
 ---
-sidebar_position: 5
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/schemas/docs/05-wizards.md"
 title: Wizards
@@ -172,9 +171,9 @@ Wizard::make([
 
 <UtilityInjection set="schemaComponents" version="5.x">除了允许静态值之外，`skippable()` 方法也可以接受函数来动态计算其值。你可以将各种 utility 作为参数注入到函数中。</UtilityInjection>
 
-## Deferring the loading of step content
+## 延迟加载步骤内容
 
-If the content of a wizard step is expensive to render, you can pass a `Schema` object to its `schema()` method and use `deferLoading()`. The content of the active step will be loaded when it enters the viewport. The content of a later step will not be loaded until the user reaches it:
+如果向导步骤的内容渲染成本很高，你可以将一个 `Schema` 对象传递给其 `schema()` 方法，并使用 `deferLoading()`。活动步骤的内容将在其进入视口时加载。后续步骤的内容将等到用户到达该步骤时才会加载。
 
 ```php
 use Filament\Forms\Components\TextInput;
@@ -205,7 +204,7 @@ Wizard::make([
     ->key('accountWizard')
 ```
 
-Every deferred schema must have a unique key. In this example, the keys on the steps are inherited by their child schemas, while the key on the `Wizard` component namespaces them from other steps in the same schema. You can learn more in the [schema overview](overview#deferring-the-loading-of-a-child-schema).
+每个延迟加载的 Schema 都必须有一个唯一的键。本例中，步骤上的键会被它们的子 Schema 继承，而 `Wizard` 组件上的键则将它们与其他步骤区分开来，从而区分同一 Schema 中的其他步骤。你可以在 [ chema 概述](overview#延迟加载子-schema)中了解更多信息。
 
 ## 将当前步骤持久化到 URL 的查询字符串中
 

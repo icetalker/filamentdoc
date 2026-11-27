@@ -1,5 +1,4 @@
 ---
-sidebar_position: 1
 layout: "@layouts/BaseLayout.astro"
 githubUrl: "https://github.com/filamentphp/filament/edit/5.x/packages/schemas/docs/01-overview.md"
 title: 概述
@@ -254,9 +253,9 @@ function (Request $request, Set $set) {
 }
 ```
 
-## Deferring the loading of a child schema
+## 延迟加载子 Schema
 
-By default, a schema's components are rendered when the page loads. If a child schema is expensive to render, you can defer its loading until it enters the viewport using the `deferLoading()` method:
+默认情况下，Schema 组件会在页面加载时渲染。如果渲染子 Schema 的开销很大，可以使用 `deferLoading()` 方法将其加载延迟到它进入视口之后：
 
 ```php
 use Filament\Forms\Components\TextInput;
@@ -276,11 +275,11 @@ Section::make('Customer details')
     )
 ```
 
-The deferred schema initially renders a loading indicator. When the loading indicator enters the viewport, only that schema is rendered in a new request. If the schema contains a validation error before it has loaded, it is loaded automatically so the validation error can be revealed.
+延迟渲染的 schema 最初会渲染一个加载指示器。当加载指示器进入视口时，只有该 Schema 会在新的请求中渲染。如果 Schema 在加载之前包含验证错误，则会自动加载该 Schema，以便显示验证错误。
 
-If a deferred schema is inside a concealed component, such as a collapsed section or an inactive tab, it will not load until its parent is revealed and it enters the viewport. Once a schema has loaded, it remains loaded for the lifetime of the Livewire component.
+如果延迟渲染的 Schema 位于隐藏组件（例如折叠的 Section 或非活动选项卡）内，则只有在其父组件显示并进入视口后才会加载。Schema 一旦加载，就会在 Livewire 组件的整个生命周期内保持加载状态。
 
-Every deferred schema needs a unique key. In this example, the child schema inherits the `customerDetails` key from the section. You can instead call `key()` on the child schema itself. If multiple child schemas of the same component are deferred, such as a section's content and footer schemas, you must call `key()` on each additional schema so that they do not inherit the same key. If you defer the schema for a repeater item or builder block, each item schema automatically receives a unique key from its state path:
+每个延迟渲染的 Schema 都需要一个唯一的键。在本例中，子 Schema 继承了 Section 的 `customerDetails` 键。你也可以直接在子 Schema 本身调用 `key()` 方法。如果同一组件的多个子 Schema 被延迟渲染（例如 Section 的内容和页脚 Schema），则必须在每个额外的 Schema 中调用 `key()` 方法，以避免它们继承相同的键。如果延迟渲染 Repeater 项或构建块(Block)的，则每个项 Schema 都会自动从其状态路径获取一个唯一的键：
 
 ```php
 use Filament\Forms\Components\Repeater;
@@ -299,7 +298,7 @@ Repeater::make('members')
     )
 ```
 
-You may also pass a boolean or function to `deferLoading()` to control it conditionally.
+你也可以将布尔值或者函数传入到 `deferLoading()` 中，用以根据条件控制它。
 
 ## 全局设置
 
@@ -323,6 +322,6 @@ Section::make()
     ->columns(1)
 ```
 
-## Restricting Livewire file uploads to schema components
+## 将 Livewire 文件上传限制在 schema 组件内
 
-If you build a custom Livewire component on top of `InteractsWithSchemas`, Livewire's file upload RPC methods accept uploads to any property path by default. See [Restricting Livewire file uploads to schema components](../../advanced/security#restricting-livewire-file-uploads-to-schema-components) in the security documentation for the `RestrictsFileUploadsToSchemaComponents` trait that locks them down.
+如果你基于 `InteractsWithSchemas` 构建自定义 Livewire 组件，默认情况下，Livewire 的文件上传 RPC 方法会接受上传到任何属性路径。请参阅安全文档中的 [将 Livewire 文件上传限制在 schema 组件内](../../advanced/security#将-livewire-文件上传限制在-schema-组件内)，了解用于锁定这些上传的 `RestrictsFileUploadsToSchemaComponents` trait。
